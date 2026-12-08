@@ -4,6 +4,8 @@ import json
 from array import array
 from collections import Counter, defaultdict
 
+from .ledger import decode_event
+
 
 class LastTouches:
     """Fenwick tree of distinct payload bytes at each key's latest access position."""
@@ -33,9 +35,9 @@ def describe_traffic(path, output, max_touches):
     tree = LastTouches(max_touches)
     counts = defaultdict(Counter)
     sizes = defaultdict(Counter)
-    with path.open() as source, output.open("x") as target:
+    with path.open("rb") as source, output.open("x") as target:
         for line in source:
-            e = json.loads(line)
+            e = decode_event(line)
             op = e["event"]
             if op not in (
                 "put_complete",

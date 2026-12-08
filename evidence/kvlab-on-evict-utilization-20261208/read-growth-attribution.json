@@ -1,0 +1,545 @@
+{
+  "comparison": "2026-09-07 source day, 6285 prior-day warmup requests and 7931 measured requests, Decode save enabled and KDA interval 1536 in each run, 1.024 decimal TB DRAM, Eager vs On-Evict. Amounts refer to logical payload.",
+  "input_sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e",
+  "measurement_write_accounting_bytes": {
+    "KDA": {
+      "eager_put_and_write_B": 34282040371200,
+      "on_evict_put_B": 34399495019520,
+      "on_evict_write_B": 34010638310400,
+      "on_evict_put_minus_write_B": 388856709120,
+      "change_in_put_B": 117454648320,
+      "change_in_ssd_write_B": -271402060800
+    },
+    "MLA": {
+      "eager_put_and_write_B": 2793329197056,
+      "on_evict_put_B": 2794397958144,
+      "on_evict_write_B": 2767284338688,
+      "on_evict_put_minus_write_B": 27113619456,
+      "change_in_put_B": 1068761088,
+      "change_in_ssd_write_B": -26044858368
+    },
+    "ALL": {
+      "eager_put_and_write_B": 37075369568256,
+      "on_evict_put_B": 37193892977664,
+      "on_evict_write_B": 36777922649088,
+      "on_evict_put_minus_write_B": 415970328576,
+      "change_in_put_B": 118523409408,
+      "change_in_ssd_write_B": -297446919168
+    }
+  },
+  "measurement_MLA_external_read_budget": {
+    "eager": {
+      "dram_get_B": 57833889988608,
+      "ssd_get_B": 44125408198656,
+      "external_get_B": 101959298187264
+    },
+    "on_evict": {
+      "dram_get_B": 48959832195072,
+      "ssd_get_B": 53348887166976,
+      "external_get_B": 102308719362048
+    },
+    "delta": {
+      "dram_get_B": -8874057793536,
+      "ssd_get_B": 9223478968320,
+      "external_get_B": 349421174784
+    }
+  },
+  "methods": {
+    "identities_and_weight": "Match measured source request ID and exact native MLA prefix hash. A unique stored block is 1769472 B. In both runs each SSD request/block was served to 8 distinct TP ranks, so each matched request/block carries 14155776 B. For within-run GET timing the reuse ledger counts the first observed cross-request touch; the SSD generation ledger uses the rank-0 disk submission.",
+    "direction": "dram_to_ssd and ssd_to_dram are gross paired transitions. Net DRAM contribution subtracts reverse traffic. Key-frequency and request-membership decompositions describe the same overall net change along other dimensions and must not be added to the tier changes.",
+    "same_previous_touch": "Join the first measured cross-request get_memory/get_disk entry per request and block in each reuse.jsonl. Within-pair tier labels are consistent. Require identical previous request when comparing previous-touch intervals or distinct intervening bytes. The previous touch can be a GET or PUT. A shorter previous-touch interval is distinct from a shorter entire lifetime. Counts reconcile to prior native-block/rank transition totals.",
+    "published_generation": "In each full chronological ssd-demand.jsonl.gz, track each immutable key by its latest completed disk publication, original PUT requester, file owner and bucket. Check owner and bucket and that publication precedes GET. For each measured request, count prior distinct rank-0 reads by other requests of that same generation, including warmup. Repeated reads of the same immutable key after a rewrite start the counter again. No repeat rank-0 read within an individual request/block.",
+    "same_writer_and_residency_bound": "All successful Eager PUTs published, and an existing immutable key rejects a fresh PUT. At each Eager DRAM GET, take its latest prior disk publication and require no subsequent publication of that key or that the next publication writer was admitted after this GET. This identifies its current producer even if its disk copy was later evicted. For matched producers, Eager GET time minus Eager publication time is a lower bound on Eager DRAM residence. First rank-0 SSD read of the On-Evict generation minus its writer admission time is an upper bound on On-Evict DRAM residence before that read. Where the latter is strictly smaller, the On-Evict generation had already left DRAM earlier relative to its own PUT even at the shorter, conservative Eager age. On-hit promotion is off. This test is sufficient, not necessary. The other cases are unresolved by this bound.",
+    "prefix_timeline": "For a detailed trace only, scan both original events journals from cold start through 18 virtual hours after the common first measured admission. Include every measured request/block GET that lies inside both cutoffs, using rank 0 of each shared MLA disk or memory read, and track selected keys from their preceding warmup. Track each successful PUT, actual batch memory eviction, publication, disk eviction and task delivery in file order, then verify source residence at GET. “Life” runs from successful PUT to DRAM release. For a memory hit whose release is beyond cutoff, time remaining is a lower bound. The full-day counts above use the complete reuse and SSD demand ledgers, independent of this timeline subwindow."
+  },
+  "all_day_MLA_transition_bytes": {
+    "eager_dram_to_on_evict_ssd": 8805501370368,
+    "eager_ssd_to_on_evict_dram": 925660348416,
+    "net_increase_by_other_tier": {
+      "HBM": 1174830317568,
+      "DRAM": 7879841021952,
+      "computed": 168807628800
+    }
+  },
+  "all_day_last_touch_matched": {
+    "dram_to_ssd": {
+      "measured_request_key_pairs": 622043,
+      "tp8_bytes": 8805501370368,
+      "unique_keys": 49819,
+      "distinct_requests": 976,
+      "same_previous_touch_request_pairs": 569982,
+      "same_prev_gap_shorter_equal_longer_pairs": [
+        271366,
+        0,
+        298616
+      ],
+      "same_prev_distinct_intervening_bytes_less_equal_more": [
+        280088,
+        212,
+        289682
+      ],
+      "same_prev_eager_gap_s": {
+        "p25": 234.073668168,
+        "p50": 342.443997263,
+        "p75": 461.858001929,
+        "p95": 683.063374225
+      },
+      "same_prev_on_evict_gap_s": {
+        "p25": 227.238851717,
+        "p50": 345.952049767,
+        "p75": 489.289794456,
+        "p95": 705.308657782
+      },
+      "same_prev_gap_difference_s": {
+        "p25": -83.80615687,
+        "p50": 3.636199898,
+        "p75": 97.618732866,
+        "p95": 249.222502874
+      },
+      "same_prev_eager_intervening_GB": {
+        "p25": 183.568813056,
+        "p50": 246.756123648,
+        "p75": 328.720831488,
+        "p95": 449.178421248
+      },
+      "same_prev_on_evict_intervening_GB": {
+        "p25": 180.118895616,
+        "p50": 250.207091712,
+        "p75": 337.611976704,
+        "p95": 466.511321088
+      },
+      "same_prev_same_session_as_current": 563984,
+      "actual_read_clock_difference_s": {
+        "p25": -144.645008001,
+        "p50": 131.216074611,
+        "p75": 418.289993135,
+        "p95": 1150.219400891
+      }
+    },
+    "ssd_to_dram": {
+      "measured_request_key_pairs": 65391,
+      "tp8_bytes": 925660348416,
+      "unique_keys": 17543,
+      "distinct_requests": 412,
+      "same_previous_touch_request_pairs": 60100,
+      "same_prev_gap_shorter_equal_longer_pairs": [
+        35100,
+        0,
+        25000
+      ],
+      "same_prev_distinct_intervening_bytes_less_equal_more": [
+        35243,
+        268,
+        24589
+      ],
+      "same_prev_eager_gap_s": {
+        "p25": 305.178049716,
+        "p50": 410.463246748,
+        "p75": 659.214604671,
+        "p95": 1195.073388413
+      },
+      "same_prev_on_evict_gap_s": {
+        "p25": 266.523971753,
+        "p50": 425.395096924,
+        "p75": 588.260300662,
+        "p95": 1284.098411818
+      },
+      "same_prev_gap_difference_s": {
+        "p25": -114.572825881,
+        "p50": -18.611345651,
+        "p75": 63.159724041,
+        "p95": 303.882272766
+      },
+      "same_prev_eager_intervening_GB": {
+        "p25": 245.713379328,
+        "p50": 325.872820224,
+        "p75": 450.770835456,
+        "p95": 748.57738752
+      },
+      "same_prev_on_evict_intervening_GB": {
+        "p25": 227.063743488,
+        "p50": 319.785827328,
+        "p75": 399.105764352,
+        "p95": 748.296327168
+      },
+      "same_prev_same_session_as_current": 60100,
+      "actual_read_clock_difference_s": {
+        "p25": -238.326692471,
+        "p50": 65.352376876,
+        "p75": 489.172524012,
+        "p95": 733.824952832
+      }
+    },
+    "ssd_both": {
+      "measured_request_key_pairs": 2913370,
+      "tp8_bytes": 41241013125120,
+      "unique_keys": 109380,
+      "distinct_requests": 2011,
+      "same_previous_touch_request_pairs": 2673370,
+      "same_prev_gap_shorter_equal_longer_pairs": [
+        1338394,
+        18407,
+        1316569
+      ],
+      "same_prev_distinct_intervening_bytes_less_equal_more": [
+        1314171,
+        78242,
+        1280957
+      ],
+      "same_prev_eager_gap_s": {
+        "p25": 224.725714759,
+        "p50": 349.382499599,
+        "p75": 515.466934645,
+        "p95": 2053.604454676
+      },
+      "same_prev_on_evict_gap_s": {
+        "p25": 226.967706609,
+        "p50": 354.182247814,
+        "p75": 507.03110261,
+        "p95": 2058.853613097
+      },
+      "same_prev_gap_difference_s": {
+        "p25": -72.692908187,
+        "p50": -0.000237814,
+        "p75": 86.422964242,
+        "p95": 234.376188558
+      },
+      "same_prev_eager_intervening_GB": {
+        "p25": 181.568259072,
+        "p50": 251.754513408,
+        "p75": 351.59895552,
+        "p95": 959.853339648
+      },
+      "same_prev_on_evict_intervening_GB": {
+        "p25": 178.290994176,
+        "p50": 255.112206336,
+        "p75": 345.47125248,
+        "p95": 962.21256192
+      },
+      "same_prev_same_session_as_current": 2643948,
+      "actual_read_clock_difference_s": {
+        "p25": -44.465383289,
+        "p50": 162.734758555,
+        "p75": 435.599048376,
+        "p95": 919.319448946
+      }
+    }
+  },
+  "all_day_same_publication_repetition_and_producer": {
+    "dram_to_ssd": {
+      "pairs": 622043,
+      "same_disk_publication_already_read_by_another_request": 578689,
+      "first_request_to_disk_read_that_publication": 43354,
+      "distinct_disk_writer_request_key_generations": 55472,
+      "number_of_preceding_readers_of_same_disk_generation_p25_p50_p75_p95": [
+        4.0,
+        11.0,
+        23.0,
+        93.0
+      ],
+      "elapsed_since_first_disk_read_of_generation_for_repeats_s": [
+        1758.013163102,
+        4358.126103179,
+        8547.083770334,
+        36680.515525816
+      ],
+      "disk_write_origin_warmup": 15109,
+      "disk_write_reader_same_session_pairs": 607818,
+      "eager_writer_certified_pairs": 622043,
+      "same_writer_certified_pairs": 512101,
+      "eager_preexisting_disk_publication_before_memory_get_pairs": 622043,
+      "same_writer_eager_disk_still_valid_at_dram_get_proven_by_later_eager_disk_get_lower_bound": 301679,
+      "on_evict_earlier_loss_of_dram_since_same_writer_put_certified_lower_bound_pairs": 460824,
+      "upper_bound_OnEvict_lifetime_minus_lower_bound_Eager_observed_residency_s_for_same_writer_p25_p50_p75_p95": [
+        -6125.080053927,
+        -2648.807507289,
+        -765.170441811,
+        338.282817631
+      ]
+    },
+    "ssd_to_dram": {
+      "pairs": 65391,
+      "same_disk_publication_already_read_by_another_request": 50026,
+      "first_request_to_disk_read_that_publication": 15365,
+      "distinct_disk_writer_request_key_generations": 17559,
+      "number_of_preceding_readers_of_same_disk_generation_p25_p50_p75_p95": [
+        1.0,
+        3.0,
+        6.0,
+        27.0
+      ],
+      "elapsed_since_first_disk_read_of_generation_for_repeats_s": [
+        659.258181595,
+        1359.804452721,
+        2628.78463181,
+        21846.222967364
+      ],
+      "disk_write_origin_warmup": 214,
+      "disk_write_reader_same_session_pairs": 62252
+    }
+  },
+  "all_day_key_and_request_frequency_decompositions": {
+    "disk_in_both": {
+      "distinct_keys": 110869,
+      "eager_request_block_pairs": 3094525,
+      "on_evict_request_block_pairs": 3541165,
+      "ssd_read_change_bytes": 6322535792640
+    },
+    "disk_in_eager_only": {
+      "distinct_keys": 3502,
+      "eager_request_block_pairs": 22606,
+      "on_evict_request_block_pairs": 0,
+      "ssd_read_change_bytes": -320005472256
+    },
+    "disk_in_on_only": {
+      "distinct_keys": 17232,
+      "eager_request_block_pairs": 0,
+      "on_evict_request_block_pairs": 227536,
+      "ssd_read_change_bytes": 3220948647936
+    },
+    "request_membership": {
+      "both": {
+        "requests": 2038,
+        "mla_ssd_read_delta_bytes": 4388559519744
+      },
+      "only_eager": {
+        "requests": 187,
+        "mla_ssd_read_delta_bytes": -2436930994176
+      },
+      "only_on_evict": {
+        "requests": 477,
+        "mla_ssd_read_delta_bytes": 7271850442752
+      },
+      "neither": {
+        "requests": 5229,
+        "mla_ssd_read_delta_bytes": 0
+      }
+    },
+    "key_count_and_frequency": {
+      "eager": {
+        "distinct_keys": 114371,
+        "mean_request_reads_per_key": 27.254557536438433,
+        "median_request_reads_per_key": 16
+      },
+      "on_evict": {
+        "distinct_keys": 128101,
+        "mean_request_reads_per_key": 29.41976253112778,
+        "median_request_reads_per_key": 18
+      }
+    }
+  },
+  "first_18_virtual_hours_detailed_residency": {
+    "anchor_ns": 87971195484902,
+    "elapsed_virtual_hours_after_anchor": 18,
+    "end_exclusive_ns": 152771195484902,
+    "pressure_rounds_in_window": {
+      "eager": {
+        "pressure_rounds": 136,
+        "positive_pressure_rounds": 136
+      },
+      "on_evict": {
+        "pressure_rounds": 137,
+        "positive_pressure_rounds": 137
+      }
+    },
+    "dram_to_ssd": {
+      "request_block_pairs": 3778,
+      "unique_keys": 2674,
+      "requests": 13,
+      "memory_serving_mode_had_valid_ssd_copy_at_own_get": 3778,
+      "same_put_producer_request": 3778,
+      "different_put_producer_request": 0,
+      "same_producer_disk_mode_release_before_equal_after_memory_mode_read_age": [
+        3552,
+        0,
+        226
+      ],
+      "same_producer_disk_mode_revisit_age_earlier_equal_later": [
+        1896,
+        0,
+        1882
+      ],
+      "same_producer_disk_mode_residency_definitely_shorter": 3778,
+      "same_producer_memory_mode_unreleased_at_cutoff": 0,
+      "same_producer_memory_mode_age_s": {
+        "p25": 6019.713775821,
+        "p50": 6207.47223783,
+        "p75": 6467.690194095,
+        "p95": 7018.020424321
+      },
+      "same_producer_disk_mode_age_s": {
+        "p25": 6009.788394442,
+        "p50": 6286.053591602,
+        "p75": 6456.065745795,
+        "p95": 7016.811383337
+      },
+      "same_producer_disk_mode_residency_s": {
+        "p25": 5057.946111642,
+        "p50": 5753.747018759,
+        "p75": 6064.571976755,
+        "p95": 6088.297589865
+      },
+      "same_producer_disk_mode_seconds_after_dram_release_at_read": {
+        "p25": 215.475994535,
+        "p50": 215.475994535,
+        "p75": 1256.751548923,
+        "p95": 1610.525902979
+      },
+      "same_producer_memory_mode_remaining_residency_lower_bound_at_read_s": {
+        "p25": 2623.314710801,
+        "p50": 2893.178033339,
+        "p75": 3438.853294978,
+        "p95": 4613.584007953
+      }
+    },
+    "example": {
+      "selection": "Among paired switches with the same producer, an observed later Eager release, a valid Eager disk copy and an On-Evict return no later after PUT, choose the closest read ages. Ties favor the median On-Evict release-to-read lead.",
+      "events": {
+        "eager": {
+          "put_complete": {
+            "time_ns": 138492120271513,
+            "seconds_after_put": 0.0,
+            "journal_byte_offset": 22794505315
+          },
+          "disk_publish": {
+            "time_ns": 138495076869781,
+            "seconds_after_put": 2.956598268,
+            "journal_byte_offset": 22986484107,
+            "owner": 3,
+            "bucket_id": 8974
+          },
+          "evict_memory": {
+            "time_ns": 146087520000000,
+            "seconds_after_put": 7595.399728487,
+            "journal_byte_offset": 32653944875,
+            "owner": 3
+          },
+          "get_memory": {
+            "time_ns": 143194431904439,
+            "seconds_after_put": 4702.311632926,
+            "journal_byte_offset": 30851108157,
+            "owner": 3
+          }
+        },
+        "on_evict": {
+          "put_complete": {
+            "time_ns": 138492127504794,
+            "seconds_after_put": 0.0,
+            "journal_byte_offset": 23442419979
+          },
+          "disk_publish": {
+            "time_ns": 138966024606211,
+            "seconds_after_put": 473.897101417,
+            "journal_byte_offset": 26085638902,
+            "owner": 3,
+            "bucket_id": 6643
+          },
+          "evict_memory": {
+            "time_ns": 141936380000000,
+            "seconds_after_put": 3444.252495206,
+            "journal_byte_offset": 31681354946,
+            "owner": 3
+          },
+          "get_disk": {
+            "time_ns": 143193270928501,
+            "seconds_after_put": 4701.143423707,
+            "journal_byte_offset": 32403077331,
+            "owner": 3
+          },
+          "offload_task_delivered": {
+            "time_ns": 138955039613388,
+            "seconds_after_put": 462.912108594,
+            "journal_byte_offset": 25976863320
+          }
+        }
+      },
+      "hash": "0da17a3dcd61f8cd31fcf9d6288b524a2df8c1d8ad9b58da6c6598303bd44fb2",
+      "read_request": "5f396d5f-df51-49de-bb0d-fe0c0d65e6a5/1979443",
+      "put_request": "5f396d5f-df51-49de-bb0d-fe0c0d65e6a5/1977913"
+    },
+    "ssd_to_dram": {
+      "request_block_pairs": 220,
+      "unique_keys": 160,
+      "requests": 4,
+      "memory_serving_mode_had_valid_ssd_copy_at_own_get": 220,
+      "same_put_producer_request": 220,
+      "different_put_producer_request": 0,
+      "same_producer_disk_mode_release_before_equal_after_memory_mode_read_age": [
+        220,
+        0,
+        0
+      ],
+      "same_producer_disk_mode_revisit_age_earlier_equal_later": [
+        197,
+        0,
+        23
+      ],
+      "same_producer_disk_mode_residency_definitely_shorter": 220,
+      "same_producer_memory_mode_unreleased_at_cutoff": 0,
+      "same_producer_memory_mode_age_s": {
+        "p25": 1649.381464774,
+        "p50": 2023.750033002,
+        "p75": 2395.84136739,
+        "p95": 3380.566068101
+      },
+      "same_producer_disk_mode_age_s": {
+        "p25": 1645.944223431,
+        "p50": 2020.627771977,
+        "p75": 2396.268272723,
+        "p95": 3374.203460092
+      },
+      "same_producer_disk_mode_residency_s": {
+        "p25": 1087.644249699,
+        "p50": 1227.390604692,
+        "p75": 1601.277838146,
+        "p95": 1603.66446414
+      },
+      "same_producer_disk_mode_seconds_after_dram_release_at_read": {
+        "p25": 418.553618739,
+        "p50": 418.553618739,
+        "p75": 1346.261558748,
+        "p95": 2286.559210393
+      },
+      "same_producer_memory_mode_remaining_residency_lower_bound_at_read_s": {
+        "p25": 1189.947058895,
+        "p50": 1189.947058895,
+        "p75": 2618.935906879,
+        "p95": 3472.47153157
+      }
+    }
+  },
+  "evidence": {
+    "formal_pair": "evidence/kvlab-day-on-evict-20261207/comparison.json",
+    "prior_block_rank_accounting": "evidence/kvlab-on-evict-utilization-20261208/summary.json",
+    "offload_config": "evidence/kvlab-day-on-evict-20261207/launch-on-evict.json",
+    "run_files": {
+      "eager": {
+        "folder": "/data/yzh/kv-ssd-sim-day4x-wtFNxlAT/day-on-retry-20261127",
+        "sealed_event_sha256": "a8bcab06035e49da80f7741f93847b99d734e9fb1ac97e0f1ac2d13bfeba2e64",
+        "files": [
+          "events.jsonl",
+          "requests.json",
+          "ssd-demand.jsonl.gz",
+          "reuse.jsonl"
+        ]
+      },
+      "on_evict": {
+        "folder": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run",
+        "sealed_event_sha256": "f58583142020b87259f5577c3d30e5af307777905fba975ac1c32c3bd2f9ed2e",
+        "files": [
+          "events.jsonl",
+          "requests.json",
+          "ssd-demand.jsonl.gz",
+          "reuse.jsonl"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "formal_pair_verified": true,
+    "gross_dram_to_ssd_reverse_and_ssd_to_ssd_bytes_match_independent_native_prefix_matrix": true,
+    "key_and_request_decompositions_reconcile_to_net_measured_MLA_read_change": true,
+    "publication_file_identity_verified_at_each_disk_get": true,
+    "example_re_read_at_all_recorded_original_journal_byte_offsets": true
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "verified": true,
+  "requests": 14216,
+  "warmup_source_requests": 6285,
+  "measurement_source_requests": 7931,
+  "anchor": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+  "input_sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e",
+  "ordered_ids_sha256": "67776968c0a311ce244605c73d587b86117f32daad766e5bed6210223f54061b",
+  "runs": {
+    "off": {
+      "profile": "reference-context",
+      "client_quota_bytes": 3000000000000,
+      "total_quota_bytes": 24000000000000,
+      "effective_bytes_s": {
+        "write": 20000000000.0,
+        "read": 27200000000.0
+      },
+      "scopes": {
+        "full": {
+          "by_client": [
+            {
+              "read": 1740171525120,
+              "write": 1539553462272
+            },
+            {
+              "read": 1736660892672,
+              "write": 1539449063424
+            },
+            {
+              "read": 1735273626624,
+              "write": 1539397748736
+            },
+            {
+              "read": 1735202847744,
+              "write": 1539489761280
+            },
+            {
+              "read": 1734155320320,
+              "write": 1539466758144
+            },
+            {
+              "read": 1743144238080,
+              "write": 1539933898752
+            },
+            {
+              "read": 1743186705408,
+              "write": 1539808266240
+            },
+            {
+              "read": 1741700348928,
+              "write": 1539792340992
+            }
+          ],
+          "by_type": {
+            "MLA": {
+              "read": 13855121473536,
+              "write": 3280017162240
+            },
+            "KDA": {
+              "read": 54374031360,
+              "write": 9036874137600
+            }
+          },
+          "start_ns": 0,
+          "end_ns": 236348770000000,
+          "bins": 23635,
+          "read_bytes": 13909495504896,
+          "write_bytes": 12316891299840,
+          "read_peak_10s_bytes": 156145139712,
+          "write_peak_10s_bytes": 6413303808,
+          "disk_reads": {
+            "occurrences": 7832992,
+            "unique_keys": 42562,
+            "bytes": 13909495504896
+          }
+        },
+        "measurement": {
+          "by_client": [
+            {
+              "read": 1691055949824,
+              "write": 926641483776
+            },
+            {
+              "read": 1687686875136,
+              "write": 926586630144
+            },
+            {
+              "read": 1686299609088,
+              "write": 926537084928
+            },
+            {
+              "read": 1686228830208,
+              "write": 926659178496
+            },
+            {
+              "read": 1685181302784,
+              "write": 926583091200
+            },
+            {
+              "read": 1693915416576,
+              "write": 926933446656
+            },
+            {
+              "read": 1693957883904,
+              "write": 926843203584
+            },
+            {
+              "read": 1692584773632,
+              "write": 926795427840
+            }
+          ],
+          "by_type": {
+            "MLA": {
+              "read": 13467479703552,
+              "write": 2709551775744
+            },
+            "KDA": {
+              "read": 49430937600,
+              "write": 4704027770880
+            }
+          },
+          "start_ns": 88016057863361,
+          "end_ns": 236348770000000,
+          "bins": 14834,
+          "read_bytes": 13516910641152,
+          "write_bytes": 7413579546624,
+          "read_peak_10s_bytes": 178178752512,
+          "write_peak_10s_bytes": 5077573632,
+          "disk_reads": {
+            "occurrences": 7613656,
+            "unique_keys": 35918,
+            "bytes": 13516910641152
+          }
+        }
+      },
+      "unique_objects": 2336310,
+      "write_identity_sha256": "368e67ef260066eef87138dc8aaed35245830e3798335e07a63d6fc9a8b80161",
+      "memory_gets": 44157584,
+      "evicted_memory_objects": 2101444,
+      "evicted_disk_objects": 0,
+      "peak_disk_bytes_by_client": [
+        1539553462272,
+        1539449063424,
+        1539397748736,
+        1539489761280,
+        1539466758144,
+        1539933898752,
+        1539808266240,
+        1539792340992
+      ],
+      "anchor": {
+        "time_ns": 88016057863361,
+        "event": "measurement_anchor",
+        "request": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+        "allocated_bytes": 902639299584,
+        "capacity_bytes": 1024000000000,
+        "local_pool_usage": 0.0,
+        "local_cached_hashes": 2373,
+        "in_progress_allocations": 0,
+        "memory_payload_bytes": 902639299584,
+        "reserved_disk_bytes": 4903311753216,
+        "published_disk_bytes": 4903311753216,
+        "counts": {
+          "put_allocated": 553801,
+          "put_complete": 553801,
+          "disk_write_submit": 553801,
+          "disk_write_start": 553801,
+          "disk_publish": 553801,
+          "get_memory": 1944096,
+          "h2d_ready": 2163432,
+          "h2d_start": 2163432,
+          "h2d_complete": 2163432,
+          "get_complete": 2163432,
+          "evict_memory": 444031,
+          "get_disk": 219336,
+          "staging_reserve": 219336,
+          "disk_read_submit": 219336,
+          "disk_read_start": 219336,
+          "disk_read_complete": 219336,
+          "staging_release": 219336
+        }
+      },
+      "requests_admitted_before_anchor": 6285,
+      "requests_finished_before_anchor": 6285,
+      "last_request_finished_ns": 236340273232119,
+      "last_io_complete_ns": 236348765143583,
+      "drain_after_last_finish_ns": 8491911464,
+      "submitted_after_last_finish_bytes": {
+        "read": 0,
+        "write": 914669568
+      },
+      "outstanding_at_last_finish_bytes": {
+        "read": 0,
+        "write": 0
+      },
+      "peak_outstanding_bytes": 32001619968,
+      "volume_ios": {
+        "read": 7832992,
+        "write": 105177
+      },
+      "source_request_bytes": {
+        "warmup": {
+          "read": 392584863744,
+          "write": 4903311753216
+        },
+        "measurement": {
+          "read": 13516910641152,
+          "write": 7413579546624
+        }
+      }
+    },
+    "on": {
+      "profile": "reference-context",
+      "client_quota_bytes": 3000000000000,
+      "total_quota_bytes": 24000000000000,
+      "effective_bytes_s": {
+        "write": 20000000000.0,
+        "read": 27200000000.0
+      },
+      "scopes": {
+        "full": {
+          "by_client": [
+            {
+              "read": 5688144626688,
+              "write": 5983320489984
+            },
+            {
+              "read": 5679438372864,
+              "write": 5979380327424
+            },
+            {
+              "read": 5680500507648,
+              "write": 5980176589824
+            },
+            {
+              "read": 5670548545536,
+              "write": 5981557644288
+            },
+            {
+              "read": 5667768993792,
+              "write": 5983063916544
+            },
+            {
+              "read": 5686559179776,
+              "write": 5979920016384
+            },
+            {
+              "read": 5685510749184,
+              "write": 5980801213440
+            },
+            {
+              "read": 5684393346048,
+              "write": 5982129183744
+            }
+          ],
+          "by_type": {
+            "MLA": {
+              "read": 45245271638016,
+              "write": 3394972680192
+            },
+            "KDA": {
+              "read": 197592683520,
+              "write": 44455376701440
+            }
+          },
+          "start_ns": 0,
+          "end_ns": 212626280000000,
+          "bins": 21263,
+          "read_bytes": 45442864321536,
+          "write_bytes": 47850349381632,
+          "read_peak_10s_bytes": 214987087872,
+          "write_peak_10s_bytes": 8238237696,
+          "disk_reads": {
+            "occurrences": 25580481,
+            "unique_keys": 142692,
+            "bytes": 45442864321536
+          }
+        },
+        "measurement": {
+          "by_client": [
+            {
+              "read": 5546135531520,
+              "write": 4635532532736
+            },
+            {
+              "read": 5537698237440,
+              "write": 4633257443328
+            },
+            {
+              "read": 5538760372224,
+              "write": 4633729892352
+            },
+            {
+              "read": 5528808410112,
+              "write": 4634640267264
+            },
+            {
+              "read": 5526043014144,
+              "write": 4635440520192
+            },
+            {
+              "read": 5544266969088,
+              "write": 4633682116608
+            },
+            {
+              "read": 5543246850048,
+              "write": 4634166951936
+            },
+            {
+              "read": 5542313472000,
+              "write": 4634919843840
+            }
+          ],
+          "by_type": {
+            "MLA": {
+              "read": 44125408198656,
+              "write": 2793329197056
+            },
+            "KDA": {
+              "read": 181864657920,
+              "write": 34282040371200
+            }
+          },
+          "start_ns": 87971195484902,
+          "end_ns": 212626280000000,
+          "bins": 12466,
+          "read_bytes": 44307272856576,
+          "write_bytes": 37075369568256,
+          "read_peak_10s_bytes": 202820345856,
+          "write_peak_10s_bytes": 8217492480,
+          "disk_reads": {
+            "occurrences": 24946761,
+            "unique_keys": 118084,
+            "bytes": 44307272856576
+          }
+        }
+      },
+      "unique_objects": 4257027,
+      "write_identity_sha256": "681c81e470f325374be6d7aab9968e14f835f027e08d8adea9be486f0d801257",
+      "memory_gets": 33412527,
+      "evicted_memory_objects": 4210470,
+      "evicted_disk_objects": 2285026,
+      "peak_disk_bytes_by_client": [
+        2700534598656,
+        2700712221696,
+        2700545882112,
+        2700786385920,
+        2700731317248,
+        2700761069568,
+        2700825744384,
+        2700824097792
+      ],
+      "anchor": {
+        "time_ns": 87971195484902,
+        "event": "measurement_anchor",
+        "request": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+        "allocated_bytes": 913435683840,
+        "capacity_bytes": 1024000000000,
+        "local_pool_usage": 0.0,
+        "local_cached_hashes": 2616,
+        "in_progress_allocations": 0,
+        "memory_payload_bytes": 913435683840,
+        "reserved_disk_bytes": 10774979813376,
+        "published_disk_bytes": 10774979813376,
+        "counts": {
+          "put_allocated": 883349,
+          "put_complete": 883349,
+          "disk_write_submit": 883349,
+          "disk_write_start": 883349,
+          "disk_publish": 883349,
+          "get_memory": 631200,
+          "h2d_ready": 1264920,
+          "h2d_start": 1264920,
+          "h2d_complete": 1264920,
+          "get_complete": 1264920,
+          "evict_memory": 805344,
+          "get_disk": 633720,
+          "staging_reserve": 633720,
+          "disk_read_submit": 633720,
+          "disk_read_start": 633720,
+          "disk_read_complete": 633720,
+          "staging_release": 633720
+        }
+      },
+      "requests_admitted_before_anchor": 6285,
+      "requests_finished_before_anchor": 6285,
+      "last_request_finished_ns": 212622986054872,
+      "last_io_complete_ns": 212626278410943,
+      "drain_after_last_finish_ns": 3292356071,
+      "submitted_after_last_finish_bytes": {
+        "read": 0,
+        "write": 914669568
+      },
+      "outstanding_at_last_finish_bytes": {
+        "read": 0,
+        "write": 0
+      },
+      "peak_outstanding_bytes": 32835182592,
+      "volume_ios": {
+        "read": 25580481,
+        "write": 227329
+      },
+      "source_request_bytes": {
+        "warmup": {
+          "read": 1135591464960,
+          "write": 10774979813376
+        },
+        "measurement": {
+          "read": 44307272856576,
+          "write": 37075369568256
+        }
+      }
+    }
+  }
+}

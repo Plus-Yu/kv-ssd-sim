@@ -1,0 +1,15 @@
+{
+  "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@4d710201484c5a39e5feba71656d349028e9d9f28c2faf1cca1598e6d5f87fb5",
+  "id": 1,
+  "disk_owner": 4,
+  "size": 1769472,
+  "group": 3,
+  "delivered_ns": 26095852558019,
+  "target_owner": 1,
+  "ssd_submit_ns": 26095852558019,
+  "io_id": 3628,
+  "bucket_id": 11,
+  "ssd_complete_ns": 26095852623074,
+  "published_ns": 26095852654842,
+  "scope": "warmup; first completed promotion in the formal journal"
+}

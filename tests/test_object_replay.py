@@ -1,5 +1,7 @@
 import asyncio
 import json
+import os
+import tarfile
 from collections import deque
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -7,6 +9,8 @@ from unittest.mock import Mock
 import pytest
 
 from kv_ssd_sim.analysis.reuse import describe_traffic
+from kv_ssd_sim.core.paths import PROJECT_ROOT
+from kv_ssd_sim.experiments.runner import build_parser, run
 from kv_ssd_sim.simulation.clock import Clock
 from kv_ssd_sim.simulation.storage.config import StoreConfig
 from kv_ssd_sim.simulation.storage.device import MIB, FifoSSD
@@ -14,6 +18,91 @@ from kv_ssd_sim.simulation.storage.offload import OffloadTimeline
 from kv_ssd_sim.simulation.storage.store import ObjectStore
 from kv_ssd_sim.simulation.storage.transfer import TransferPorts
 from kv_ssd_sim.simulation.timing import StepTiming
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(os.getenv("KV_SSD_RUN_NATIVE_TESTS") != "1", reason="requires native vLLM")
+@pytest.mark.parametrize("pressure", [False, True], ids=["no-pressure", "pressure-return"])
+def test_decode_on_evict_returns_after_idle(tmp_path, pressure):
+    source, out = tmp_path / "input.json", tmp_path / "run"
+    with tarfile.open(
+        PROJECT_ROOT / "evidence/large-ssd-staged-20261125/restore-runs.tar.xz"
+    ) as archive:
+        source.write_bytes(archive.extractfile("inputs/return-idle.json").read())
+    flags = [
+        str(source),
+        "--output",
+        str(out),
+        "--profile",
+        "reference-context",
+        "--volume-service",
+        "4x",
+        "--save-decode-cache",
+        "--offload-on-evict",
+        "--clients",
+        "1",
+        "--num-blocks",
+        "11",
+        "--max-model-len",
+        "12288",
+        "--segment-mib",
+        "1450" if pressure else "16000",
+        "--staging-mib",
+        "96",
+        "--quota-mib",
+        "2840",
+    ]
+    run(build_parser().parse_args(flags))
+    launch = json.loads((out / "launch.json").read_bytes())
+    assert (
+        launch["scheduler"]["save_decode_cache"]
+        and launch["scheduler"]["prefix_cache_retention_interval"] == 1536
+    )
+    assert (
+        launch["offload_policy"]["offload_on_evict"]
+        and not launch["offload_policy"]["offload_force_evict"]
+    )
+    report = json.loads((out / "summary.json").read_bytes())
+    events = [json.loads(row) for row in (out / "events.jsonl").read_bytes().splitlines()]
+    puts = {e["key"]: e for e in events if e["event"] == "put_complete"}
+    assert puts and report["native_master"]["admin_verified_keys"] == len(puts)
+    disk = json.loads((out / "ssd-summary.json").read_bytes())["scopes"]["full"]
+    if not pressure:
+        assert report["virtual_end_ns"] > 3 * 10**10
+        assert disk["write_bytes"] == disk["read_bytes"] == 0
+        assert report["counts"].get("offload_task_delivered", 0) == 0
+        assert all(
+            o["memory"] and not o["disk"] for o in json.loads((out / "objects.json").read_bytes())
+        )
+        return
+
+    delivered, submitted, published, evicted, reads = {}, {}, {}, {}, {}
+    for e in events:
+        name, key = e["event"], e.get("key")
+        if name == "offload_task_delivered":
+            original = puts[key]
+            assert e["time_ns"] == e["task_time_ns"] > original["time_ns"] == e["put_time_ns"]
+            assert all(e[k] == original[k] for k in ("owner", "bytes", "request", "rank", "group"))
+            delivered[key] = e
+        elif name == "disk_write_submit":
+            assert delivered[key]["time_ns"] <= e["time_ns"]
+            submitted[key] = e
+        elif name == "disk_publish":
+            assert submitted[key]["io_id"] == e["io_id"] and e["request"] == puts[key]["request"]
+            published[key] = e
+        elif name == "evict_memory":
+            assert key in published
+            evicted[key] = e
+        elif name == "get_disk":
+            assert key in evicted and e["request"] != puts[key]["request"]
+            reads[e["restore_id"]] = [name]
+        elif name in {"disk_read_complete", "h2d_complete"} and e["restore_id"] in reads:
+            reads[e["restore_id"]].append(name)
+    assert reads and all(
+        seq == ["get_disk", "disk_read_complete", "h2d_complete"] for seq in reads.values()
+    )
+    assert delivered.keys() == submitted.keys() == published.keys()
+    assert sum(e["bytes"] for e in published.values()) == disk["write_bytes"] > 0
 
 
 def test_supplied_device_and_ports_serve_both_offload_and_restore():
@@ -53,6 +142,72 @@ def test_inflight_native_put_charges_capacity_before_becoming_readable():
         assert store.rounds and store.reclaiming_rounds == 0
         store.finish_put(pending, {"rank": 0})
         assert store.batch_is_exist(["still-copying"]) == [1]
+
+
+def test_ordered_native_get_batch_preserves_leases_staging_and_duplicate_reads():
+    def run(grouped):
+        clock, events, acknowledged = Clock(), [], []
+        cfg = StoreConfig(1, 16 * MIB, MIB, 16 * MIB, offload_delay_ms=0, h2d_mib_s=1000)
+        with ObjectStore(clock, cfg, lambda op, **e: events.append((clock.now, op, e))) as store:
+            origin = {"rank": 0, "request": "return"}
+            for key in ("a", "b"):
+                assert store.put(key, MIB, origin) == 0
+            clock.advance(20_000_000)
+            store.drop_published_memory(origin)
+            assert store.put("ram", MIB, origin) == 0
+            descriptors = [(key, MIB, origin) for key in ("a", "ram", "a", "b")]
+            store.master.call = Mock(wraps=store.master.call)
+
+            def done():
+                acknowledged.append(clock.now)
+
+            if grouped:
+                store.get_batch([], on_complete=done)
+                store.get_batch(descriptors, on_complete=done)
+            else:
+                for key, size, source in descriptors:
+                    store.get(key, size, source, on_complete=done)
+            lookups = [c.args for c in store.master.call.call_args_list if c.args[0] == "get"]
+            clock.advance(100_000_000)
+            store.restores.assert_drained()
+        return events, acknowledged, lookups
+
+    scalar, scalar_acks, singles = run(False)
+    grouped, grouped_acks, batches = run(True)
+    assert grouped == scalar and grouped_acks == scalar_acks and len(grouped_acks) == 4
+    assert [e["key"] for _, op, e in grouped if op == "disk_read_submit"] == ["a", "a", "b"]
+    assert any(op == "staging_wait" for _, op, _ in grouped)
+    assert len(singles) == 4 and len(batches) == 1
+    assert batches[0][1] == singles[0][1]
+    assert batches[0][2:] == tuple(row[2] for row in singles)
+
+
+def test_custom_fifo_keeps_native_lookups_interleaved_with_each_submission():
+    clock = Clock()
+    config = StoreConfig(1, 16 * MIB, 4 * MIB, 16 * MIB, offload_delay_ms=0)
+    fifo = FifoSSD(1000, 1000)
+    order = []
+    with ObjectStore(clock, config, lambda *a, **k: None, device=fifo) as store:
+        origin = {"rank": 0}
+        for key in ("a", "b"):
+            assert store.put(key, MIB, origin) == 0
+        clock.advance(20_000_000)
+        store.drop_published_memory(origin)
+        native_call, submit = store.master.call, fifo.submit
+
+        def lookup(op, at, *args):
+            if op == "get":
+                order.append("query")
+            return native_call(op, at, *args)
+
+        def observe(op, *args):
+            order.append(op)
+            return submit(op, *args)
+
+        store.master.call, fifo.submit = lookup, observe
+        store.get_batch([("a", MIB, origin), ("b", MIB, origin)], on_complete=lambda: None)
+        clock.advance(100_000_000)
+        assert order == ["query", "read", "query", "read"]
 
 
 def test_native_source_pin_leases_and_eviction_during_idle():
@@ -436,12 +591,13 @@ def test_staged_subbatches_and_rank_receiver_wait_for_actual_get_callbacks():
     clock, issued = Clock(), []
     store = SimpleNamespace(config=SimpleNamespace(h2d_mib_s=100), emit=lambda *a, **k: None)
 
-    def get(key, size, origin, *, on_complete):
-        issued.append((clock.now, origin["request"], origin["rank"], key))
-        duration = (10 if key == "slow" else 1) + origin["rank"]
-        clock.at(clock.now + duration, on_complete)
+    def get_batch(batch, *, on_complete):
+        for key, _, origin in batch:
+            issued.append((clock.now, origin["request"], origin["rank"], key))
+            duration = (10 if key == "slow" else 1) + origin["rank"]
+            clock.at(clock.now + duration, on_complete)
 
-    store.get = get
+    store.get_batch = get_batch
     ranks = []
     for i in range(8):
         rank = MetadataRank.__new__(MetadataRank)

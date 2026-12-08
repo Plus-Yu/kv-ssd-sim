@@ -21,7 +21,7 @@ def simulate(admissions, scheduler, transfers, store, hash_unit, timing, record_
         clock.advance(clock.now)
         while admissions.ready:
             rid = admissions.ready.popleft()
-            row = admissions.rows[rid]
+            row = admissions.request(rid)
             params = SamplingParams(max_tokens=row["output_tokens"], ignore_eos=True, temperature=0)
             params.update_from_generation_config({}, 2)
             request = Request(

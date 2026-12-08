@@ -4,9 +4,14 @@ import hashlib
 import json
 import sqlite3
 
+import pytest
+
 from kv_ssd_sim.analysis.traffic import export_demand
+from kv_ssd_sim.simulation.clock import Clock
+from kv_ssd_sim.workload.arrivals import Admissions
 from kv_ssd_sim.workload.compiler import compile_window, render
 from kv_ssd_sim.workload.corpus import NS, SCHEMA, insert_session, session_calls, utc_ns
+from kv_ssd_sim.workload.day import compile_interval
 from kv_ssd_sim.workload.windows import candidates, select_warm_window, select_windows
 
 
@@ -163,3 +168,55 @@ def test_immutable_hash_content_keeps_following_blocks_aligned_when_estimates_dr
     assert (
         audit["canonical_minus_reported_tokens"] == 10 and audit["blocks_using_prior_length"] == 1
     )
+
+
+def test_interval_lazy_tokens_and_causal_history_match_the_expanded_input(tmp_path):
+    a = session(
+        "a",
+        [
+            request(1, "01", 1000, "session_start", 0),
+            request(2, "03", 100, "prev", 1000),
+            request(3, "04", 100, "prev", 900, 0),
+            request(4, "05", 100, "prev", 900),
+        ],
+    )
+    a["instances"][0]["requests"][1]["messages"][0]["tokens"] = 1600
+    b = session("b", [request(1, "02.1", 100, "session_start", 0)])
+    b["instances"][0]["requests"][0]["messages"].append({"role": "user", "tokens": 60})
+    source = tmp_path / "source"
+    out = tmp_path / "compact"
+    out.mkdir()
+    with sqlite3.connect(":memory:") as db, source.open("wb") as stream:
+        db.executescript(SCHEMA)
+        for session_data in (b, a):
+            line = json.dumps(session_data).encode() + b"\n"
+            insert_session(db, line, stream.tell(), session_data)
+            stream.write(line)
+        stream.flush()
+        start = utc_ns("2026-09-10T00:00:01Z")
+        window = compile_interval(
+            source, db, out, (start, start + NS, start + 5 * NS), 12288, "test"
+        )
+    assert window["anchor"] == "b/1" and window["warmup_source_requests"] == 1
+    assert [r["id"] for r in window["source_requests"]] == ["a/1", "b/1", "a/2"]
+    compact = out / "input.json"
+    admissions = Admissions([compact], [0], Clock(), 12288)
+    lengths = {}
+    for row, original in zip(
+        window["source_requests"],
+        (
+            a["instances"][0]["requests"][0],
+            b["instances"][0]["requests"][0],
+            a["instances"][0]["requests"][1],
+        ),
+        strict=True,
+    ):
+        tokens, _ = render(original, row["id"], lengths)
+        assert admissions.request(row["id"])["tokens"] == tokens
+        assert "tokens" not in admissions.rows[row["id"]]
+    assert admissions.rows["a/2"]["dependencies"] == [["a/1", "finish", 1000]]
+    damaged = json.loads(compact.read_bytes())
+    damaged["requests"][0]["prompt_sha256"] = "changed"
+    compact.write_text(json.dumps(damaged))
+    with pytest.raises(ValueError, match="digest mismatch"):
+        Admissions([compact], [0], Clock(), 12288).request("a/1")

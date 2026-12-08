@@ -161,6 +161,10 @@ def resolve_settings(args, plan, folder, fit):
         budgets["segment"],
         budgets["staging"],
         budgets["quota"],
+        offload_on_evict=args.offload_on_evict,
+        promotion_on_hit=args.promotion_on_hit,
+        promotion_admission_threshold=args.promotion_admission_threshold,
+        promotion_copy_mib_s=args.promotion_copy_mib_s,
         **store_args,
     )
     if volume:
@@ -308,9 +312,10 @@ def resolve_settings(args, plan, folder, fit):
             "request_ack": "all objects in all receiver sub-batches on all TP ranks complete",
         }
     manifest["source_sha256"] = package_source_hashes(relative_to=ROOT)
+    mode = "on-evict" if config.offload_on_evict else "eager"
     manifest["service_model"] = (
         "Native offset allocators, writer-preferred segments, global MasterService.BatchEvict, "
-        "eager offload with periodic client heartbeats, native bucket grouping and source leases, "
+        f"{mode} offload with periodic client heartbeats, native bucket grouping and source leases, "
         "one shared virtual FIFO for storage service, native FIFO bucket selection at the virtual payload quota, "
         "one memory read port per client."
     )

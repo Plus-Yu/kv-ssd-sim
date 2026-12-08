@@ -18,6 +18,7 @@ class TransferPorts:
         self.ready_order = itertools.count()
         self.busy_ranks = set()
         self.busy_memory_ports = set()
+        self.store_writes = {}
         self.copy_lane_ends = [0] * (config.host_copy_lanes or 0)
 
     def reserve_copy(self, size, rate_mib_s):
@@ -33,7 +34,20 @@ class TransferPorts:
         return start, end
 
     def busy(self):
-        return any(self.h2d_waiters) or bool(self.busy_ranks or self.busy_memory_ports)
+        return any(self.h2d_waiters) or bool(
+            self.busy_ranks or self.busy_memory_ports or self.store_writes
+        )
+
+    def write_store(self, owner, size, start, done):
+        self.store_writes.setdefault(owner, deque()).append(
+            (next(self.ready_order), size, start, done)
+        )
+        self._dispatch_h2d()
+
+    def _write_complete(self, owner, done):
+        self.busy_memory_ports.remove(owner)
+        done()
+        self._dispatch_h2d()
 
     def submit(self, transfer):
         self.record("h2d_ready", transfer.obj, transfer.origin, tier=transfer.tier)
@@ -42,15 +56,33 @@ class TransferPorts:
 
     def _dispatch_h2d(self):
         # FIFO among ready copies for each rank. A busy source port need not idle other ranks.
-        heads = sorted(
-            (q[0][0], rank)
+        heads = [
+            (q[0][0], rank, None)
             for rank, q in enumerate(self.h2d_waiters)
             if q and rank not in self.busy_ranks
-        )
-        for _, rank in heads:
+        ]
+        heads.extend((q[0][0], None, owner) for owner, q in self.store_writes.items())
+        for _, rank, target in sorted(heads):
+            if target is not None:
+                if target in self.busy_memory_ports:
+                    continue
+                q = self.store_writes[target]
+                _, size, start, done = q.popleft()
+                if not q:
+                    del self.store_writes[target]
+                self.busy_memory_ports.add(target)
+                start()
+                rate = self.config.promotion_copy_mib_s or self.config.memory_mib_s
+                self.clock.at(
+                    self.clock.now + math.ceil(size * 1e9 / (rate * MIB)),
+                    self._write_complete,
+                    target,
+                    done,
+                )
+                continue
             queue = self.h2d_waiters[rank]
             transfer = queue[0][1]
-            owner = transfer.obj.owner
+            owner = transfer.origin.get("owner", transfer.obj.owner)
             memory = transfer.tier == "memory"
             if memory and owner in self.busy_memory_ports:
                 continue
@@ -75,7 +107,7 @@ class TransferPorts:
         self.busy_ranks.remove(origin["rank"])
         self.record("h2d_complete", obj, origin, tier=transfer.tier)
         if transfer.tier == "memory":
-            self.busy_memory_ports.remove(obj.owner)
+            self.busy_memory_ports.remove(origin.get("owner", obj.owner))
         self.received(transfer)
         self._dispatch_h2d()
         if transfer.done:

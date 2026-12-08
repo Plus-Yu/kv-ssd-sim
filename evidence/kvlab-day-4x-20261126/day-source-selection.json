@@ -1,0 +1,60 @@
+{
+  "day": "2026-09-07",
+  "zone": "Asia/Shanghai",
+  "source_start_inclusive_ns": 1788710400000000000,
+  "source_end_exclusive_ns": 1788796800000000000,
+  "start_utc": "2026-09-06T16:00:00.000000000+0000",
+  "end_utc": "2026-09-07T16:00:00.000000000+0000",
+  "recording_first_request_local": "2026-09-06T00:09:30.884240082+0800",
+  "warmup_duration_ns": 85829115759918,
+  "context_limit": 1048576,
+  "source_sha256": "337a03810637e0d062c2f320bd6a17392a476fa19e196a80e3a7359a47731f61",
+  "source_revision": "5afaa89882fc2c24a3dcb8bcdcd0485770c5021d",
+  "sort": [
+    "request.ts",
+    "session_id",
+    "session_ordinal"
+  ],
+  "format": "One source request per line, with all recorded fields, session and instance metadata, source positions, parent ID and strict eligibility. The archive contains the selected source day. The earlier warmup is specified by the bounds above.",
+  "source_session_line_hashes_verified": 131,
+  "verified_session_hash_catalog_sha256": "66f9b3e64145f15720e64231e8f2e17b130ab408afd874ed72acec393f4412f3",
+  "warmup": {
+    "all_requests": 9864,
+    "all_sessions": 135,
+    "eligible_requests": 6285,
+    "eligible_sessions": 130,
+    "own_usage_incomplete": 1526,
+    "ancestor_usage_incomplete": 2053,
+    "recorded_input_tokens": 1934647932,
+    "eligible_input_tokens": 1292623263,
+    "eligible_output_tokens": 4399143,
+    "known_length_over_limit": 0
+  },
+  "measurement": {
+    "all_requests": 12753,
+    "all_sessions": 131,
+    "eligible_requests": 7931,
+    "eligible_sessions": 123,
+    "own_usage_incomplete": 3316,
+    "ancestor_usage_incomplete": 1506,
+    "recorded_input_tokens": 2406321558,
+    "eligible_input_tokens": 1857790791,
+    "eligible_output_tokens": 6065445,
+    "known_length_over_limit": 0
+  },
+  "eligible_calls_with_direct_preday_parent": 11,
+  "sessions_with_direct_preday_parent": 11,
+  "distinct_preday_ancestors": 1628,
+  "sessions_with_preday_ancestors": 11,
+  "counts_verified_after_decompression": {
+    "ancestor_usage_incomplete": 1506,
+    "own_usage_incomplete": 3316,
+    "eligible": 7931
+  },
+  "ordered_all_ids_sha256": "66b5b9c5a549a1874550217f8d10ccbe192953cfedc8ac7f45721bba2ccd1c62",
+  "ordered_eligible_ids_sha256": "591bd236e0a7429fcc75e565fce60469f8fa671ce04a67a046da61a99f5e9c03",
+  "archive": "day-requests.jsonl.gz",
+  "archive_bytes": 52229247,
+  "archive_sha256": "4db4187f604c92f973b8a9510f246cd2f1e3ab4e5eb5f0ec1257c5e5250eec3a",
+  "jsonl_sha256": "c1f8f13c828743b8680191f86e68b937f412f9e02e64ac9d790d88a607d39577"
+}

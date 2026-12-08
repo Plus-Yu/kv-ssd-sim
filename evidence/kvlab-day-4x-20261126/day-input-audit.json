@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "warmup": 6285,
+  "measurement": 7931,
+  "archive_sha256": "4db4187f604c92f973b8a9510f246cd2f1e3ab4e5eb5f0ec1257c5e5250eec3a",
+  "input_sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e",
+  "input_bytes": 30843471,
+  "verified_source_sessions": 242,
+  "anchor": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443"
+}

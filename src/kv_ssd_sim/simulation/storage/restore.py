@@ -24,7 +24,9 @@ class RestoreService:
         """Pin the selected replica until its reader has received the data."""
         staged = self.config.h2d_mib_s is not None
         size = obj.size
-        client = self.clients[obj.owner]
+        if self.config.promotion_on_hit:
+            origin = dict(origin, owner=obj.disk_owner if tier == "disk" else obj.owner)
+        client = self.clients[origin.get("owner", obj.owner)]
         if tier == "disk" and size > self.config.staging_bytes:
             raise ValueError("Object exceeds GET staging budget")
         obj.readers += 1
@@ -86,7 +88,7 @@ class RestoreService:
         return io.complete_ns
 
     def _staged_read(self, transfer):
-        self._disk_read(transfer.obj, transfer.origin, transfer.obj.owner, transfer)
+        self._disk_read(transfer.obj, transfer.origin, transfer.owner, transfer)
 
     def _received(self, transfer):
         if transfer.tier == "disk":

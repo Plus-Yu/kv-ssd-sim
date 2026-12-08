@@ -33,6 +33,8 @@ class Replica:
     disk_readers: int = 0
     on_disk_idle: Callable[[], None] | None = None
     bucket_id: int | None = None
+    disk_owner: int | None = None
+    group: int | None = None
 
 
 @dataclass
@@ -42,3 +44,7 @@ class Restore:
     tier: str
     done: Callable[[], None] | None
     complete_ns: int | None = None
+
+    @property
+    def owner(self):
+        return self.origin.get("owner", self.obj.owner)

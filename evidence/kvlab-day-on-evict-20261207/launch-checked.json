@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-07T10:36:06.521986+08:00",
+  "launch_sha256": "b615aa8975f816c50c1dd2a9cac427aabd8823675ced4ca5f5044e2dc3b4d0ab",
+  "baseline_sha256": "c8bb335264cae0af705c97a45015c50b059c00932ea301f80a00ff082ec8927a",
+  "build_sha256": "048b8bceb93678c9bb439ebf82231f32a5797e5f30bd32aa5b3cca27faa1941c",
+  "storage": {
+    "daily_input": true,
+    "requested_output": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run",
+    "physical_output": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run",
+    "events_path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+    "data_root": "/data/yzh",
+    "filesystem_device": 2064,
+    "free_bytes_at_start": 1054229520384,
+    "required_free_gib": 300
+  }
+}

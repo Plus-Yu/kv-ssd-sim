@@ -74,6 +74,21 @@ def main():
         bucket_header.write_text(
             header.replace(declaration, declaration + "\n    friend class ReplayBucketIndex;")
         )
+        # Observe nonempty native mailboxes without draining them early. The
+        # normal OffloadObjectHeartbeat still takes the tasks at client time.
+        mailbox = src / "mooncake-store/include/local_ssd/manager.h"
+        header = mailbox.read_text().replace(
+            "namespace mooncake {",
+            "namespace mooncake {\nnamespace test { class MasterServiceTestPeer; }",
+        )
+        for name in ("LocalSsdTaskMailbox", "LocalSsdManager"):
+            declaration = f"class {name} {{"
+            if header.count(declaration) != 1:
+                raise ValueError("Pinned LocalSSD mailbox header does not match")
+            header = header.replace(
+                declaration, declaration + "\n    friend class test::MasterServiceTestPeer;"
+            )
+        mailbox.write_text(header)
         includes = (
             "mooncake-store/include",
             "mooncake-common/include",

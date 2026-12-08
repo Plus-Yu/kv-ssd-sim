@@ -27,13 +27,16 @@ class Clock:
             return
         if until < self.now:
             raise ValueError("Clock moved backwards")
-        while self.events and self.events[0][0] <= until:
-            when, _, callback, args = heapq.heappop(self.events)
-            self._move(when)
-            callback(*args)
-        self._move(until)
+        while self.now < until or (self.events and self.events[0][0] <= until):
+            when = min(until, self.events[0][0]) if self.events else until
+            if when > self.now:
+                self._move(when)
+            # Native maintenance can wake a file owner before the old head of
+            # the heap. Recheck after moving the clock, including at equal time.
+            if self.events and self.events[0][0] == self.now:
+                _, _, callback, args = heapq.heappop(self.events)
+                callback(*args)
 
     def _move(self, when):
-        if self.on_advance and self.now != when:
-            self.on_advance(when)
-        self.now = when
+        reached = self.on_advance(when) if self.on_advance else None
+        self.now = when if reached is None else reached

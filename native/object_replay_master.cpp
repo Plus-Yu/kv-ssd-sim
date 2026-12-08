@@ -5,12 +5,15 @@
 
 #include <atomic>
 #include <chrono>
+#include <ctime>
+#include <limits>
 #include <iostream>
 #include <set>
 #include <sstream>
 
 namespace {
 std::atomic<int64_t> elapsed_ns{0};
+thread_local bool virtual_retry_clock = false;
 constexpr int64_t epoch_ns = 1700000000000000000LL;
 }  // namespace
 
@@ -18,6 +21,14 @@ constexpr int64_t epoch_ns = 1700000000000000000LL;
 // Python process, its scheduler, and the host keep their own clocks.
 std::chrono::system_clock::time_point std::chrono::system_clock::now() noexcept {
     return time_point(std::chrono::nanoseconds(epoch_ns + elapsed_ns.load()));
+}
+
+// Only the service dispatch thread runs the native promotion tracker in virtual time.
+std::chrono::steady_clock::time_point std::chrono::steady_clock::now() noexcept {
+    if (virtual_retry_clock) return time_point(std::chrono::nanoseconds(elapsed_ns.load()));
+    timespec ts{};
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return time_point(std::chrono::seconds(ts.tv_sec) + std::chrono::nanoseconds(ts.tv_nsec));
 }
 
 namespace mooncake::test {
@@ -32,6 +43,41 @@ class MasterServiceTestPeer {
     }
     static StorageUsage Usage(const MasterService& m) {
         return m.segment_manager_.GetMemoryUsage();
+    }
+    static bool HasOffload(const MasterService& m, const UUID& client) {
+        auto access = m.local_ssd_manager_.FindClient(client);
+        if (!access) throw std::logic_error("missing mounted local SSD");
+        auto& mailbox = access->record->mailbox;
+        MutexLocker lock(&mailbox.mutex_);
+        return !mailbox.pending_offloads_.empty();
+    }
+    static bool HasPromotion(const MasterService& m, const UUID& client) {
+        auto access = m.local_ssd_manager_.FindClient(client);
+        auto& mailbox = access->record->mailbox;
+        MutexLocker lock(&mailbox.mutex_);
+        return !mailbox.pending_promotions_.empty();
+    }
+    static int64_t RetryDue(const MasterService& m) {
+        const auto& tracker = m.promotion_candidates_;
+        std::lock_guard lock(tracker.mutex_);
+        return tracker.order_.empty() ? INT64_MAX :
+            tracker.order_.begin()->first.time_since_epoch().count();
+    }
+    static size_t Retry(MasterService& m) { return m.RunPromotionCandidateRetry(); }
+    static void Discard(MasterService& m) {
+        const auto now = std::chrono::system_clock::now();
+        std::shared_lock lock(m.master_state_mutex_);
+        m.VisitNamespaces([&](const TenantId&, metadata::Namespace& ns) {
+            m.DiscardExpiredProcessingReplicas(ns, now);
+        });
+        m.ReleaseExpiredDiscardedReplicas(now);
+    }
+    static auto Candidates(const MasterService& m) { return m.promotion_candidates_.count_.load(); }
+    static auto InFlight(const MasterService& m) { return m.promotion_in_flight_.load(); }
+    static bool HasAllocation(const MasterService& m, const TenantId& tenant, const std::string& key) {
+        MasterService::MetadataAccessorRO accessor(&m, tenant, key);
+        return accessor.Exists() && accessor.GetState().promotion_task &&
+               accessor.GetState().promotion_task->alloc_id != 0;
     }
     static constexpr int64_t period_ns = MasterService::kEvictionThreadSleepMs * 1000000;
     static bool UnderPressure(const MasterService& m) {
@@ -127,6 +173,16 @@ class Replay {
     std::vector<UUID> clients_;
     std::vector<std::string> segments_;
     std::vector<std::unique_ptr<ReplayBucketIndex>> disks_;
+    const bool on_evict_;
+    const bool promotion_;
+    const int64_t discard_interval_;
+    int64_t last_discard_ = 0;
+    std::string promotion_config_;
+    std::vector<bool> promotion_announced_;
+    std::set<std::string> active_allocations_;
+    RandomEngine promotion_rng_{0};
+    std::string offload_config_;
+    std::vector<bool> mailbox_announced_;
     std::set<std::string> resident_;  // Observation only, never passed to BatchEvict.
     int64_t next_tick_ = Peer::period_ns;
     static int mask(const GetReplicaListResponse& response) {
@@ -154,10 +210,39 @@ class Replay {
         }
     }
 
+    bool announce_promotions() {
+        bool woke = false;
+        for (size_t i = 0; i < clients_.size(); ++i) {
+            if (!promotion_announced_[i] && Peer::HasPromotion(master_, clients_[i])) {
+                promotion_announced_[i] = true;
+                std::cout << "promotion_ready " << elapsed_ns.load() << ' ' << i << '\n';
+                woke = true;
+            }
+        }
+        return woke;
+    }
+    int segment_owner(const Replica::Descriptor& desc) const {
+        const auto& endpoint = desc.get_memory_descriptor().buffer_descriptor.transport_endpoint_;
+        auto it = std::find(segments_.begin(), segments_.end(), endpoint);
+        if (it == segments_.end()) throw std::runtime_error("unknown allocation endpoint");
+        return int(it - segments_.begin());
+    }
    public:
     Replay(int clients, uint64_t capacity, int64_t quota, const MasterServiceConfig& cfg)
-        : master_(cfg) {
+: master_(cfg), on_evict_(cfg.offload_on_evict), promotion_(cfg.promotion_on_hit),
+          discard_interval_(cfg.put_start_release_timeout_sec * 1000000000LL + Peer::period_ns),
+          promotion_announced_(clients, false), mailbox_announced_(clients, false) {
         Peer::TakeClockOwnership(master_);
+        virtual_retry_clock = promotion_;
+        std::ostringstream promo;
+        promo << cfg.promotion_admission_threshold << ' ' << cfg.promotion_queue_limit
+              << ' ' << cfg.promotion_max_per_heartbeat;
+        promotion_config_ = promo.str();
+        std::ostringstream policy;
+        policy << cfg.enable_offload << ' ' << cfg.offload_on_evict << ' '
+               << cfg.offload_force_evict << ' ' << cfg.promotion_on_hit << ' '
+               << cfg.offloading_queue_limit << ' ' << cfg.offload_cap_ratio;
+        offload_config_ = policy.str();
         // Each segment has its own address space and offset allocator. Segment
         // endpoints distinguish identical addresses on different virtual clients.
         for (int i = 0; i < clients; ++i) {
@@ -177,17 +262,51 @@ class Replay {
         if (Peer::Usage(master_).capacity_bytes != clients * capacity)
             throw std::runtime_error("mounted capacity mismatch");
     }
-    void advance(int64_t until) {
+    void advance(int64_t until, bool yield_for_heartbeat) {
         if (until < elapsed_ns || until > INT64_MAX - epoch_ns)
             throw std::invalid_argument("virtual time out of range");
-        while (next_tick_ <= until && Peer::UnderPressure(master_)) {
+        while (next_tick_ <= until) {
+            const bool pressure = Peer::UnderPressure(master_);
+            if (!pressure) {
+                if (!promotion_) break;
+                const auto due = std::min(Peer::RetryDue(master_), last_discard_ + discard_interval_);
+                if (due > until) break;
+                next_tick_ = std::max(next_tick_, ((due + Peer::period_ns - 1) / Peer::period_ns) * Peer::period_ns);
+                if (next_tick_ > until) break;
+            }
             elapsed_ns = next_tick_;
-            const auto before = Peer::Usage(master_).used_bytes;
-            Peer::Round(master_);
-            const auto after = Peer::Usage(master_).used_bytes;
-            std::cout << "round " << next_tick_ << ' ' << before << ' ' << after << '\n';
-            if (before != after) changes(next_tick_);
+            if (pressure) {
+                const auto before = Peer::Usage(master_).used_bytes;
+                Peer::Round(master_);
+                const auto after = Peer::Usage(master_).used_bytes;
+                std::cout << "round " << next_tick_ << ' ' << before << ' ' << after << '\n';
+                if (before != after) changes(next_tick_);
+                last_discard_ = next_tick_;
+            } else if (next_tick_ >= last_discard_ + discard_interval_) {
+                if (Peer::InFlight(master_)) Peer::Discard(master_);
+                last_discard_ = next_tick_;
+            }
+            if (promotion_ && (pressure || next_tick_ == last_discard_)) {
+                for (auto it = active_allocations_.begin(); it != active_allocations_.end();) {
+                    if (Peer::HasAllocation(master_, tenant_, *it)) { ++it; continue; }
+                    std::cout << "promotion_expired " << next_tick_ << ' ' << encode(*it) << '\n';
+                    it = active_allocations_.erase(it);
+                }
+            }
+            bool wake = false;
+            if (pressure && on_evict_) {
+                for (size_t i = 0; i < clients_.size(); ++i) {
+                    if (!mailbox_announced_[i] && Peer::HasOffload(master_, clients_[i])) {
+                        std::cout << "offload_ready " << next_tick_ << ' ' << i << '\n';
+                        mailbox_announced_[i] = true;
+                        wake = true;
+                    }
+                }
+            }
+            if (promotion_ && Peer::RetryDue(master_) <= next_tick_ && Peer::Retry(master_))
+                wake |= announce_promotions();
             next_tick_ += Peer::period_ns;
+            if (wake && yield_for_heartbeat) return;
         }
         // With no pressure, an arbitrary number of empty ticks has no effect.
         next_tick_ = (until / Peer::period_ns + 1) * Peer::period_ns;
@@ -215,12 +334,7 @@ class Replay {
             if (!allocated) return std::to_string(int(allocated.error()));
             if (allocated->size() != 1 || !allocated->front().is_memory_replica())
                 throw std::runtime_error("unexpected allocation");
-            const auto& endpoint =
-                allocated->front().get_memory_descriptor().buffer_descriptor.transport_endpoint_;
-            auto found = std::find(segments_.begin(), segments_.end(), endpoint);
-            if (found == segments_.end()) throw std::runtime_error("unknown allocation endpoint");
-            const auto owner = found - segments_.begin();
-            result << 0 << ' ' << owner;
+            result << 0 << ' ' << segment_owner(allocated->front());
         } else if (op == "put_end") {
             const auto writer = integer();
             const auto k = key();
@@ -229,6 +343,7 @@ class Replay {
         } else if (op == "poll") {
             const auto owner = integer();
             auto tasks = take(master_.OffloadObjectHeartbeat(clients_.at(owner), true));
+            mailbox_announced_.at(owner) = false;
             std::unordered_map<std::string, int64_t> sizes;
             std::unordered_map<std::string, std::string> users;
             sizes.reserve(tasks.size());
@@ -289,8 +404,57 @@ class Replay {
             while (in >> h) keys.push_back(decode(h));
             for (auto value : master_.BatchExistKey(keys, tenant_)) result << int(take(value));
         } else if (op == "get") {
-            auto r = take(master_.GetReplicaList(key(), tenant_));
-            result << mask(r) << ' ' << r.lease_ttl_ms;
+            // One connector subbatch at one virtual instant. Even duplicate keys
+            // must execute the original lease-bearing lookup in input order.
+            const auto before = promotion_ ? Peer::InFlight(master_) : 0;
+            std::string h;
+            while (in >> h) {
+                auto r = take(master_.GetReplicaList(decode(h), tenant_));
+                result << mask(r) << ' ' << r.lease_ttl_ms << ' ';
+            }
+            if (promotion_ && Peer::InFlight(master_) > before) announce_promotions();
+        } else if (op == "promotion_poll") {
+            const auto owner = integer();
+            const auto tasks = take(master_.PromotionObjectHeartbeat(clients_.at(owner)));
+            promotion_announced_.at(owner) = false;
+            for (const auto& task : tasks) result << encode(task.key) << ' ' << task.size << ' ';
+            if (!tasks.empty()) announce_promotions();
+        } else if (op == "promotion_alloc") {
+            const auto owner = integer(), size = integer();
+            const auto k = key();
+            // Use the wheel's normal random allocator, with a repeatable stream
+            // for the new no-preference call alone. Ordinary PUTs keep their RNG.
+            auto& engine = threadLocalRandomEngine();
+            std::swap(engine, promotion_rng_);
+            auto r = master_.PromotionAllocStart(clients_.at(owner), k, tenant_, size, {});
+            std::swap(engine, promotion_rng_);
+            if (!r) return std::to_string(int(r.error()));
+            active_allocations_.insert(k);
+            result << 0 << ' ' << segment_owner(r->memory_descriptor);
+        } else if (op == "promotion_publish" || op == "promotion_fail") {
+            const auto owner = integer();
+            const auto k = key();
+            auto r = op == "promotion_publish" ?
+                master_.NotifyPromotionSuccess(clients_.at(owner), k, tenant_) :
+                master_.NotifyPromotionFailure(clients_.at(owner), k, tenant_);
+            active_allocations_.erase(k);
+            if (r && op == "promotion_publish") resident_.insert(k);
+            result << (r ? 0 : int(r.error()));
+        } else if (op == "promotion_due") {
+            const auto due = Peer::RetryDue(master_);
+            result << (due == INT64_MAX ? -1 : std::max(next_tick_,
+                ((due + Peer::period_ns - 1) / Peer::period_ns) * Peer::period_ns));
+        } else if (op == "promotion_config") {
+            return promotion_config_;
+        } else if (op == "promotion_stats") {
+            auto& s = MasterMetricManager::instance();
+            result << Peer::InFlight(master_) << ' ' << Peer::Candidates(master_)
+                   << ' ' << s.get_promotion_admitted() << ' ' << s.get_promotion_completed()
+                   << ' ' << s.get_promotion_completed_bytes() << ' ' << s.get_promotion_failed()
+                   << ' ' << s.get_promotion_expired() << ' ' << s.get_promotion_cancelled()
+                   << ' ' << s.get_promotion_rejected_frequency() << ' ' << s.get_promotion_rejected_watermark()
+                   << ' ' << s.get_promotion_rejected_cap() << ' ' << s.get_promotion_candidate_admitted()
+                   << ' ' << s.get_promotion_candidate_expired_evaluated() << ' ' << s.get_promotion_candidate_expired_unevaluated();
         } else if (op == "inspect") {
             result << inspect(key());
         } else if (op == "disk_candidate") {
@@ -315,6 +479,10 @@ class Replay {
         } else if (op == "usage") {
             auto usage = Peer::Usage(master_);
             result << usage.used_bytes << ' ' << usage.capacity_bytes << ' ' << Peer::period_ns;
+        } else if (op == "offload_config") {
+            return offload_config_;
+        } else if (op == "advance_work") {
+            result << elapsed_ns.load();
         } else if (op != "advance") {
             throw std::invalid_argument("unknown replay operation");
         }
@@ -324,13 +492,20 @@ class Replay {
 }  // namespace
 
 int main(int argc, char** argv) try {
-    if (argc != 7)
-        throw std::invalid_argument("expected clients segment quota lease_ms high_watermark ratio");
+    if (argc != 7 && argc != 8 && argc != 10)
+        throw std::invalid_argument("expected clients segment quota lease_ms high_watermark ratio [on_evict [promotion threshold]]");
     mooncake::MasterServiceConfig cfg;
     cfg.default_kv_lease_ttl = std::stoull(argv[4]);
     cfg.eviction_high_watermark_ratio = std::stod(argv[5]);
     cfg.eviction_ratio = std::stod(argv[6]);
     cfg.enable_offload = true;
+    cfg.offload_on_evict = argc >= 8 && std::stoi(argv[7]) == 1;
+    if (argc == 10) {
+        cfg.promotion_on_hit = std::stoi(argv[8]) == 1;
+        const int threshold = std::stoi(argv[9]);
+        if (threshold < 1 || threshold > 255) throw std::invalid_argument("promotion threshold");
+        cfg.promotion_admission_threshold = threshold;
+    }
     cfg.memory_allocator = mooncake::BufferAllocatorType::OFFSET;
     Replay replay(std::stoi(argv[1]), std::stoull(argv[2]), std::stoll(argv[3]), cfg);
     std::cout << "ready 1\n" << std::flush;
@@ -341,7 +516,7 @@ int main(int argc, char** argv) try {
         int64_t at;
         if (!(in >> op >> at)) throw std::invalid_argument("missing operation or time");
         if (op == "close") break;
-        replay.advance(at);
+        replay.advance(at, op == "advance_work");
         auto result = replay.dispatch(op, in);
         std::cout << "ok " << result << '\n' << std::flush;
     }

@@ -1,0 +1,9 @@
+{
+  "compiled_short": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/promotion-20261208/cli-repeat",
+  "native_binary": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/promotion-20261208/build/master",
+  "off_warm_pressure": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/promotion-20261208/regression/test_decode_on_evict_returns_a1/run",
+  "prior_control": "/home/yzh/projects/kv-ssd-sim/evidence/kvlab-day-on-evict-20261207",
+  "formal_dir": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208",
+  "study_day": "2026-09-07",
+  "timezone": "Asia/Shanghai"
+}

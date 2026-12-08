@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .ledger import decode_event
 from .reuse import describe_traffic
 
 
@@ -16,9 +17,9 @@ def export_demand(folder, events, end_ns, requests):
     pending = {}
     completed = []
     anchors = []
-    with events.open() as source:
+    with events.open("rb") as source:
         for line in source:
-            e = json.loads(line)
+            e = decode_event(line)
             name = e["event"]
             if name == "measurement_anchor":
                 anchors.append(e)
@@ -37,6 +38,7 @@ def export_demand(folder, events, end_ns, requests):
                     raise ValueError(f"Duplicate SSD submission {identity}")
                 pending[identity] = {
                     "op": "read" if name == "disk_read_submit" else "write",
+                    **({k: e[k] for k in ("purpose", "promotion_id")} if "purpose" in e else {}),
                     "request": e["request"],
                     "rank": e["rank"],
                     "key": e["key"],

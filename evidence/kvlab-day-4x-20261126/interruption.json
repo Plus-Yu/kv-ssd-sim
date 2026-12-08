@@ -1,0 +1,29 @@
+{
+  "complete": false,
+  "accepted_in_pair": false,
+  "scope": "initial day-on attempt",
+  "clock": "Asia/Shanghai",
+  "shutdown_wtmp": "2026-11-27T13:02:20+08:00",
+  "next_boot_wtmp": "2026-11-27T13:33:42+08:00",
+  "host_wtmp_lines": [
+    "reboot   system boot  5.15.0-140-gener 2026-11-27T13:33:42+08:00   still running",
+    "shutdown system down  5.15.0-140-gener 2026-11-27T13:02:20+08:00 - 2026-11-27T13:33:42+08:00  (00:31)"
+  ],
+  "last_recorded_host_write": "2026-11-27T13:02:03.222691+08:00",
+  "warm_finished": 6285,
+  "measurement_admitted": 7336,
+  "measurement_finished": 7325,
+  "measurement_expected": 7931,
+  "measurement_not_finished": 606,
+  "last_monitor_sample": "2026-11-27T13:01:13.679478+08:00",
+  "source_prefix_bytes": 245205258982,
+  "archived_prefix_bytes": 245205019792,
+  "last_bytes_saved": 239190,
+  "original_writer": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-on/.events-bulk-writer",
+  "archived_prefix": "/data/yzh/kv-ssd-sim-day4x-wtFNxlAT/day-on/events.jsonl",
+  "last_bytes_file": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/recovery-20261127/interrupted-last-bytes.bin",
+  "last_bytes_sha256": "78190b70622055326f6516ecfe1f50764324bdebcc6ae4df4406e8c0494e9cc0",
+  "original_launch_sha256": "c8bb335264cae0af705c97a45015c50b059c00932ea301f80a00ff082ec8927a",
+  "replacement_started_at": "2026-11-27T15:07:26+08:00",
+  "replacement_raw_dir": "/data/yzh/kv-ssd-sim-day4x-wtFNxlAT/day-on-retry-20261127"
+}

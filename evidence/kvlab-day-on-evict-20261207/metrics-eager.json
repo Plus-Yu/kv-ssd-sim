@@ -1,0 +1,559 @@
+{
+  "status": "verified",
+  "run": "/data/yzh/kv-ssd-sim-day4x-wtFNxlAT/day-on-retry-20261127",
+  "mode": "eager",
+  "raw_sha256": "a8bcab06035e49da80f7741f93847b99d734e9fb1ac97e0f1ac2d13bfeba2e64",
+  "raw_bytes": 258149925865,
+  "measure_anchor_ns": 87971195484902,
+  "last_response_ns": 212622986054872,
+  "virtual_end_ns": 212626280000000,
+  "columns": [
+    "occurrences",
+    "bytes"
+  ],
+  "object_io": {
+    "warmup": {
+      "MLA": {
+        "put_complete": [
+          340013,
+          601643483136
+        ],
+        "get_memory": [
+          629712,
+          1114257752064
+        ],
+        "get_disk": [
+          632880,
+          1119863439360
+        ],
+        "disk_write_submit": [
+          340013,
+          601643483136
+        ],
+        "disk_read_submit": [
+          632880,
+          1119863439360
+        ],
+        "disk_publish": [
+          340013,
+          601643483136
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          1262592,
+          2234121191424
+        ]
+      },
+      "KDA": {
+        "put_complete": [
+          543336,
+          10173336330240
+        ],
+        "get_memory": [
+          1488,
+          27861073920
+        ],
+        "get_disk": [
+          840,
+          15728025600
+        ],
+        "disk_write_submit": [
+          543336,
+          10173336330240
+        ],
+        "disk_read_submit": [
+          840,
+          15728025600
+        ],
+        "disk_publish": [
+          543336,
+          10173336330240
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          2328,
+          43589099520
+        ]
+      }
+    },
+    "measurement": {
+      "MLA": {
+        "put_complete": [
+          1578623,
+          2793329197056
+        ],
+        "get_memory": [
+          32684264,
+          57833889988608
+        ],
+        "get_disk": [
+          24937048,
+          44125408198656
+        ],
+        "disk_write_submit": [
+          1578623,
+          2793329197056
+        ],
+        "disk_read_submit": [
+          24937048,
+          44125408198656
+        ],
+        "disk_publish": [
+          1578623,
+          2793329197056
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          57621312,
+          101959298187264
+        ]
+      },
+      "KDA": {
+        "put_complete": [
+          1830930,
+          34282040371200
+        ],
+        "get_memory": [
+          97063,
+          1817392081920
+        ],
+        "get_disk": [
+          9713,
+          181864657920
+        ],
+        "disk_write_submit": [
+          1830930,
+          34282040371200
+        ],
+        "disk_read_submit": [
+          9713,
+          181864657920
+        ],
+        "disk_publish": [
+          1830930,
+          34282040371200
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          106776,
+          1999256739840
+        ]
+      }
+    },
+    "after_anchor": {
+      "MLA": {
+        "put_complete": [
+          1578623,
+          2793329197056
+        ],
+        "get_memory": [
+          32684264,
+          57833889988608
+        ],
+        "get_disk": [
+          24937048,
+          44125408198656
+        ],
+        "disk_write_submit": [
+          1578623,
+          2793329197056
+        ],
+        "disk_read_submit": [
+          24937048,
+          44125408198656
+        ],
+        "disk_publish": [
+          1578623,
+          2793329197056
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          57621312,
+          101959298187264
+        ]
+      },
+      "KDA": {
+        "put_complete": [
+          1830930,
+          34282040371200
+        ],
+        "get_memory": [
+          97063,
+          1817392081920
+        ],
+        "get_disk": [
+          9713,
+          181864657920
+        ],
+        "disk_write_submit": [
+          1830930,
+          34282040371200
+        ],
+        "disk_read_submit": [
+          9713,
+          181864657920
+        ],
+        "disk_publish": [
+          1830930,
+          34282040371200
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          106776,
+          1999256739840
+        ]
+      }
+    },
+    "after_last_response": {
+      "MLA": {
+        "put_complete": [
+          0,
+          0
+        ],
+        "get_memory": [
+          0,
+          0
+        ],
+        "get_disk": [
+          0,
+          0
+        ],
+        "disk_write_submit": [
+          9,
+          15925248
+        ],
+        "disk_read_submit": [
+          0,
+          0
+        ],
+        "disk_publish": [
+          9,
+          15925248
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          0,
+          0
+        ]
+      },
+      "KDA": {
+        "put_complete": [
+          0,
+          0
+        ],
+        "get_memory": [
+          0,
+          0
+        ],
+        "get_disk": [
+          0,
+          0
+        ],
+        "disk_write_submit": [
+          48,
+          898744320
+        ],
+        "disk_read_submit": [
+          0,
+          0
+        ],
+        "disk_publish": [
+          48,
+          898744320
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          0,
+          0
+        ]
+      }
+    },
+    "full": {
+      "MLA": {
+        "put_complete": [
+          1918636,
+          3394972680192
+        ],
+        "get_memory": [
+          33313976,
+          58948147740672
+        ],
+        "get_disk": [
+          25569928,
+          45245271638016
+        ],
+        "disk_write_submit": [
+          1918636,
+          3394972680192
+        ],
+        "disk_read_submit": [
+          25569928,
+          45245271638016
+        ],
+        "disk_publish": [
+          1918636,
+          3394972680192
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          58883904,
+          104193419378688
+        ]
+      },
+      "KDA": {
+        "put_complete": [
+          2374266,
+          44455376701440
+        ],
+        "get_memory": [
+          98551,
+          1845253155840
+        ],
+        "get_disk": [
+          10553,
+          197592683520
+        ],
+        "disk_write_submit": [
+          2374266,
+          44455376701440
+        ],
+        "disk_read_submit": [
+          10553,
+          197592683520
+        ],
+        "disk_publish": [
+          2374266,
+          44455376701440
+        ],
+        "offload_task_delivered": [
+          0,
+          0
+        ],
+        "offload_rejected": [
+          0,
+          0
+        ],
+        "offload_unqueued": [
+          0,
+          0
+        ],
+        "put_rejected": [
+          0,
+          0
+        ],
+        "h2d_complete": [
+          109104,
+          2042845839360
+        ]
+      }
+    }
+  },
+  "tokens": {
+    "warmup": {
+      "prompt_tokens": 1292623263,
+      "output_tokens": 4399143,
+      "local_reuse_tokens": 1227235840,
+      "external_load_tokens": 20201472,
+      "computed_prompt_tokens": 45185951,
+      "preemptions": 0,
+      "requests": 6285
+    },
+    "measurement": {
+      "prompt_tokens": 1857790791,
+      "output_tokens": 6065445,
+      "local_reuse_tokens": 720356096,
+      "external_load_tokens": 921940992,
+      "computed_prompt_tokens": 215493703,
+      "preemptions": 0,
+      "requests": 7931
+    },
+    "full": {
+      "prompt_tokens": 3150414054,
+      "output_tokens": 10464588,
+      "local_reuse_tokens": 1947591936,
+      "external_load_tokens": 942142464,
+      "computed_prompt_tokens": 260679654,
+      "preemptions": 0,
+      "requests": 14216
+    }
+  },
+  "d2h_save_bytes_by_source": {
+    "warmup": 10774979813376,
+    "measurement": 37075369568256
+  },
+  "h2d_bytes": {
+    "memory": 60793400896512,
+    "disk": 45442864321536
+  },
+  "events": {
+    "evict_memory": 4210470,
+    "evict_disk": 2285026,
+    "offload_task_delivered": 0,
+    "disk_publish": 4292902,
+    "offload_rejected": 0,
+    "offload_unqueued": 0,
+    "put_rejected": 0
+  },
+  "eviction_bytes": {
+    "evict_memory": 46937947379712,
+    "evict_disk": 26441382958080
+  },
+  "ssd_windows": {
+    "full": {
+      "start_ns": 0,
+      "end_ns": 212626280000000,
+      "bins": 21263,
+      "read_bytes": 45442864321536,
+      "write_bytes": 47850349381632,
+      "read_peak_10s_bytes": 214987087872,
+      "write_peak_10s_bytes": 8238237696
+    },
+    "measurement": {
+      "start_ns": 87971195484902,
+      "end_ns": 212626280000000,
+      "bins": 12466,
+      "read_bytes": 44307272856576,
+      "write_bytes": 37075369568256,
+      "read_peak_10s_bytes": 202820345856,
+      "write_peak_10s_bytes": 8217492480
+    }
+  },
+  "tail_submitted_bytes": 914669568,
+  "tail_completed_bytes": 914669568,
+  "native_task_audit": null
+}

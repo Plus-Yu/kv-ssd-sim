@@ -1,0 +1,455 @@
+{
+  "trial": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo",
+  "source_files": [
+    "input-{window}/input.json",
+    "input-{window}/window.json",
+    "{window}-{policy}/events.jsonl",
+    "{window}-{policy}/requests.json",
+    "{window}-{policy}/summary.json"
+  ],
+  "paired_launch_profile": "reference-context, 4x, Decode save off/on",
+  "denominators": {
+    "measurement_source": "Source ordinals 33 through the last request of each window, including all subsequent writes attributed to those requests.",
+    "target_anchor": "Logical SSD submit time at or after target admission of source ordinal 33 in the same run.",
+    "exclusive": "Full-window checkpoint/content key written with Decode save on and absent from the complete off-run write set. The producing request defines its cohort.",
+    "later_input_match": "Content-identical token prefix strictly shorter than another request’s prompt whose target admission is at or after completion of all 24 earlier Store PUTs in the on run. This counts an opportunity, once per originating checkpoint.",
+    "later_local_hit_endpoint": "Additionally the native request record reports local_reuse_tokens exactly equal to that checkpoint position. This indicates local prefix reuse, independently of the SSD copy.",
+    "all_measurement_checkpoints": "For each policy separately, compare every checkpoint first written by a measured request against the actual later inputs and deepest native local hit in that same run, with the same Store-completion and target-admission cut. The last eligible 128-aligned input point is floor((prompt_tokens - 1) / 128) * 128. Other input points may include an exactly block-aligned full input.",
+    "get": "One actual get_memory or get_disk raw event. Unique keys and per-rank repeated reads are counted separately.",
+    "concentration": "Rank each measured request by its signed on-minus-off count of all KDA checkpoints attributed to that source. The denominator is their sum, including negative deltas. The top decile includes ceil(measured requests / 10) requests.",
+    "key_check": "Every KDA snapshot is identified by a prefix length and the hash of its token bytes; these identities were cross-checked bidirectionally against the native prefix hashes and 24 distinct group/rank shards per snapshot."
+  },
+  "windows": {
+    "134": {
+      "input_validation": {
+        "verified_prompts": 134,
+        "verified_prompt_tokens": 14958999,
+        "min_input_token_id": 13316,
+        "max_input_token_id": 19715,
+        "synthetic_output_token_id": 100,
+        "unique_kda_prefix_keys_cross_checked_across_policies": 404,
+        "compiled_input_sha256": "42674a1157152f80ea1cdce0f77f3b191dd89c9acfa62bc338ce11955463f6f3"
+      },
+      "measurement_source_requests": 102,
+      "measurement_source_vs_time_cut": {
+        "off": {
+          "all_object_write_bytes_full_window": 99461357568,
+          "all_object_write_bytes_by_warmup_source": 24063123456,
+          "all_object_write_bytes_by_measurement_source": 75398234112,
+          "all_object_write_bytes_submitted_from_target_anchor": 76341215232,
+          "warmup_source_bytes_submitted_from_anchor": 942981120,
+          "measurement_source_bytes_submitted_before_anchor": 0
+        },
+        "on": {
+          "all_object_write_bytes_full_window": 190871470080,
+          "all_object_write_bytes_by_warmup_source": 54208217088,
+          "all_object_write_bytes_by_measurement_source": 136663252992,
+          "all_object_write_bytes_submitted_from_target_anchor": 137237354496,
+          "warmup_source_bytes_submitted_from_anchor": 574101504,
+          "measurement_source_bytes_submitted_before_anchor": 0
+        }
+      },
+      "write_growth_on_minus_off_bytes": {
+        "full_window": 91410112512,
+        "warmup_source": 30145093632,
+        "measurement_source": 61265018880,
+        "from_target_anchor": 60896139264,
+        "from_target_anchor_minus_measurement_source": -368879616,
+        "relative_change_in_delta_percent": -0.6021047944546067
+      },
+      "concentration_by_measurement_request": {
+        "top_decile_rounded_up_request_count": 11,
+        "top_decile_net_added_checkpoints": 108,
+        "top_decile_fraction_of_net": 0.7941176470588235,
+        "requests_more_equal_fewer": [
+          41,
+          59,
+          2
+        ],
+        "net_added_checkpoints": 136,
+        "top_10_net_added_checkpoints": 107,
+        "top_10_fraction_of_net": 0.7867647058823529,
+        "top_10_request_ids_by_net_added_checkpoints": [
+          "7e43fea4-006c-4813-a1f5-b8327cdcc423/1973584",
+          "0e553ba8-7a69-4af4-bdab-d72c7318b8c9/1973574",
+          "7e43fea4-006c-4813-a1f5-b8327cdcc423/1973582",
+          "0e553ba8-7a69-4af4-bdab-d72c7318b8c9/1973573",
+          "7e43fea4-006c-4813-a1f5-b8327cdcc423/1973589",
+          "7e43fea4-006c-4813-a1f5-b8327cdcc423/1973592",
+          "40846415-9e7e-461e-9235-b905350683e0/1973550",
+          "0e553ba8-7a69-4af4-bdab-d72c7318b8c9/1973576",
+          "7e43fea4-006c-4813-a1f5-b8327cdcc423/1973641",
+          "40846415-9e7e-461e-9235-b905350683e0/1973534"
+        ]
+      },
+      "checkpoint_key_changes_other_than_on_only": {},
+      "on_only_kda_checkpoints": {
+        "warmup": {
+          "within_prompt": {
+            "new_checkpoint_prefixes": 57,
+            "write_bytes": 25614213120,
+            "with_a_later_equal_input_prefix": 29,
+            "also_a_later_native_local_hit_endpoint": 2,
+            "later_native_local_hit_requests": 2
+          },
+          "beyond_prompt": {
+            "new_checkpoint_prefixes": 10,
+            "write_bytes": 4493721600,
+            "with_a_later_equal_input_prefix": 0,
+            "also_a_later_native_local_hit_endpoint": 0,
+            "later_native_local_hit_requests": 0
+          }
+        },
+        "measurement": {
+          "within_prompt": {
+            "new_checkpoint_prefixes": 112,
+            "write_bytes": 50329681920,
+            "with_a_later_equal_input_prefix": 66,
+            "also_a_later_native_local_hit_endpoint": 6,
+            "later_native_local_hit_requests": 6
+          },
+          "beyond_prompt": {
+            "new_checkpoint_prefixes": 24,
+            "write_bytes": 10784931840,
+            "with_a_later_equal_input_prefix": 0,
+            "also_a_later_native_local_hit_endpoint": 0,
+            "later_native_local_hit_requests": 0
+          }
+        }
+      },
+      "all_measurement_kda_checkpoints_by_position_and_later_reuse": {
+        "off": {
+          "last_128_aligned_input_point": {
+            "checkpoint_prefixes": 102,
+            "write_bytes": 45835960320,
+            "with_a_later_equal_input_prefix": 80,
+            "also_a_later_native_local_hit_endpoint": 80,
+            "later_native_local_hit_requests": 86
+          },
+          "other_input_point": {
+            "checkpoint_prefixes": 52,
+            "write_bytes": 23367352320,
+            "with_a_later_equal_input_prefix": 48,
+            "also_a_later_native_local_hit_endpoint": 10,
+            "later_native_local_hit_requests": 11
+          }
+        },
+        "on": {
+          "last_128_aligned_input_point": {
+            "checkpoint_prefixes": 102,
+            "write_bytes": 45835960320,
+            "with_a_later_equal_input_prefix": 80,
+            "also_a_later_native_local_hit_endpoint": 79,
+            "later_native_local_hit_requests": 82
+          },
+          "other_input_point": {
+            "checkpoint_prefixes": 164,
+            "write_bytes": 73697034240,
+            "with_a_later_equal_input_prefix": 114,
+            "also_a_later_native_local_hit_endpoint": 16,
+            "later_native_local_hit_requests": 17
+          },
+          "beyond_prompt": {
+            "checkpoint_prefixes": 24,
+            "write_bytes": 10784931840,
+            "with_a_later_equal_input_prefix": 0,
+            "also_a_later_native_local_hit_endpoint": 0,
+            "later_native_local_hit_requests": 0
+          }
+        }
+      },
+      "object_gets_from_store": {
+        "off": [],
+        "on": []
+      },
+      "measurement_receivers_by_on_local_hit_endpoint": [
+        {
+          "endpoint_status": "both_policies",
+          "producing_cohort": "measurement",
+          "requests": 93,
+          "requests_with_less_prefill_computation": 4,
+          "prompt_compute_tokens_saved": 23424
+        },
+        {
+          "endpoint_status": "both_policies",
+          "producing_cohort": "warmup",
+          "requests": 1,
+          "requests_with_less_prefill_computation": 0,
+          "prompt_compute_tokens_saved": 0
+        },
+        {
+          "endpoint_status": "no_local_prefix",
+          "producing_cohort": "none",
+          "requests": 2,
+          "requests_with_less_prefill_computation": 0,
+          "prompt_compute_tokens_saved": 0
+        },
+        {
+          "endpoint_status": "on_exclusive",
+          "producing_cohort": "measurement",
+          "requests": 6,
+          "requests_with_less_prefill_computation": 6,
+          "prompt_compute_tokens_saved": 149504
+        }
+      ],
+      "paired_compute_summary": {
+        "requests_with_fewer_computed_tokens": 10,
+        "prompt_tokens_saved": 172928,
+        "delta_local_reuse_tokens": 172928,
+        "delta_external_load_tokens": 0,
+        "computed_prompt_tokens_saved_by_requests_with_external_load_in_either_case": 0
+      },
+      "paired_store_recipients": []
+    },
+    "359": {
+      "input_validation": {
+        "verified_prompts": 359,
+        "verified_prompt_tokens": 36826093,
+        "min_input_token_id": 13316,
+        "max_input_token_id": 19715,
+        "synthetic_output_token_id": 100,
+        "unique_kda_prefix_keys_cross_checked_across_policies": 1595,
+        "compiled_input_sha256": "88858beabba114764fd175170b92f49b6052fb1ff836f7a71b816b06e5aaf704"
+      },
+      "measurement_source_requests": 327,
+      "measurement_source_vs_time_cut": {
+        "off": {
+          "all_object_write_bytes_full_window": 361112813568,
+          "all_object_write_bytes_by_warmup_source": 35747315712,
+          "all_object_write_bytes_by_measurement_source": 325365497856,
+          "all_object_write_bytes_submitted_from_target_anchor": 325365497856,
+          "warmup_source_bytes_submitted_from_anchor": 0,
+          "measurement_source_bytes_submitted_before_anchor": 0
+        },
+        "on": {
+          "all_object_write_bytes_full_window": 761827737600,
+          "all_object_write_bytes_by_warmup_source": 90777747456,
+          "all_object_write_bytes_by_measurement_source": 671049990144,
+          "all_object_write_bytes_submitted_from_target_anchor": 674432252928,
+          "warmup_source_bytes_submitted_from_anchor": 3382262784,
+          "measurement_source_bytes_submitted_before_anchor": 0
+        }
+      },
+      "write_growth_on_minus_off_bytes": {
+        "full_window": 400714924032,
+        "warmup_source": 55030431744,
+        "measurement_source": 345684492288,
+        "from_target_anchor": 349066755072,
+        "from_target_anchor_minus_measurement_source": 3382262784,
+        "relative_change_in_delta_percent": 0.9784247947061903
+      },
+      "concentration_by_measurement_request": {
+        "top_decile_rounded_up_request_count": 33,
+        "top_decile_net_added_checkpoints": 234,
+        "top_decile_fraction_of_net": 0.30708661417322836,
+        "requests_more_equal_fewer": [
+          263,
+          57,
+          7
+        ],
+        "net_added_checkpoints": 762,
+        "top_10_net_added_checkpoints": 113,
+        "top_10_fraction_of_net": 0.14829396325459318,
+        "top_10_request_ids_by_net_added_checkpoints": [
+          "bb7647cd-3bf7-43ee-94d9-deb7ab4d142f/2168334",
+          "1fdb9013-a928-4274-b9ff-bd2eaf69737a/2168409",
+          "1fdb9013-a928-4274-b9ff-bd2eaf69737a/2168412",
+          "11479e06-40c1-472d-aac4-fa490b37861a/2168621",
+          "11479e06-40c1-472d-aac4-fa490b37861a/2168624",
+          "bb7647cd-3bf7-43ee-94d9-deb7ab4d142f/2168398",
+          "bb7647cd-3bf7-43ee-94d9-deb7ab4d142f/2168400",
+          "11479e06-40c1-472d-aac4-fa490b37861a/2168582",
+          "11479e06-40c1-472d-aac4-fa490b37861a/2168632",
+          "bb7647cd-3bf7-43ee-94d9-deb7ab4d142f/2168353"
+        ]
+      },
+      "checkpoint_key_changes_other_than_on_only": {
+        "writer_off_measurement_on_warmup": 4,
+        "off_only_measurement": 1
+      },
+      "on_only_kda_checkpoints": {
+        "warmup": {
+          "within_prompt": {
+            "new_checkpoint_prefixes": 100,
+            "write_bytes": 44937216000,
+            "with_a_later_equal_input_prefix": 48,
+            "also_a_later_native_local_hit_endpoint": 10,
+            "later_native_local_hit_requests": 10
+          },
+          "beyond_prompt": {
+            "new_checkpoint_prefixes": 18,
+            "write_bytes": 8088698880,
+            "with_a_later_equal_input_prefix": 0,
+            "also_a_later_native_local_hit_endpoint": 0,
+            "later_native_local_hit_requests": 0
+          }
+        },
+        "measurement": {
+          "within_prompt": {
+            "new_checkpoint_prefixes": 523,
+            "write_bytes": 235021639680,
+            "with_a_later_equal_input_prefix": 187,
+            "also_a_later_native_local_hit_endpoint": 67,
+            "later_native_local_hit_requests": 67
+          },
+          "beyond_prompt": {
+            "new_checkpoint_prefixes": 244,
+            "write_bytes": 109646807040,
+            "with_a_later_equal_input_prefix": 0,
+            "also_a_later_native_local_hit_endpoint": 0,
+            "later_native_local_hit_requests": 0
+          }
+        }
+      },
+      "all_measurement_kda_checkpoints_by_position_and_later_reuse": {
+        "off": {
+          "last_128_aligned_input_point": {
+            "checkpoint_prefixes": 327,
+            "write_bytes": 146944696320,
+            "with_a_later_equal_input_prefix": 37,
+            "also_a_later_native_local_hit_endpoint": 37,
+            "later_native_local_hit_requests": 44
+          },
+          "other_input_point": {
+            "checkpoint_prefixes": 317,
+            "write_bytes": 142450974720,
+            "with_a_later_equal_input_prefix": 271,
+            "also_a_later_native_local_hit_endpoint": 241,
+            "later_native_local_hit_requests": 264
+          }
+        },
+        "on": {
+          "last_128_aligned_input_point": {
+            "checkpoint_prefixes": 327,
+            "write_bytes": 146944696320,
+            "with_a_later_equal_input_prefix": 37,
+            "also_a_later_native_local_hit_endpoint": 37,
+            "later_native_local_hit_requests": 40
+          },
+          "other_input_point": {
+            "checkpoint_prefixes": 835,
+            "write_bytes": 375225753600,
+            "with_a_later_equal_input_prefix": 457,
+            "also_a_later_native_local_hit_endpoint": 233,
+            "later_native_local_hit_requests": 273
+          },
+          "beyond_prompt": {
+            "checkpoint_prefixes": 244,
+            "write_bytes": 109646807040,
+            "with_a_later_equal_input_prefix": 0,
+            "also_a_later_native_local_hit_endpoint": 0,
+            "later_native_local_hit_requests": 0
+          }
+        }
+      },
+      "object_gets_from_store": {
+        "off": [],
+        "on": [
+          {
+            "tier": "get_memory",
+            "object_type": "KDA",
+            "key_membership": "shared_key",
+            "writer_cohort": "warmup",
+            "other_policy_writer_cohort": "measurement",
+            "occurrences": 24,
+            "unique_keys": 24,
+            "read_bytes": 449372160,
+            "recipient_request_ids": [
+              "11479e06-40c1-472d-aac4-fa490b37861a/2168573"
+            ]
+          },
+          {
+            "tier": "get_memory",
+            "object_type": "KDA",
+            "key_membership": "shared_key",
+            "writer_cohort": "warmup",
+            "other_policy_writer_cohort": "warmup",
+            "occurrences": 24,
+            "unique_keys": 24,
+            "read_bytes": 449372160,
+            "recipient_request_ids": [
+              "11479e06-40c1-472d-aac4-fa490b37861a/2168583"
+            ]
+          },
+          {
+            "tier": "get_memory",
+            "object_type": "MLA",
+            "key_membership": "shared_key",
+            "writer_cohort": "warmup",
+            "other_policy_writer_cohort": "warmup",
+            "occurrences": 2880,
+            "unique_keys": 360,
+            "read_bytes": 5096079360,
+            "recipient_request_ids": [
+              "11479e06-40c1-472d-aac4-fa490b37861a/2168573",
+              "11479e06-40c1-472d-aac4-fa490b37861a/2168583"
+            ]
+          }
+        ]
+      },
+      "measurement_receivers_by_on_local_hit_endpoint": [
+        {
+          "endpoint_status": "both_policies",
+          "producing_cohort": "measurement",
+          "requests": 246,
+          "requests_with_less_prefill_computation": 98,
+          "prompt_compute_tokens_saved": 526720
+        },
+        {
+          "endpoint_status": "both_policies",
+          "producing_cohort": "warmup",
+          "requests": 12,
+          "requests_with_less_prefill_computation": 4,
+          "prompt_compute_tokens_saved": 36864
+        },
+        {
+          "endpoint_status": "no_local_prefix",
+          "producing_cohort": "none",
+          "requests": 2,
+          "requests_with_less_prefill_computation": 0,
+          "prompt_compute_tokens_saved": 0
+        },
+        {
+          "endpoint_status": "on_exclusive",
+          "producing_cohort": "measurement",
+          "requests": 67,
+          "requests_with_less_prefill_computation": 67,
+          "prompt_compute_tokens_saved": 311424
+        }
+      ],
+      "paired_compute_summary": {
+        "requests_with_fewer_computed_tokens": 169,
+        "prompt_tokens_saved": 875008,
+        "delta_local_reuse_tokens": 828928,
+        "delta_external_load_tokens": 46080,
+        "computed_prompt_tokens_saved_by_requests_with_external_load_in_either_case": 0
+      },
+      "paired_store_recipients": [
+        {
+          "request_id": "11479e06-40c1-472d-aac4-fa490b37861a/2168573",
+          "local_reuse_tokens_off": 30720,
+          "local_reuse_tokens_on": 0,
+          "external_load_tokens_off": 0,
+          "external_load_tokens_on": 30720,
+          "computed_prompt_tokens_off": 18537,
+          "computed_prompt_tokens_on": 18537,
+          "on_kda_memory_gets": 24,
+          "on_mla_memory_gets": 1920,
+          "on_memory_gets_of_on_exclusive_keys": 0
+        },
+        {
+          "request_id": "11479e06-40c1-472d-aac4-fa490b37861a/2168583",
+          "local_reuse_tokens_off": 15360,
+          "local_reuse_tokens_on": 0,
+          "external_load_tokens_off": 0,
+          "external_load_tokens_on": 15360,
+          "computed_prompt_tokens_off": 15719,
+          "computed_prompt_tokens_on": 15719,
+          "on_kda_memory_gets": 24,
+          "on_mla_memory_gets": 960,
+          "on_memory_gets_of_on_exclusive_keys": 0
+        }
+      ]
+    }
+  }
+}

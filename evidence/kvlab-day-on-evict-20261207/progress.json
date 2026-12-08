@@ -1,0 +1,11 @@
+{
+  "stamp": "2026-12-07T21:07:35.365828+08:00",
+  "warm_finished": 6285,
+  "warm_expected": 6285,
+  "measurement_finished": 7931,
+  "measurement_expected": 7931,
+  "raw_bytes": 276407458265,
+  "new_bytes": 3099,
+  "offset": 276407458265,
+  "phase": "native_complete"
+}

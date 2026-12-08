@@ -26,14 +26,21 @@ def verify(folder):
         raise ValueError(f"Incomplete run in {folder}")
     memory, disk = set(), set()
     reads, starts, completions, gets, restores = (Counter() for _ in range(5))
-    published_bytes = copied_bytes = 0
+    published_bytes = copied_bytes = promotion_reads = 0
     disk_reads = []
     first_write = None
     with (folder / "events.jsonl").open() as stream:
         for line in stream:
             row = json.loads(line)
             event, key, size = row["event"], row.get("key"), row.get("bytes", 0)
-            if event == "put_complete":
+            if row.get("purpose") == "promotion" and event == "disk_read_submit":
+                if key not in disk:
+                    raise ValueError(f"Promotion read an unpublished disk replica: {row}")
+                promotion_reads += size
+                continue
+            if row.get("purpose") == "promotion" and event == "disk_read_complete":
+                continue
+            if event in ("put_complete", "promotion_published"):
                 memory.add(key)
             elif event == "evict_memory":
                 memory.remove(key)
@@ -92,7 +99,7 @@ def verify(folder):
         or copied_bytes != sizes.get("put_allocated", 0)
         or full["write_bytes"] != published_bytes
         or full["write_bytes"] != sizes.get("disk_write_submit", 0)
-        or full["read_bytes"] != sum(item[-1] * n for item, n in reads.items())
+        or full["read_bytes"] != sum(item[-1] * n for item, n in reads.items()) + promotion_reads
     ):
         raise ValueError(f"GET, PUT or SSD accounting failed in {folder}")
     if launch.get("restore_path") == "host-staged" and audit_restores(folder) != load(

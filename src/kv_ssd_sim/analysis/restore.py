@@ -6,6 +6,9 @@ import math
 from collections import Counter
 from pathlib import Path
 
+from .ledger import decode_event
+from .promotion import PromotionAudit
+
 COMMON = ("h2d_ready", "h2d_start", "h2d_complete")
 MEMORY = ("get_memory", *COMMON, "get_complete")
 DISK = (
@@ -39,13 +42,17 @@ def audit(folder, summary=None):
     counts, sizes, h2d_ns, queue_ns = Counter(), Counter(), Counter(), Counter()
     peak_ranks = waits = wait_ns = max_disk_lag = disk_lag = 0
     previous_time = last_restore_id = 0
-    with (folder / "events.jsonl").open() as stream:
+    promotion = PromotionAudit(launch)
+    with (folder / "events.jsonl").open("rb") as stream:
         for line in stream:
-            row = json.loads(line)
+            row = decode_event(line)
             event, now = row["event"], row["time_ns"]
             if now < previous_time:
                 raise ValueError("Nonmonotonic event clock")
             previous_time = now
+            if row.get("purpose") == "promotion":
+                promotion.accept(row, used, peaks, busy_source)
+                continue
             if event == "load_start":
                 load_id = row["load_id"]
                 if load_id in loads or row["ranks"] != 8:
@@ -135,7 +142,9 @@ def audit(folder, summary=None):
                 if now != ready:
                     raise ValueError(f"Incorrect H2D readiness: {row}")
             elif event == "h2d_start":
-                if rank in busy_rank or (tier == "memory" and owner in busy_source):
+                if rank in busy_rank or (
+                    tier == "memory" and (owner in busy_source or owner in promotion.ports)
+                ):
                     raise ValueError(f"Overlapping H2D or memory source service: {row}")
                 busy_rank[rank] = rid
                 if tier == "memory":
@@ -172,7 +181,12 @@ def audit(folder, summary=None):
         or any("complete_ns" not in job for job in loads.values())
         or peaks != [c["peak_restore_staging_bytes"] for c in summary["clients"]]
         or used != [c["restore_staging_bytes"] for c in summary["clients"]]
-        or sizes["ssd_read"] != load("ssd-summary.json")["scopes"]["full"]["read_bytes"]
+        or promotion.tasks
+        or promotion.ports
+        or promotion.published_bytes != summary["bytes"].get("promotion_published", 0)
+        or promotion.failed != summary["counts"].get("promotion_failed", 0)
+        or sizes["ssd_read"] + promotion.read_bytes
+        != load("ssd-summary.json")["scopes"]["full"]["read_bytes"]
         or any(sizes[t] != summary["bytes"].get("get_" + t, 0) for t in ("memory", "disk"))
     ):
         raise ValueError("Unfinished restore or inconsistent SSD/GET/staging totals")
@@ -182,7 +196,16 @@ def audit(folder, summary=None):
     return {
         "gets": {t: counts[t] for t in ("memory", "disk")},
         "h2d_bytes": {t: sizes[t] for t in ("memory", "disk")},
-        "ssd_read_bytes": sizes["ssd_read"],
+        "ssd_read_bytes": sizes["ssd_read"] + promotion.read_bytes,
+        **(
+            {
+                "demand_ssd_read_bytes": sizes["ssd_read"],
+                "promotion_ssd_read_bytes": promotion.read_bytes,
+                "promotion_published_bytes": promotion.published_bytes,
+            }
+            if promotion.enabled
+            else {}
+        ),
         "peak_concurrent_h2d_ranks": peak_ranks,
         "h2d_service_ns_sum": dict(h2d_ns),
         "h2d_queue_ns_sum": dict(queue_ns),

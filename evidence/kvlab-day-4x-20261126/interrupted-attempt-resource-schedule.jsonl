@@ -1,0 +1,3 @@
+{"event": "on_suspended", "stamp": "2026-11-27T01:46:32.240826+08:00", "free_bytes": 78765989888, "pids": [2073820, 2073923], "reason": "reserve system volume for the OFF event ledger; true file writes only"}
+{"event": "resume_condition", "stamp": "2026-11-27T04:33:53.095183+08:00", "free_bytes": 105046392832, "reason": "OFF has a verified bulk-backed ledger, ON writer and offset independently restored, and sufficient host memory and space available for both jobs"}
+{"event": "on_resumed", "stamp": "2026-11-27T04:33:53.146041+08:00", "free_bytes": 105046183936, "suspended_wall_s": 10040.905}

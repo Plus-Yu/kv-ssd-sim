@@ -1,0 +1,86 @@
+{
+  "scope": "state at each run’s admission of the first measured request",
+  "request": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+  "eager_audit": "/home/yzh/projects/kv-ssd-sim/evidence/kvlab-day-4x-20261126/day-on-audited.json",
+  "eager_audit_sha256": "9e05a52f400b4be18f1c4e7192be8d2eeed9931cae6907935d77ee7dea43bc2a",
+  "on_evict_live_source": {
+    "recorded": "2026-12-07T12:01:59.909658+08:00",
+    "source": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+    "scope": "measured anchor as read from live source",
+    "anchor": {
+      "time_ns": 87971195484902,
+      "event": "measurement_anchor",
+      "request": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+      "allocated_bytes": 900225137664,
+      "capacity_bytes": 1024000000000,
+      "local_pool_usage": 0.0,
+      "local_cached_hashes": 2616,
+      "in_progress_allocations": 0,
+      "memory_payload_bytes": 900225137664,
+      "reserved_disk_bytes": 10293301075968,
+      "published_disk_bytes": 10293301075968,
+      "counts": {
+        "put_allocated": 883349,
+        "put_complete": 883349,
+        "get_memory": 630729,
+        "h2d_ready": 1264920,
+        "h2d_start": 1264920,
+        "h2d_complete": 1264920,
+        "get_complete": 1264920,
+        "offload_task_delivered": 842471,
+        "disk_write_submit": 842471,
+        "disk_write_start": 842471,
+        "disk_publish": 842471,
+        "evict_memory": 806256,
+        "get_disk": 634191,
+        "staging_reserve": 634191,
+        "disk_read_submit": 634191,
+        "disk_read_start": 634191,
+        "disk_read_complete": 634191,
+        "staging_release": 634191
+      }
+    }
+  },
+  "state": {
+    "time_ns": {
+      "eager": 87971195484902,
+      "on_evict": 87971195484902,
+      "delta": 0
+    },
+    "allocated_bytes": {
+      "eager": 913435683840,
+      "on_evict": 900225137664,
+      "delta": -13210546176
+    },
+    "capacity_bytes": {
+      "eager": 1024000000000,
+      "on_evict": 1024000000000,
+      "delta": 0
+    },
+    "memory_payload_bytes": {
+      "eager": 913435683840,
+      "on_evict": 900225137664,
+      "delta": -13210546176
+    },
+    "published_disk_bytes": {
+      "eager": 10774979813376,
+      "on_evict": 10293301075968,
+      "delta": -481678737408
+    },
+    "reserved_disk_bytes": {
+      "eager": 10774979813376,
+      "on_evict": 10293301075968,
+      "delta": -481678737408
+    },
+    "in_progress_allocations": {
+      "eager": 0,
+      "on_evict": 0,
+      "delta": 0
+    },
+    "local_cached_hashes": {
+      "eager": 2616,
+      "on_evict": 2616,
+      "delta": 0
+    }
+  }
+}

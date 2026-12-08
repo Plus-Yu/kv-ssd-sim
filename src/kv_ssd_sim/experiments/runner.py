@@ -16,6 +16,7 @@ from ..simulation.storage.offload import OffloadTimeline
 from ..simulation.storage.store import ObjectStore
 from ..simulation.storage.transfer import TransferPorts
 from ..workload.arrivals import Admissions
+from .output import prepare_output
 from .profiles import PROFILE_FILES
 from .settings import apply_calibration, resolve_settings
 
@@ -24,6 +25,16 @@ def build_parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("inputs", type=Path, nargs="+")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--data-root",
+        type=Path,
+        help="Place the physical output on this volume (default for kvlab days: /data/<user>)",
+    )
+    p.add_argument(
+        "--min-free-gib",
+        type=int,
+        help="Minimum free GiB on the output volume before launch (kvlab day default: 300)",
+    )
     p.add_argument(
         "--offset-s", type=float, action="append", help="One root offset per input (seconds)"
     )
@@ -87,6 +98,22 @@ def build_parser():
         type=float,
         help="Virtual client's offload heartbeat interval",
     )
+    p.add_argument(
+        "--offload-on-evict",
+        action="store_true",
+        help="Defer offload selection to native memory eviction",
+    )
+    p.add_argument(
+        "--promotion-on-hit",
+        action="store_true",
+        help="Run native SSD-to-DRAM hot-object promotion",
+    )
+    p.add_argument("--promotion-admission-threshold", type=int, default=2)
+    p.add_argument(
+        "--promotion-copy-mib-s",
+        type=float,
+        help="Staging-to-Store DRAM bandwidth per target segment (defaults to memory-mib-s)",
+    )
     p.add_argument("--high-watermark", type=float)
     p.add_argument("--eviction-ratio", type=float)
     p.add_argument("--disk-high-watermark", type=float)
@@ -143,7 +170,7 @@ def run(args, *, device_factory=default_device, transfer_factory=TransferPorts):
     clock = Clock()
     limit = min(max_len, (blocks - 2) * plan["geometry"]["manager_block_tokens"])
     admissions = Admissions(args.inputs, settings.offsets, clock, limit)
-    args.output.mkdir(parents=True, exist_ok=False)
+    prepare_output(args.output, admissions.trace_ids, args.data_root, args.min_free_gib)
 
     def write(name, data):
         (args.output / name).write_text(json.dumps(data, indent=2) + "\n")
@@ -158,7 +185,7 @@ def run(args, *, device_factory=default_device, transfer_factory=TransferPorts):
             if event == "bucket_timing":
                 timings.write(json.dumps(fields) + "\n")
 
-        device = device_factory(settings.store)
+        device = None if device_factory is default_device else device_factory(settings.store)
         with ObjectStore(
             clock,
             settings.store,
@@ -185,6 +212,43 @@ def run(args, *, device_factory=default_device, transfer_factory=TransferPorts):
                         "transfer_implementation"
                     ]
             manifest["native_master"] = store.master.provenance
+            if settings.store.offload_on_evict or settings.store.promotion_on_hit:
+                enabled, selected, forced, promotion, limit, ratio = store.master.call(
+                    "offload_config", clock.now
+                )
+                manifest["offload_policy"] = {
+                    "enable_offload": bool(int(enabled)),
+                    "offload_on_evict": bool(int(selected)),
+                    "offload_force_evict": bool(int(forced)),
+                    "promotion_on_hit": bool(int(promotion)),
+                    "offloading_queue_limit": int(limit),
+                    "offload_cap_ratio": float(ratio),
+                    "bucket_eviction": "FIFO",
+                    "flush_partial_buckets": True,
+                }
+                manifest["clock"]["final_boundary"] = (
+                    "first native maintenance boundary after the last event, then drain delivered work"
+                )
+            if settings.store.promotion_on_hit:
+                threshold, limit, per_poll = map(int, store._call("promotion_config"))
+                if (
+                    not manifest["offload_policy"]["promotion_on_hit"]
+                    or threshold != settings.store.promotion_admission_threshold
+                ):
+                    raise RuntimeError("Native promotion configuration differs from the launch")
+                manifest["promotion_policy"] = {
+                    "admission_threshold": threshold,
+                    "queue_limit": limit,
+                    "max_per_heartbeat": per_poll,
+                    "allocator_random_seed": 0,
+                    "copy_mib_s_per_target": settings.store.promotion_copy_mib_s
+                    or settings.store.memory_mib_s,
+                    "copy_model": "host staging to target Store DRAM, shares the target memory port with foreground reads; effective bandwidth scenario",
+                    "clock": "virtual main-thread retry and native task expiry",
+                }
+                manifest["clock"]["final_boundary"] = (
+                    "drain delivered I/O, native mailboxes and bounded candidate retries"
+                )
             with metadata_scheduler(
                 store, plan, allocation.kv_cache_groups, blocks, max_len, **settings.scheduler
             ) as (
@@ -215,7 +279,7 @@ def run(args, *, device_factory=default_device, transfer_factory=TransferPorts):
                     settings.timing,
                     settings.record_steps,
                 )
-            clock.advance((clock.now // store.period + 1) * store.period)
+            store.finish_maintenance()
             store_summary = store.summary()
     touches = sum(store.counts[x] for x in ("put_complete", "get_memory", "get_disk"))
     traffic, reuses = describe_traffic(
@@ -234,6 +298,11 @@ def run(args, *, device_factory=default_device, transfer_factory=TransferPorts):
                 "owner": obj.owner if obj else None,
                 "memory": bool(obj and obj.memory),
                 "disk": bool(obj and obj.disk),
+                **(
+                    {"disk_owner": obj.disk_owner if obj and obj.disk else None}
+                    if settings.store.promotion_on_hit
+                    else {}
+                ),
             }
         )
     write("objects.json", objects)

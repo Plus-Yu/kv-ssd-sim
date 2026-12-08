@@ -21,8 +21,8 @@ def checksum(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def build_info():
-    folder = Path(os.environ.get("KV_SSD_OBJECT_MASTER_DIR", ROOT / ".object-replay-build"))
+def build_info(source_root=ROOT):
+    folder = Path(os.environ.get("KV_SSD_OBJECT_MASTER_DIR", source_root / ".object-replay-build"))
     binary = folder / "master"
     if not (folder / "build.json").is_file():
         raise RuntimeError(
@@ -36,8 +36,8 @@ def build_info():
         or checksum(Path(info["wheel_dso"]).with_name("mooncake_master"))
         != info["online_master_sha256"]
         or checksum(binary) != info["executable_sha256"]
-        or checksum(ROOT / "native/object_replay_master.cpp") != info["driver_source_sha256"]
-        or checksum(ROOT / "scripts/build_object_master.py") != info["builder_sha256"]
+        or checksum(source_root / "native/object_replay_master.cpp") != info["driver_source_sha256"]
+        or checksum(source_root / "scripts/build_object_master.py") != info["builder_sha256"]
     ):
         raise RuntimeError(
             "Native master build differs from the pinned sources or wheel. Rebuild it."
@@ -72,6 +72,9 @@ class NativeMaster:
                     str(int(config.lease_ms)),
                     str(config.high_watermark),
                     str(config.eviction_ratio),
+                    str(int(config.offload_on_evict)),
+                    str(int(config.promotion_on_hit)),
+                    str(config.promotion_admission_threshold),
                 ],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
@@ -101,7 +104,13 @@ class NativeMaster:
             tag, _, payload = line.rstrip("\n").partition(" ")
             if tag == "ok":
                 return payload.split()
-            if tag not in ("evicted", "round"):
+            if tag not in (
+                "evicted",
+                "round",
+                "offload_ready",
+                "promotion_ready",
+                "promotion_expired",
+            ):
                 raise RuntimeError(f"Unexpected native master response: {line}")
             self.event(tag, *payload.split())
         raise self.failure(op)

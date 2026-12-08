@@ -262,8 +262,7 @@ class MetadataRank:
             if batches:
                 batch = batches.popleft()
                 acknowledged = after_all(len(batch), next_batch)
-                for key, size, origin in batch:
-                    self.store.get(key, size, origin, on_complete=acknowledged)
+                self.store.get_batch(batch, on_complete=acknowledged)
                 return
             self.store.emit(
                 "rank_load_complete", request=meta.req_id, rank=self.port.rank, load_id=load_id

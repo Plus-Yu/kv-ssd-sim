@@ -104,7 +104,7 @@ def audit_run(folder):
                 for scope in ("full", "measurement") if submit >= anchor else ("full",):
                     scopes[scope]["by_client"][owner][op] += row["bytes"]
                     scopes[scope]["by_type"][groups[row["group"]]][op] += row["bytes"]
-                    if op == "read":
+                    if op == "read" and row.get("purpose") != "promotion":
                         reads[scope][read_identity(row)] += 1
     if reads["full"] != Counter(map(read_identity, checked["disk_read_events"])):
         raise ValueError("File reads and rank-level disk GET identities differ")

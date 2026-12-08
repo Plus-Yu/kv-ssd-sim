@@ -1,0 +1,105 @@
+[
+  {
+    "directory": ".object-replay-build/trials/promotion-20261208/cli-repeat",
+    "profile_sha256": "8c1d97afc1e46216b6d570a4bca74566c1e87c6fc8afa4b8c7813dabf579bd7e",
+    "max_model_len": 12288,
+    "requests": 4,
+    "unique_keys": 98,
+    "local_reuse_tokens": 0,
+    "natural_disk_gets": 11,
+    "natural_disk_keys": 4,
+    "memory_gets": 109,
+    "first_write_submit_ns": 20000000000,
+    "last_request_finished_ns": 35443994274,
+    "write_submitted_after_foreground_bytes": 1769472,
+    "read_bytes": 72096768,
+    "write_bytes": 1292396544,
+    "end_ns": 40070000000,
+    "disk_read_events": [
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 0,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 1,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 2,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 3,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 3,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:mamba_state@store_schema:7167693a1fc69203@tp_rank:3@pcp0@dcp0@pp_rank:0@group:0@44f827e0ee7f2bc836c204f8e5e4ac1f54c3d4f10ac2d8c7f35ea5bb52e56b04",
+        "bytes": 18723840
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 3,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:mamba_state@store_schema:7167693a1fc69203@tp_rank:3@pcp0@dcp0@pp_rank:0@group:2@44f827e0ee7f2bc836c204f8e5e4ac1f54c3d4f10ac2d8c7f35ea5bb52e56b04",
+        "bytes": 18723840
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 4,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 5,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 6,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 7,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@14da1a67d70bfe559a4bff9222beef957c6c2ec26e56e36bbb45a2dcaabed28e",
+        "bytes": 1769472
+      },
+      {
+        "time_ns": 35390117659,
+        "request": "unseen-prefix-return/1",
+        "rank": 7,
+        "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:mamba_state@store_schema:7167693a1fc69203@tp_rank:7@pcp0@dcp0@pp_rank:0@group:0@44f827e0ee7f2bc836c204f8e5e4ac1f54c3d4f10ac2d8c7f35ea5bb52e56b04",
+        "bytes": 18723840
+      }
+    ],
+    "sha256": {
+      "launch.json": "2ae4720f3b5328025064168bdf644792ace932b8b519be2faa8d0c343b21c801",
+      "events.jsonl": "f81977774086fc3b5e2c5452bb8ac226e3be767f29ee68870907c5aa28cc91d1",
+      "summary.json": "c43e2bac910e1b5fc671c98e32374aecf6691057875bacabc1da41a0b66765c0",
+      "ssd-summary.json": "9b9c1492d366087de5942a5512395000582e2693a36930950067a204c85e2c25",
+      "requests.json": "2557c4a2fb34851084a102776b0b3bca7ab77699991522c6dc9fa0007bffa4ea"
+    }
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "profile": "reference-context",
+  "client_quota_bytes": 2977955840,
+  "total_quota_bytes": 2977955840,
+  "effective_bytes_s": {
+    "write": 20000000000.0,
+    "read": 27200000000.0
+  },
+  "scopes": {
+    "full": {
+      "by_client": [
+        {
+          "read": 72096768,
+          "write": 1292396544
+        }
+      ],
+      "by_type": {
+        "MLA": {
+          "read": 15925248,
+          "write": 56623104
+        },
+        "KDA": {
+          "read": 56171520,
+          "write": 1235773440
+        }
+      },
+      "start_ns": 0,
+      "end_ns": 40070000000,
+      "bins": 5,
+      "read_bytes": 72096768,
+      "write_bytes": 1292396544,
+      "read_peak_10s_bytes": 70327296,
+      "write_peak_10s_bytes": 1292396544,
+      "disk_reads": {
+        "occurrences": 11,
+        "unique_keys": 4,
+        "bytes": 70327296
+      }
+    },
+    "measurement": {
+      "by_client": [
+        {
+          "read": 72096768,
+          "write": 0
+        }
+      ],
+      "by_type": {
+        "MLA": {
+          "read": 15925248,
+          "write": 0
+        },
+        "KDA": {
+          "read": 56171520,
+          "write": 0
+        }
+      },
+      "start_ns": 35390117659,
+      "end_ns": 40070000000,
+      "bins": 1,
+      "read_bytes": 72096768,
+      "write_bytes": 0,
+      "read_peak_10s_bytes": 72096768,
+      "write_peak_10s_bytes": 0,
+      "disk_reads": {
+        "occurrences": 11,
+        "unique_keys": 4,
+        "bytes": 70327296
+      }
+    }
+  },
+  "unique_objects": 98,
+  "write_identity_sha256": "b6bea5e5a2e984f30063e34d808add03c64041169f3b4998c5e5fb4ad3bbf3f8",
+  "memory_gets": 109,
+  "evicted_memory_objects": 14,
+  "evicted_disk_objects": 0,
+  "peak_disk_bytes_by_client": [
+    1292396544
+  ],
+  "anchor": {
+    "time_ns": 35390117659,
+    "event": "measurement_anchor",
+    "request": "unseen-prefix-return/1",
+    "allocated_bytes": 1098080256,
+    "capacity_bytes": 1310720000,
+    "local_pool_usage": 0.0,
+    "local_cached_hashes": 6,
+    "in_progress_allocations": 0,
+    "memory_payload_bytes": 1098080256,
+    "reserved_disk_bytes": 1292396544,
+    "published_disk_bytes": 1292396544,
+    "counts": {
+      "put_allocated": 98,
+      "put_complete": 98,
+      "put_rejected": 6,
+      "offload_task_delivered": 98,
+      "disk_write_submit": 98,
+      "disk_write_start": 98,
+      "disk_publish": 98,
+      "evict_memory": 14
+    },
+    "promotion": {
+      "in_flight": 0,
+      "candidates": 0,
+      "admitted": 0,
+      "completed": 0,
+      "completed_bytes": 0,
+      "failed": 0,
+      "expired": 0,
+      "cancelled": 0,
+      "frequency_rejections": 0,
+      "watermark_rejections": 0,
+      "cap_rejections": 0,
+      "retry_admitted": 0,
+      "candidate_expired_evaluated": 0,
+      "candidate_expired_unevaluated": 0
+    }
+  },
+  "requests_admitted_before_anchor": 3,
+  "requests_finished_before_anchor": 3,
+  "last_request_finished_ns": 35443994274,
+  "last_io_complete_ns": 40064684884,
+  "drain_after_last_finish_ns": 4620690610,
+  "submitted_after_last_finish_bytes": {
+    "read": 1769472,
+    "write": 0
+  },
+  "outstanding_at_last_finish_bytes": {
+    "read": 0,
+    "write": 0
+  },
+  "peak_outstanding_bytes": 257565696,
+  "volume_ios": {
+    "read": 12,
+    "write": 6
+  }
+}

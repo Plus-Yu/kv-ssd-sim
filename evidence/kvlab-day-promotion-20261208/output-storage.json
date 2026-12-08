@@ -1,0 +1,10 @@
+{
+  "daily_input": true,
+  "requested_output": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run",
+  "physical_output": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run",
+  "events_path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/events.jsonl",
+  "data_root": "/data/yzh",
+  "filesystem_device": 2064,
+  "free_bytes_at_start": 769399799808,
+  "required_free_gib": 300
+}

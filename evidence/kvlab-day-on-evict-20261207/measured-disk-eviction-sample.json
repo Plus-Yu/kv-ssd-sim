@@ -1,0 +1,13 @@
+{
+  "scope": "one live example of logical disk eviction; source position within the formal journal",
+  "journal": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+  "byte_offset": 133437356521,
+  "event": {
+    "time_ns": 168219671701900,
+    "event": "evict_disk",
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:mamba_state@store_schema:7167693a1fc69203@tp_rank:3@pcp0@dcp0@pp_rank:0@group:2@5a87e2d392fae10f4620ef91a1acbb2381df036b970682b975b9d156179d1ed3",
+    "bytes": 18723840,
+    "owner": 3,
+    "source": "BucketStorageBackend.SelectEvictionCandidate"
+  }
+}

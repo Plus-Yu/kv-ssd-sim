@@ -1,0 +1,86 @@
+{
+  "input_sha256": "158d810e2b247a93bb6930fc48289b879db20daa058527f72f1a8e5b6d7e1ab8",
+  "anchor_ns": 35390117659,
+  "source_request": {
+    "warmup": {
+      "bytes": {
+        "read": 0,
+        "write": 1292396544
+      },
+      "by_type": {
+        "MLA": {
+          "read": 0,
+          "write": 56623104
+        },
+        "KDA": {
+          "read": 0,
+          "write": 1235773440
+        }
+      }
+    },
+    "measurement": {
+      "bytes": {
+        "read": 70327296,
+        "write": 0
+      },
+      "by_type": {
+        "MLA": {
+          "read": 14155776,
+          "write": 0
+        },
+        "KDA": {
+          "read": 56171520,
+          "write": 0
+        }
+      }
+    },
+    "background": {
+      "bytes": {
+        "read": 1769472,
+        "write": 0
+      },
+      "by_type": {
+        "MLA": {
+          "read": 1769472,
+          "write": 0
+        },
+        "KDA": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    }
+  },
+  "target_after_anchor": {
+    "bytes": {
+      "read": 72096768,
+      "write": 0
+    },
+    "by_type": {
+      "MLA": {
+        "read": 15925248,
+        "write": 0
+      },
+      "KDA": {
+        "read": 56171520,
+        "write": 0
+      }
+    }
+  },
+  "full": {
+    "bytes": {
+      "read": 72096768,
+      "write": 1292396544
+    },
+    "by_type": {
+      "MLA": {
+        "read": 15925248,
+        "write": 56623104
+      },
+      "KDA": {
+        "read": 56171520,
+        "write": 1235773440
+      }
+    }
+  }
+}

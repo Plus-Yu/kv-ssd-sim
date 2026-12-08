@@ -1,0 +1,1112 @@
+{
+  "scope": {
+    "source_day": "2026-09-07 Asia/Shanghai",
+    "warmup_requests": 6285,
+    "measurement_requests": 7931,
+    "source_day_requests_total": 12753,
+    "SSD": "Eager, 4x single logical volume",
+    "MLA_block_tokens": 128,
+    "MLA_payload_bytes": 1769472,
+    "TP_ranks": 8,
+    "input_sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e",
+    "sources": {
+      "off": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off",
+      "on": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/recovery-20261127/day-on",
+      "kda_reference": "evidence/kvlab-eager-kda-utilization-20261207/summary.json"
+    }
+  },
+  "method": {
+    "scope": "Traffic is attributed to the measurement request, including drain. Reuse is followed through the end of this replay. Keys are exact native SHA-256 prefixes at group 3 with one shared stored copy per block.",
+    "writes": "Each completed measured PUT once, including rewrites. For each later actual request/block GET, identify its preceding successful PUT of the exact same key. Each used generation is counted once even if many requests and ranks fetch it. All later reads of a measured write come from measured requests.",
+    "dense_HBM_and_opportunity": "Group by distinct blocks first written by a measured source. For a different measured request admitted at or after the original producer, count each identical 128-token block covered by native local_reuse_tokens as HBM reuse. A workload match requires a full identical prefix strictly shorter than the later prompt. The Store usage flag is an observed later GET. KDA in the reference file uses exact checkpoint endpoints for its local hits.",
+    "reads": "Regenerated native block hashes from every frozen prompt (full prompt digest verified) and the fixed synthetic output. For every external-load suffix, independently matched the source request/MLA key against the cross-request touch journal and matched every SSD rank address to that suffix in the SSD demand ledger. Eight dense reads per restored block, per-request DRAM and SSD counts and bytes reconciled separately. The DRAM rank set is the complement of the actual SSD rank set, checked against each request and observable tier transitions.",
+    "source_attribution": "All PUTs and cross-request transitions were matched by key and source. For 66 rewritten MLA keys, the writer also made the preceding touch, which omits that PUT from the cross-request log. The three writer windows were read from the full sealed event log to recover the exact put_complete times and verify the rank groups straddled no such PUT.",
+    "paired_delta": "Compare the native dense prefix blocks required by the same measured source request in both runs, after its local HBM prefix. For the exact overlap, compare the serving tier for each TP rank. For blocks required in one run only, subtract the off-only SSD bytes from the on-only bytes."
+  },
+  "runs": {
+    "off": {
+      "measurement_io": {
+        "dram_put_and_ssd_publish": {
+          "count": 1531277,
+          "bytes": 2709551775744
+        },
+        "dram_get": {
+          "count": 42120728,
+          "bytes": 74531448815616
+        },
+        "ssd_get": {
+          "count": 7611016,
+          "bytes": 13467479703552
+        },
+        "total_store_get": {
+          "count": 49731744,
+          "bytes": 87998928519168
+        }
+      },
+      "measurement_write_generations": {
+        "total": {
+          "count": 1531277,
+          "bytes": 2709551775744
+        },
+        "by_later_store_get": {
+          "no_store_get": {
+            "count": 1358386,
+            "bytes": 2403625992192
+          },
+          "dram_only": {
+            "count": 158392,
+            "bytes": 280270209024
+          },
+          "ssd_only": {
+            "count": 1210,
+            "bytes": 2141061120
+          },
+          "dram_and_ssd": {
+            "count": 13289,
+            "bytes": 23514513408
+          }
+        },
+        "with_any_store_get": {
+          "count": 172891,
+          "bytes": 305925783552
+        },
+        "with_any_ssd_get": {
+          "count": 14499,
+          "bytes": 25655574528
+        },
+        "unique_keys_written": 1531277,
+        "first_ever_shard_puts": 1531277,
+        "repeat_write_events": 0,
+        "by_producing_token_boundary": {
+          "before_final_strict_prompt_boundary": {
+            "writes": {
+              "count": 1523500,
+              "bytes": 2695790592000
+            },
+            "with_any_subsequent_store_get": 170134,
+            "with_ssd_get": 14312
+          },
+          "final_strict_prompt_boundary": {
+            "writes": {
+              "count": 7770,
+              "bytes": 13748797440
+            },
+            "with_any_subsequent_store_get": 2756,
+            "with_ssd_get": 187
+          },
+          "exact_input_end": {
+            "writes": {
+              "count": 7,
+              "bytes": 12386304
+            },
+            "with_any_subsequent_store_get": 1,
+            "with_ssd_get": 0
+          },
+          "past_prompt": {
+            "writes": {
+              "count": 0,
+              "bytes": 0
+            },
+            "with_any_subsequent_store_get": 0,
+            "with_ssd_get": 0
+          }
+        }
+      },
+      "first_written_measurement_blocks": {
+        "count": 1531277,
+        "by_later_use": {
+          "no_later_input_match": 1254902,
+          "matching_later_input_no_reuse": 35906,
+          "hbm_only": 67578,
+          "store_only": 83522,
+          "hbm_and_store": 89369
+        },
+        "later_input_match": 276375,
+        "any_hbm_or_store": 240469,
+        "used_among_later_matches": 240469,
+        "observed_use_without_later_admitted_input_match": 0,
+        "any_reuse_fraction_given_later_input_match": 0.87008232
+      },
+      "all_day_read_keys_and_repetitions": {
+        "distinct_keys_read_from_store": {
+          "count": 193688,
+          "bytes": 342725492736
+        },
+        "distinct_keys_disk_read": {
+          "count": 35294,
+          "bytes": 62451744768
+        },
+        "distinct_keys_dram_read": {
+          "count": 171683,
+          "bytes": 303788261376
+        },
+        "distinct_keys_read_from_both_tiers": 13289,
+        "store_request_block_pairs": 6216468,
+        "disk_request_block_pairs": 951377,
+        "actual_ssd_gets_per_distinct_disk_key": 215.646172,
+        "distinct_disk_reader_requests_per_distinct_disk_key_mean": 26.955772,
+        "fanout_by_number_of_ssd_ranks_for_one_request_block": {
+          "0": 5265091,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 951377
+        },
+        "top_disk_keys_fraction_of_ssd_read_bytes": {
+          "10": 0.001266,
+          "100": 0.011447,
+          "1000": 0.112668,
+          "10000": 0.647258
+        }
+      },
+      "measured_requests_by_mla_source": {
+        "no_external": 3956,
+        "dram_only": 2948,
+        "ssd_only": 113,
+        "both": 914
+      },
+      "measurement_reads_by_writer_cohort": {
+        "warmup": {
+          "dram": {
+            "count": 6352,
+            "bytes": 11239686144
+          },
+          "ssd": {
+            "count": 5181840,
+            "bytes": 9169120788480
+          }
+        },
+        "measurement": {
+          "dram": {
+            "count": 42114376,
+            "bytes": 74520209129472
+          },
+          "ssd": {
+            "count": 2429176,
+            "bytes": 4298358915072
+          }
+        }
+      },
+      "measurement_reads_by_writer_session": {
+        "different": {
+          "dram": {
+            "count": 966280,
+            "bytes": 1709805404160
+          },
+          "ssd": {
+            "count": 2296536,
+            "bytes": 4063656148992
+          }
+        },
+        "same": {
+          "dram": {
+            "count": 41154448,
+            "bytes": 72821643411456
+          },
+          "ssd": {
+            "count": 5314480,
+            "bytes": 9403823554560
+          }
+        }
+      },
+      "validation": {
+        "all_verified_request_key_get_pairs_including_warmup": 6486360,
+        "extra_interleaved_source_transitions_checked": 514175,
+        "self_reads": 0,
+        "original_sealed_ledger_sha256": "1516825a4f359018357de7a3c74718b0aa245533d7bd56e999f34a2d3874b046",
+        "raw_event_bytes": 175703162133,
+        "disk_measurement_occurrences_and_bytes_verified_from_ledger": true
+      },
+      "cross_policy_key_sets": {
+        "all_written_keys_full_history": 1853670,
+        "keys_absent_from_other_full_run": 0,
+        "absent_from_other_run_first_written_measurement": {
+          "count": 0,
+          "by_later_use": {
+            "no_later_input_match": 0,
+            "matching_later_input_no_reuse": 0,
+            "hbm_only": 0,
+            "store_only": 0,
+            "hbm_and_store": 0
+          },
+          "later_input_match": 0,
+          "any_hbm_or_store": 0,
+          "used_among_later_matches": 0,
+          "observed_use_without_later_admitted_input_match": 0
+        },
+        "measured_writes_to_keys_absent_from_other_run": {
+          "count": 0,
+          "bytes": 0
+        },
+        "measured_writes_to_keys_present_in_both": {
+          "count": 1531277,
+          "bytes": 2709551775744
+        },
+        "measured_gets_of_exclusive_keys": {
+          "dram": {
+            "count": 0,
+            "bytes": 0
+          },
+          "ssd": {
+            "count": 0,
+            "bytes": 0
+          }
+        },
+        "measured_gets_of_common_keys": {
+          "dram": {
+            "count": 42120728,
+            "bytes": 74531448815616
+          },
+          "ssd": {
+            "count": 7611016,
+            "bytes": 13467479703552
+          }
+        },
+        "exclusive_keys_producer_position_all_history": {
+          "before_final_strict_prompt_boundary": 0,
+          "final_strict_prompt_boundary": 0,
+          "exact_input_end": 0,
+          "past_prompt": 0
+        },
+        "exclusive_keys_producer_position_measurement": {
+          "before_final_strict_prompt_boundary": 0,
+          "final_strict_prompt_boundary": 0,
+          "exact_input_end": 0,
+          "past_prompt": 0
+        }
+      },
+      "same_scope_kda_reference": {
+        "write_bytes": 4704027770880,
+        "dram_get_bytes": 1736823398400,
+        "ssd_get_bytes": 49430937600,
+        "write_generations_used_in_store_fraction": 0.073749,
+        "matching_definition_day_checkpoint_count": 10468,
+        "later_input_match_count": 6467,
+        "used_as_any_endpoint": 3515,
+        "by_later_use": {
+          "hbm_only": 2743,
+          "matched_later_but_not_chosen": 2952,
+          "no_later_input_match": 4001,
+          "both": 40,
+          "store_only": 732
+        }
+      }
+    },
+    "on": {
+      "measurement_io": {
+        "dram_put_and_ssd_publish": {
+          "count": 1578623,
+          "bytes": 2793329197056
+        },
+        "dram_get": {
+          "count": 32684264,
+          "bytes": 57833889988608
+        },
+        "ssd_get": {
+          "count": 24937048,
+          "bytes": 44125408198656
+        },
+        "total_store_get": {
+          "count": 57621312,
+          "bytes": 101959298187264
+        }
+      },
+      "measurement_write_generations": {
+        "total": {
+          "count": 1578623,
+          "bytes": 2793329197056
+        },
+        "by_later_store_get": {
+          "no_store_get": {
+            "count": 1341399,
+            "bytes": 2373567971328
+          },
+          "dram_only": {
+            "count": 132762,
+            "bytes": 234918641664
+          },
+          "ssd_only": {
+            "count": 21841,
+            "bytes": 38647037952
+          },
+          "dram_and_ssd": {
+            "count": 82621,
+            "bytes": 146195546112
+          }
+        },
+        "with_any_store_get": {
+          "count": 237224,
+          "bytes": 419761225728
+        },
+        "with_any_ssd_get": {
+          "count": 104462,
+          "bytes": 184842584064
+        },
+        "unique_keys_written": 1567467,
+        "first_ever_shard_puts": 1556254,
+        "repeat_write_events": 22369,
+        "by_producing_token_boundary": {
+          "before_final_strict_prompt_boundary": {
+            "writes": {
+              "count": 1545859,
+              "bytes": 2735354216448
+            },
+            "with_any_subsequent_store_get": 234231,
+            "with_ssd_get": 102961
+          },
+          "final_strict_prompt_boundary": {
+            "writes": {
+              "count": 7770,
+              "bytes": 13748797440
+            },
+            "with_any_subsequent_store_get": 2984,
+            "with_ssd_get": 1496
+          },
+          "exact_input_end": {
+            "writes": {
+              "count": 24,
+              "bytes": 42467328
+            },
+            "with_any_subsequent_store_get": 9,
+            "with_ssd_get": 5
+          },
+          "past_prompt": {
+            "writes": {
+              "count": 24970,
+              "bytes": 44183715840
+            },
+            "with_any_subsequent_store_get": 0,
+            "with_ssd_get": 0
+          }
+        }
+      },
+      "first_written_measurement_blocks": {
+        "count": 1556254,
+        "by_later_use": {
+          "no_later_input_match": 1279879,
+          "matching_later_input_no_reuse": 2948,
+          "hbm_only": 58523,
+          "store_only": 86363,
+          "hbm_and_store": 128541
+        },
+        "later_input_match": 276375,
+        "any_hbm_or_store": 273427,
+        "used_among_later_matches": 273427,
+        "observed_use_without_later_admitted_input_match": 0,
+        "any_reuse_fraction_given_later_input_match": 0.98933333
+      },
+      "all_day_read_keys_and_repetitions": {
+        "distinct_keys_read_from_store": {
+          "count": 235785,
+          "bytes": 417214955520
+        },
+        "distinct_keys_disk_read": {
+          "count": 114371,
+          "bytes": 202376282112
+        },
+        "distinct_keys_dram_read": {
+          "count": 204819,
+          "bytes": 362421485568
+        },
+        "distinct_keys_read_from_both_tiers": 83405,
+        "store_request_block_pairs": 7202664,
+        "disk_request_block_pairs": 3117131,
+        "actual_ssd_gets_per_distinct_disk_key": 218.03646,
+        "distinct_disk_reader_requests_per_distinct_disk_key_mean": 27.254558,
+        "fanout_by_number_of_ssd_ranks_for_one_request_block": {
+          "0": 4085533,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 3117131
+        },
+        "top_disk_keys_fraction_of_ssd_read_bytes": {
+          "10": 0.0005,
+          "100": 0.004072,
+          "1000": 0.03738,
+          "10000": 0.303203
+        }
+      },
+      "measured_requests_by_mla_source": {
+        "no_external": 3482,
+        "dram_only": 2232,
+        "ssd_only": 264,
+        "both": 1953
+      },
+      "measurement_reads_by_writer_cohort": {
+        "warmup": {
+          "dram": {
+            "count": 0,
+            "bytes": 0
+          },
+          "ssd": {
+            "count": 3840088,
+            "bytes": 6794928193536
+          }
+        },
+        "measurement": {
+          "dram": {
+            "count": 32684264,
+            "bytes": 57833889988608
+          },
+          "ssd": {
+            "count": 21096960,
+            "bytes": 37330480005120
+          }
+        }
+      },
+      "measurement_reads_by_writer_session": {
+        "different": {
+          "dram": {
+            "count": 445864,
+            "bytes": 788943863808
+          },
+          "ssd": {
+            "count": 2499280,
+            "bytes": 4422405980160
+          }
+        },
+        "same": {
+          "dram": {
+            "count": 32238400,
+            "bytes": 57044946124800
+          },
+          "ssd": {
+            "count": 22437768,
+            "bytes": 39703002218496
+          }
+        }
+      },
+      "validation": {
+        "all_verified_request_key_get_pairs_including_warmup": 7360488,
+        "extra_interleaved_source_transitions_checked": 1396700,
+        "self_reads": 0,
+        "original_sealed_ledger_sha256": "a8bcab06035e49da80f7741f93847b99d734e9fb1ac97e0f1ac2d13bfeba2e64",
+        "raw_event_bytes": 258149925865,
+        "disk_measurement_occurrences_and_bytes_verified_from_ledger": true
+      },
+      "cross_policy_key_sets": {
+        "all_written_keys_full_history": 1896267,
+        "keys_absent_from_other_full_run": 42597,
+        "absent_from_other_run_first_written_measurement": {
+          "count": 24977,
+          "by_later_use": {
+            "no_later_input_match": 24977,
+            "matching_later_input_no_reuse": 0,
+            "hbm_only": 0,
+            "store_only": 0,
+            "hbm_and_store": 0
+          },
+          "later_input_match": 0,
+          "any_hbm_or_store": 0,
+          "used_among_later_matches": 0,
+          "observed_use_without_later_admitted_input_match": 0
+        },
+        "measured_writes_to_keys_absent_from_other_run": {
+          "count": 24977,
+          "bytes": 44196102144
+        },
+        "measured_writes_to_keys_present_in_both": {
+          "count": 1553646,
+          "bytes": 2749133094912
+        },
+        "measured_gets_of_exclusive_keys": {
+          "dram": {
+            "count": 0,
+            "bytes": 0
+          },
+          "ssd": {
+            "count": 0,
+            "bytes": 0
+          }
+        },
+        "measured_gets_of_common_keys": {
+          "dram": {
+            "count": 32684264,
+            "bytes": 57833889988608
+          },
+          "ssd": {
+            "count": 24937048,
+            "bytes": 44125408198656
+          }
+        },
+        "exclusive_keys_producer_position_all_history": {
+          "before_final_strict_prompt_boundary": 0,
+          "final_strict_prompt_boundary": 0,
+          "exact_input_end": 10,
+          "past_prompt": 42587
+        },
+        "exclusive_keys_producer_position_measurement": {
+          "before_final_strict_prompt_boundary": 0,
+          "final_strict_prompt_boundary": 0,
+          "exact_input_end": 7,
+          "past_prompt": 24970
+        }
+      },
+      "same_scope_kda_reference": {
+        "write_bytes": 34282040371200,
+        "dram_get_bytes": 1817392081920,
+        "ssd_get_bytes": 181864657920,
+        "write_generations_used_in_store_fraction": 0.028091,
+        "matching_definition_day_checkpoint_count": 75726,
+        "later_input_match_count": 17036,
+        "used_as_any_endpoint": 4905,
+        "by_later_use": {
+          "matched_later_but_not_chosen": 12131,
+          "hbm_only": 2769,
+          "no_later_input_match": 58690,
+          "store_only": 2044,
+          "both": 92
+        }
+      }
+    }
+  },
+  "paired_measured_ssd_read_change": {
+    "common_request_block_pairs": 5586636,
+    "restore_pairs_only_off": 629832,
+    "restore_pairs_only_on": 1616028,
+    "ranks_on_common_pairs_dram_to_ssd": {
+      "count": 16293496,
+      "bytes": 28830884954112
+    },
+    "ranks_on_common_pairs_ssd_to_dram": {
+      "count": 1219056,
+      "bytes": 2157085458432
+    },
+    "ssd_from_off_only_restore_pairs": {
+      "count": 800144,
+      "bytes": 1415832403968
+    },
+    "ssd_from_on_only_restore_pairs": {
+      "count": 3051736,
+      "bytes": 5399961403392
+    },
+    "net_ssd_read_growth_bytes": 30657928495104,
+    "net_ssd_growth_on_same_request_key_rank_bytes": 26673799495680,
+    "net_ssd_growth_on_same_request_key_rank_fraction": 0.870046,
+    "net_ssd_growth_on_added_minus_removed_restore_pairs_bytes": 3984128999424
+  },
+  "exact_put_time_lookup": {
+    "looked_up_put_completions": 66,
+    "scanned_ranges": [
+      {
+        "producer": "fc622761-7fba-4785-9b08-9d34da0366b6/1985707",
+        "range_start": 239553645984,
+        "range_end": 239971696452,
+        "bytes_checked": 418050468
+      },
+      {
+        "producer": "6067a47b-b9a0-4aa6-bfd7-9315d3407fb3/1985849",
+        "range_start": 64565055054,
+        "range_end": 66286932869,
+        "bytes_checked": 1721877815
+      },
+      {
+        "producer": "6067a47b-b9a0-4aa6-bfd7-9315d3407fb3/1986594",
+        "range_start": 104633125061,
+        "range_end": 105689302616,
+        "bytes_checked": 1056177555
+      }
+    ],
+    "request_key_rank_groups_in_ranges": 84
+  },
+  "direct_raw_request_check": {
+    "off": {
+      "request": "2d098989-111d-452b-a84e-6d2c6744f388/1985483",
+      "external_load_tokens": 448512,
+      "computed_prompt_tokens": 5441,
+      "MLA_distinct_128_token_keys": 3504,
+      "MLA_actual_rank_gets_by_tier": {
+        "get_memory": 28032
+      },
+      "MLA_bytes_read": 49601839104,
+      "KDA_distinct_rank_group_keys": 24,
+      "KDA_bytes_read": 449372160,
+      "all_eight_ranks_verified_for_every_MLA_key": true
+    },
+    "on": {
+      "request": "2d098989-111d-452b-a84e-6d2c6744f388/1985483",
+      "external_load_tokens": 448512,
+      "computed_prompt_tokens": 5441,
+      "MLA_distinct_128_token_keys": 3504,
+      "MLA_actual_rank_gets_by_tier": {
+        "get_disk": 28032
+      },
+      "MLA_bytes_read": 49601839104,
+      "KDA_distinct_rank_group_keys": 24,
+      "KDA_bytes_read": 449372160,
+      "all_eight_ranks_verified_for_every_MLA_key": true
+    }
+  },
+  "paired_measured_mla_writes_and_reuse": {
+    "extra_successful_store_put_occurrences": 47346,
+    "extra_logical_put_payload_bytes": 83777421312,
+    "first_day_keys_exclusive_to_decode_on": 24977,
+    "payload_of_exclusive_keys": 44196102144,
+    "extra_repeat_put_occurrences": 22369,
+    "payload_of_extra_repeat_puts": 39581319168,
+    "same_exact_later_matched_day_keys_in_both_modes": 276375,
+    "off_only_actual_use_among_day_new_keys": 237,
+    "on_only_actual_use_among_day_new_keys": 33195
+  },
+  "口径": "读写量按北京时间 9 月 7 日的 7,931 个测量请求归属，使用十进制 GB/TB。成功 PUT 按每次写入计数。内容利用按当天首次写出的唯一 128-token MLA 块计数。后续请求的 HBM 本地命中覆盖该块即计为本地复用，采样范围截至此次回放排空。",
+  "hbm_dram_ssd_comparison": {
+    "scope": "2026-09-07 Asia/Shanghai, 7,931 measured source requests after each policy independently warmed on 6,285 prior-day requests, Eager, TP8, 4x. Decimal TB for display.",
+    "definitions": {
+      "served_payload": "HBM is local prefix reuse expressed as payload bytes. DRAM/SSD are actual rank GET payloads from the corresponding tier. A disk GET contributes only to SSD in the source table, even though it passes through DRAM staging before H2D.",
+      "mla": "Each local MLA token contributes 110,592 bytes across eight ranks (one 1,769,472-byte shared 128-token block times eight consumers). Local and externally recovered ranges within a request are disjoint.",
+      "kda": "One final reused KDA endpoint per request that reused a prefix. Attribute 24 shards of 18,723,840 B each to HBM for a local-only hit; otherwise attribute the 24 external shards to their measured DRAM/SSD sources. Also report the aligned short-window metric counting every observed local hit (including the shallower local hit in mixed requests).",
+      "transport": "Transfer boundary accounting. Read from HBM on a successful save/D2H, write to HBM on a completed restore/H2D. DRAM includes Eager offload and SSD-read staging. The same move touches both tiers. Internal GPU kernel traffic and memory-controller totals are unobserved by this metadata replay.",
+      "distinct_content": "First written by a measured request; include a subsequent distinct request admitted after the first writer admission. Native matching local prefixes cover all MLA blocks up to the local length and exactly one KDA endpoint. Deduplicate HBM/Store overlap before calculating union.",
+      "modeled_mla_forward": "Geometry estimate for fresh MLA KV writes: (computed prompt tokens + sum(output_tokens-1)) times 110,592 B. Conditional decode history estimate assumes one logical scan of all previous positions per decode-only step, excludes prefill attention and other kernels. Neither value is a hardware counter, and no physical KDA state traffic is inferred from checkpoint copies."
+    },
+    "geometry": {
+      "hash_alignment_tokens": 128,
+      "shared_mla_block_bytes": 1769472,
+      "mla_tp_consumers": 8,
+      "mla_tp8_bytes_per_token": 110592,
+      "kda_bytes_per_shard": 18723840,
+      "kda_shards_per_final_endpoint": 24,
+      "kda_tp8_bytes_per_final_endpoint": 449372160
+    },
+    "runs": {
+      "off": {
+        "measured_requests_by_prefix_source": {
+          "no_reuse": 716,
+          "local_only": 3240,
+          "external_only": 3958,
+          "local_and_external": 17
+        },
+        "request_token_work": {
+          "local_reuse_tokens": 743234176,
+          "external_load_tokens": 795707904,
+          "computed_prompt_tokens": 318848711,
+          "prompt_tokens": 1857790791,
+          "output_tokens": 6065445,
+          "decode_only_forward_positions": 6057514,
+          "decode_history_positions": 1595562025461
+        },
+        "prompt_tokens_by_source_or_compute": {
+          "HBM": 743234176,
+          "DRAM": 673931648,
+          "SSD": 121776256,
+          "computed": 318848711
+        },
+        "served_payload_by_object": {
+          "MLA": {
+            "served_payload_bytes": {
+              "HBM": 82195753992192,
+              "DRAM": 74531448815616,
+              "SSD": 13467479703552
+            },
+            "total_served_payload_bytes": 170194682511360,
+            "fraction_by_served_bytes": {
+              "HBM": 0.48295136,
+              "DRAM": 0.43791879,
+              "SSD": 0.07912985
+            }
+          },
+          "KDA": {
+            "served_payload_bytes": {
+              "HBM": 1455965798400,
+              "DRAM": 1736823398400,
+              "SSD": 49430937600
+            },
+            "total_served_payload_bytes": 3242220134400,
+            "fraction_by_served_bytes": {
+              "HBM": 0.44906445,
+              "DRAM": 0.53568954,
+              "SSD": 0.01524602
+            }
+          },
+          "combined": {
+            "served_payload_bytes": {
+              "HBM": 83651719790592,
+              "DRAM": 76268272214016,
+              "SSD": 13516910641152
+            },
+            "total_served_payload_bytes": 173436902645760,
+            "fraction_by_served_bytes": {
+              "HBM": 0.48231788,
+              "DRAM": 0.43974651,
+              "SSD": 0.07793561
+            }
+          }
+        },
+        "local_kda_endpoint_crosscheck": {
+          "requests_with_any_hbm_match": 3257,
+          "deduplicated_terminal_requests_from_hbm": 3240,
+          "shallower_local_hits_in_mixed_requests": 17,
+          "all_local_endpoint_matches_equivalent_bytes": 1463605125120,
+          "final_hbm_endpoints_equivalent_bytes": 1455965798400
+        },
+        "cross_tier_io_by_object": {
+          "MLA": {
+            "HBM": {
+              "read_for_gpu_to_dram_save_bytes": 2709551775744,
+              "write_from_dram_and_ssd_restores_bytes": 87998928519168
+            },
+            "DRAM": {
+              "read_total_bytes": 90708480294912,
+              "write_total_bytes": 16177031479296,
+              "read_to_eager_ssd_offload_bytes": 2709551775744,
+              "read_to_hbm_from_resident_copy_bytes": 74531448815616,
+              "read_to_hbm_from_disk_staging_bytes": 13467479703552,
+              "write_from_hbm_save_bytes": 2709551775744,
+              "write_from_disk_to_staging_bytes": 13467479703552
+            },
+            "SSD": {
+              "logical_read_bytes": 13467479703552,
+              "logical_write_bytes": 2709551775744
+            }
+          },
+          "KDA": {
+            "HBM": {
+              "read_for_gpu_to_dram_save_bytes": 4704027770880,
+              "write_from_dram_and_ssd_restores_bytes": 1786254336000
+            },
+            "DRAM": {
+              "read_total_bytes": 6490282106880,
+              "write_total_bytes": 4753458708480,
+              "read_to_eager_ssd_offload_bytes": 4704027770880,
+              "read_to_hbm_from_resident_copy_bytes": 1736823398400,
+              "read_to_hbm_from_disk_staging_bytes": 49430937600,
+              "write_from_hbm_save_bytes": 4704027770880,
+              "write_from_disk_to_staging_bytes": 49430937600
+            },
+            "SSD": {
+              "logical_read_bytes": 49430937600,
+              "logical_write_bytes": 4704027770880
+            }
+          },
+          "combined": {
+            "HBM": {
+              "read_for_gpu_to_dram_save_bytes": 7413579546624,
+              "write_from_dram_and_ssd_restores_bytes": 89785182855168
+            },
+            "DRAM": {
+              "read_total_bytes": 97198762401792,
+              "write_total_bytes": 20930490187776,
+              "read_to_eager_ssd_offload_bytes": 7413579546624,
+              "read_to_hbm_from_resident_copy_bytes": 76268272214016,
+              "read_to_hbm_from_disk_staging_bytes": 13516910641152,
+              "write_from_hbm_save_bytes": 7413579546624,
+              "write_from_disk_to_staging_bytes": 13516910641152
+            },
+            "SSD": {
+              "logical_read_bytes": 13516910641152,
+              "logical_write_bytes": 7413579546624
+            }
+          }
+        },
+        "distinct_day_written_content_used_including_hbm": {
+          "MLA": {
+            "day_first_written_distinct_contents": 1531277,
+            "hbm_only": 67578,
+            "store_only": 83522,
+            "both": 89369,
+            "hbm_any": 156947,
+            "store_any": 172891,
+            "used_in_hbm_or_store_once": 240469,
+            "store_any_fraction": 0.11290642,
+            "hbm_fraction_counting_all_local_uses": 0.10249419,
+            "hbm_or_store_fraction": 0.15703821
+          },
+          "KDA": {
+            "day_first_written_distinct_contents": 10468,
+            "hbm_only": 2743,
+            "store_only": 732,
+            "both": 40,
+            "hbm_any": 2783,
+            "store_any": 772,
+            "used_in_hbm_or_store_once": 3515,
+            "store_any_fraction": 0.07374857,
+            "hbm_fraction_counting_all_local_uses": 0.26585785,
+            "hbm_or_store_fraction": 0.33578525
+          }
+        },
+        "modeled_local_mla_forward_work": {
+          "new_kv_append_bytes": 35932029235200,
+          "decode_history_bytes_if_scanned_once_per_step": 176456395519782912
+        },
+        "validation": {
+          "requests_in_measurement": 7931,
+          "preemptions": 0,
+          "source_payload_verified_against_measured_raw_type_ledger": true,
+          "restore_full_run_reconciled_against_h2d_completions": true,
+          "measured_d2h_calculation": "successful PUT payloads from the frozen per-rank timed-save implementation",
+          "d2h_save_queued_aggregate_independently_available_in_metrics_eager": false
+        }
+      },
+      "on": {
+        "measured_requests_by_prefix_source": {
+          "no_reuse": 238,
+          "local_only": 3244,
+          "external_only": 4433,
+          "local_and_external": 16
+        },
+        "request_token_work": {
+          "local_reuse_tokens": 720356096,
+          "external_load_tokens": 921940992,
+          "computed_prompt_tokens": 215493703,
+          "prompt_tokens": 1857790791,
+          "output_tokens": 6065445,
+          "decode_only_forward_positions": 6057514,
+          "decode_history_positions": 1595562025461
+        },
+        "prompt_tokens_by_source_or_compute": {
+          "HBM": 720356096,
+          "DRAM": 522948224,
+          "SSD": 398992768,
+          "computed": 215493703
+        },
+        "served_payload_by_object": {
+          "MLA": {
+            "served_payload_bytes": {
+              "HBM": 79665621368832,
+              "DRAM": 57833889988608,
+              "SSD": 44125408198656
+            },
+            "total_served_payload_bytes": 181624919556096,
+            "fraction_by_served_bytes": {
+              "HBM": 0.43862715,
+              "DRAM": 0.31842486,
+              "SSD": 0.24294798
+            }
+          },
+          "KDA": {
+            "served_payload_bytes": {
+              "HBM": 1457763287040,
+              "DRAM": 1817392081920,
+              "SSD": 181864657920
+            },
+            "total_served_payload_bytes": 3457020026880,
+            "fraction_by_served_bytes": {
+              "HBM": 0.42168205,
+              "DRAM": 0.5257106,
+              "SSD": 0.05260735
+            }
+          },
+          "combined": {
+            "served_payload_bytes": {
+              "HBM": 81123384655872,
+              "DRAM": 59651282070528,
+              "SSD": 44307272856576
+            },
+            "total_served_payload_bytes": 185081939582976,
+            "fraction_by_served_bytes": {
+              "HBM": 0.43831065,
+              "DRAM": 0.32229661,
+              "SSD": 0.23939274
+            }
+          }
+        },
+        "local_kda_endpoint_crosscheck": {
+          "requests_with_any_hbm_match": 3260,
+          "deduplicated_terminal_requests_from_hbm": 3244,
+          "shallower_local_hits_in_mixed_requests": 16,
+          "all_local_endpoint_matches_equivalent_bytes": 1464953241600,
+          "final_hbm_endpoints_equivalent_bytes": 1457763287040
+        },
+        "cross_tier_io_by_object": {
+          "MLA": {
+            "HBM": {
+              "read_for_gpu_to_dram_save_bytes": 2793329197056,
+              "write_from_dram_and_ssd_restores_bytes": 101959298187264
+            },
+            "DRAM": {
+              "read_total_bytes": 104752627384320,
+              "write_total_bytes": 46918737395712,
+              "read_to_eager_ssd_offload_bytes": 2793329197056,
+              "read_to_hbm_from_resident_copy_bytes": 57833889988608,
+              "read_to_hbm_from_disk_staging_bytes": 44125408198656,
+              "write_from_hbm_save_bytes": 2793329197056,
+              "write_from_disk_to_staging_bytes": 44125408198656
+            },
+            "SSD": {
+              "logical_read_bytes": 44125408198656,
+              "logical_write_bytes": 2793329197056
+            }
+          },
+          "KDA": {
+            "HBM": {
+              "read_for_gpu_to_dram_save_bytes": 34282040371200,
+              "write_from_dram_and_ssd_restores_bytes": 1999256739840
+            },
+            "DRAM": {
+              "read_total_bytes": 36281297111040,
+              "write_total_bytes": 34463905029120,
+              "read_to_eager_ssd_offload_bytes": 34282040371200,
+              "read_to_hbm_from_resident_copy_bytes": 1817392081920,
+              "read_to_hbm_from_disk_staging_bytes": 181864657920,
+              "write_from_hbm_save_bytes": 34282040371200,
+              "write_from_disk_to_staging_bytes": 181864657920
+            },
+            "SSD": {
+              "logical_read_bytes": 181864657920,
+              "logical_write_bytes": 34282040371200
+            }
+          },
+          "combined": {
+            "HBM": {
+              "read_for_gpu_to_dram_save_bytes": 37075369568256,
+              "write_from_dram_and_ssd_restores_bytes": 103958554927104
+            },
+            "DRAM": {
+              "read_total_bytes": 141033924495360,
+              "write_total_bytes": 81382642424832,
+              "read_to_eager_ssd_offload_bytes": 37075369568256,
+              "read_to_hbm_from_resident_copy_bytes": 59651282070528,
+              "read_to_hbm_from_disk_staging_bytes": 44307272856576,
+              "write_from_hbm_save_bytes": 37075369568256,
+              "write_from_disk_to_staging_bytes": 44307272856576
+            },
+            "SSD": {
+              "logical_read_bytes": 44307272856576,
+              "logical_write_bytes": 37075369568256
+            }
+          }
+        },
+        "distinct_day_written_content_used_including_hbm": {
+          "MLA": {
+            "day_first_written_distinct_contents": 1556254,
+            "hbm_only": 58523,
+            "store_only": 86363,
+            "both": 128541,
+            "hbm_any": 187064,
+            "store_any": 214904,
+            "used_in_hbm_or_store_once": 273427,
+            "store_any_fraction": 0.13809057,
+            "hbm_fraction_counting_all_local_uses": 0.12020146,
+            "hbm_or_store_fraction": 0.17569561
+          },
+          "KDA": {
+            "day_first_written_distinct_contents": 75726,
+            "hbm_only": 2769,
+            "store_only": 2044,
+            "both": 92,
+            "hbm_any": 2861,
+            "store_any": 2136,
+            "used_in_hbm_or_store_once": 4905,
+            "store_any_fraction": 0.02820696,
+            "hbm_fraction_counting_all_local_uses": 0.03778095,
+            "hbm_or_store_fraction": 0.064773
+          }
+        },
+        "modeled_local_mla_forward_work": {
+          "new_kv_append_bytes": 24501792190464,
+          "decode_history_bytes_if_scanned_once_per_step": 176456395519782912
+        },
+        "validation": {
+          "requests_in_measurement": 7931,
+          "preemptions": 0,
+          "source_payload_verified_against_measured_raw_type_ledger": true,
+          "restore_full_run_reconciled_against_h2d_completions": true,
+          "measured_d2h_calculation": "successful PUT payloads from the frozen per-rank timed-save implementation",
+          "d2h_save_queued_aggregate_independently_available_in_metrics_eager": true
+        }
+      }
+    },
+    "paired_source_transitions": {
+      "MLA": {
+        "unit": "bytes of TP8-served MLA blocks. Rows = decode save off, columns = on. Each request and complete 128-token block in the union of the two reused ranges is matched at the same prefix and rank. Recompute labels the side on which the block had no cache supply; entries count equivalent block payload, not compute I/O.",
+        "off_rows_on_columns": {
+          "HBM": {
+            "HBM": 70119093436416,
+            "DRAM": 7584848805888,
+            "SSD": 4132283351040,
+            "recompute": 359528398848
+          },
+          "DRAM": {
+            "HBM": 7091760660480,
+            "DRAM": 38200635555840,
+            "SSD": 28830884954112,
+            "recompute": 408167645184
+          },
+          "SSD": {
+            "HBM": 1136708812800,
+            "DRAM": 2157085458432,
+            "SSD": 9894561841152,
+            "recompute": 279123591168
+          },
+          "recompute": {
+            "HBM": 1318058459136,
+            "DRAM": 9891320168448,
+            "SSD": 1267678052352,
+            "recompute": 0
+          }
+        },
+        "net_increase_in_ssd_read_bytes_by_other_source": {
+          "HBM": 2995574538240,
+          "DRAM": 26673799495680,
+          "recompute": 988554461184
+        },
+        "ssd_growth_bytes": 30657928495104,
+        "ambiguous_mixed_requests_resolved_by_matching_each_native_block": {
+          "off": 5,
+          "on": 15
+        },
+        "fraction_of_net_ssd_growth_by_other_source": {
+          "HBM": 0.09770962,
+          "DRAM": 0.87004572,
+          "recompute": 0.03224466
+        }
+      },
+      "KDA": {
+        "unit": "bytes of KDA final endpoints matched by request and identical token depth and shard. If a source request chooses a different final checkpoint length, the earlier and later endpoints occupy separate cells against endpoint_not_selected.",
+        "off_rows_on_columns": {
+          "HBM": {
+            "HBM": 1110847979520,
+            "DRAM": 26063585280,
+            "SSD": 4943093760,
+            "endpoint_not_selected": 314111139840
+          },
+          "DRAM": {
+            "HBM": 22468608000,
+            "DRAM": 521721077760,
+            "SSD": 85380710400,
+            "endpoint_not_selected": 1107253002240
+          },
+          "SSD": {
+            "HBM": 898744320,
+            "DRAM": 0,
+            "SSD": 12133048320,
+            "endpoint_not_selected": 36399144960
+          },
+          "endpoint_not_selected": {
+            "HBM": 323547955200,
+            "DRAM": 1269607418880,
+            "SSD": 79407805440,
+            "endpoint_not_selected": 0
+          }
+        },
+        "requests_by_endpoint_change": {
+          "no_either": 217,
+          "same_positive_depth": 3971,
+          "on_only_reused": 499,
+          "different_positive_depths": 3223,
+          "off_only_reused": 21
+        }
+      }
+    },
+    "sources": {
+      "frozen_run_geometry": "configs/kimi-k3-b300-step2/resolved.json",
+      "frozen_restore_and_request_ledgers": {
+        "off": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off",
+        "on": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/recovery-20261127/day-on"
+      },
+      "eager_on_transfer_audit": "evidence/kvlab-day-on-evict-20261207/metrics-eager.json",
+      "kda_day_content_audit": "evidence/kvlab-eager-kda-utilization-20261207/summary.json",
+      "short_window_equivalent_payload_reference": "evidence/kvlab-day-4x-20261126/short-window-hbm-kv-work.csv"
+    },
+    "口径": "HBM 本地服务列为八卡前缀复用等价字节。MLA 逐块计入本地段，KDA 按最终选中的 checkpoint 只归入一次。DRAM、SSD 服务列为各自响应的对象 GET。另列保存时从 HBM 读出、恢复时向 HBM 写入的跨层搬运量；GPU kernel 的物理显存流量未采集。"
+  }
+}

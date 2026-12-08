@@ -1,0 +1,28 @@
+{
+  "common_prefix_bytes": 1066769420,
+  "sha256": "dc1b59e4b7f93c22c7c5380e8d1262aa60102675cea7d51bacf6d8f213c10d0a",
+  "first_unequal_line_offset": 1066769404,
+  "off": {
+    "time_ns": 26096579756222,
+    "event": "put_allocated",
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:mamba_state@store_schema:7167693a1fc69203@tp_rank:1@pcp0@dcp0@pp_rank:0@group:0@1eaece79cbc12c5f36671d4e5ea170ef365a750adf0a15f6de6d6be80bfa0725",
+    "request": "d1043930-1db0-4cc4-af8d-9c3621051167/1960206",
+    "rank": 1,
+    "owner": 1,
+    "bytes": 18723840
+  },
+  "on": {
+    "time_ns": 26095852558019,
+    "event": "promotion_task_delivered",
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@4d710201484c5a39e5feba71656d349028e9d9f28c2faf1cca1598e6d5f87fb5",
+    "request": null,
+    "rank": null,
+    "owner": 4,
+    "bytes": 1769472,
+    "promotion_id": 1
+  },
+  "streams": [
+    "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+    "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/events.jsonl"
+  ]
+}

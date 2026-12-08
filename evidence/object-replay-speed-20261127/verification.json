@@ -1,0 +1,713 @@
+{
+  "host": "n15",
+  "base_commit": "3ab0c4f451724d20a6970de24c913acf9635fb9c",
+  "local_trial": ".object-replay-build/trials/replay-speed-att4ged0",
+  "archived_day": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off",
+  "source": {
+    "source_sha256": {
+      "native/object_replay_master.cpp": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af",
+      "pyproject.toml": "36163191f122cf5576a162696ed483d0200e1cdb7bfe71ac6e997b06a2c09d59",
+      "scripts/verify_replay_equivalence.py": "910efdc82772d89723fa1baaf6cbb6301d04bae212e334ad99282010c482dd81",
+      "src/kv_ssd_sim/adapters/mooncake.py": "baa708c923db55b09cf395a9b0f30ae0c3bb0aa59d83c28303a8886f732583c9",
+      "src/kv_ssd_sim/analysis/ledger.py": "ddafe33e1bee0b8be036aa4ce18cf38f3831bc3f54c81679f7914a868111c229",
+      "src/kv_ssd_sim/analysis/restore.py": "d6fe93143d0c0352160f6f7ee845880ce4e6267e85859d1f5530237edb4a3377",
+      "src/kv_ssd_sim/analysis/reuse.py": "166464252c8a3aea2e701869bd67867ebbc74e4eee978b50eff49977703c3cb9",
+      "src/kv_ssd_sim/analysis/traffic.py": "ef31bcb84e0369e654284af3f3c5a400d0932c4823acb8b37a6c1ca721951c06",
+      "src/kv_ssd_sim/experiments/output.py": "6141f1e6ebf0f7c7287d1d18b50cdc6a7b69a879e725b6d5f246ea0b51cde21e",
+      "src/kv_ssd_sim/experiments/runner.py": "2f8a1f6a70fd0308e2d6856a07a41277a483aca1044f84e19d7ed26bc8385d1e",
+      "src/kv_ssd_sim/simulation/storage/store.py": "dddebf15f4cd00c418278119698392a18ca712984ab8663b958d9ed7397daff8",
+      "src/kv_ssd_sim/simulation/worker.py": "6b90f5fee6dea557023e4a98ae132d23c3fddd7b538c58515ac1c9a24ed5e0f9",
+      "src/kv_ssd_sim/workload/arrivals.py": "3090f1b1ad65b6de9f605be572de3a00668fae840312e38cb0dda483ad9c7af0",
+      "tests/test_object_replay.py": "04be0d899c132d82b3bf2e7a993ccceb69da020f7047fb00d255a17a42b882aa",
+      "tests/test_replay_output.py": "91d2d64cd2a7ebe06870a948e6cd827f46ccea97bef64b4ac553001b9eb87b1d"
+    },
+    "binary_sha256": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7",
+    "original_binary_sha256": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+    "original_off_audit_sha256": "4b6aea28417151d768906e7abd12e97e1515771267cfd0696bf9462feac562c4"
+  },
+  "tests": {
+    "non_integration": 133,
+    "integration": 9,
+    "lint": {
+      "baseline": 19,
+      "release": 19,
+      "new_findings": [],
+      "same_findings": true
+    }
+  },
+  "deterministic_pairs": {
+    "matrix/warm/single-3tb": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "dd4c319de467a12154d98db2983dc5fa2c01d05f2e053d6fed30cc90bd4dca79",
+        "requests.json": "fc55ce363c27808d96918e6f69b9fdf6edc8fda2cccd088fe59d33d9c793c5c0",
+        "bucket-timing.jsonl": "4113da6e10150ac91e23b5abe915545c35d3783d0966296782d60a4596de241c",
+        "ssd-demand.jsonl.gz": "9482a87320af8c5a696d313bedf93231eabc2b3d1af2cca0b17090c151164de8",
+        "ssd-10s.csv": "da24825b5c46fc66295ee182f5342006f9692db950d0c235f7c4fbffdf31488e",
+        "ssd-summary.json": "ee3fd1268eac88f4921c5f63485611542552cf56a03c23ee6c1a83b1cefeb6ca",
+        "restore-summary.json": "4268bde25c7c47a7aece75b4b24e67a84cac20d535ec664bad5879e676077a91",
+        "objects.json": "1418188501a6ca22a4c4514c5b77fb3edf0937d2d944400cc8d1b9201bb60050",
+        "reuse.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "matrix/warm/volume-1x": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "dd4c319de467a12154d98db2983dc5fa2c01d05f2e053d6fed30cc90bd4dca79",
+        "requests.json": "fc55ce363c27808d96918e6f69b9fdf6edc8fda2cccd088fe59d33d9c793c5c0",
+        "bucket-timing.jsonl": "4113da6e10150ac91e23b5abe915545c35d3783d0966296782d60a4596de241c",
+        "ssd-demand.jsonl.gz": "9482a87320af8c5a696d313bedf93231eabc2b3d1af2cca0b17090c151164de8",
+        "ssd-10s.csv": "da24825b5c46fc66295ee182f5342006f9692db950d0c235f7c4fbffdf31488e",
+        "ssd-summary.json": "ee3fd1268eac88f4921c5f63485611542552cf56a03c23ee6c1a83b1cefeb6ca",
+        "restore-summary.json": "4268bde25c7c47a7aece75b4b24e67a84cac20d535ec664bad5879e676077a91",
+        "objects.json": "1418188501a6ca22a4c4514c5b77fb3edf0937d2d944400cc8d1b9201bb60050",
+        "reuse.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "matrix/warm/volume-4x": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "28a212b1ba60e42d42541119cd60d8532af8d20bbf30bcd6a4e86d048f130224",
+        "requests.json": "fc55ce363c27808d96918e6f69b9fdf6edc8fda2cccd088fe59d33d9c793c5c0",
+        "bucket-timing.jsonl": "b29f656aebb76964277e3c4d543aec700a4702e1c3f40595a49c205695106a24",
+        "ssd-demand.jsonl.gz": "5ad8dc217d761e8e9faa14230cea316460a147810012d364b356657eec576c92",
+        "ssd-10s.csv": "3ce6a217d1f347601a22979ddc6a5a19ff98ff622b8e7347ae91f81bfc8792e2",
+        "ssd-summary.json": "448713a7fdd0dd72e6976398696920672dca65adf22408a3ab690d30653f2009",
+        "restore-summary.json": "4268bde25c7c47a7aece75b4b24e67a84cac20d535ec664bad5879e676077a91",
+        "objects.json": "1418188501a6ca22a4c4514c5b77fb3edf0937d2d944400cc8d1b9201bb60050",
+        "reuse.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "matrix/warm/volume-8x": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "c85799a4c65b575a548fcb8e977f4509718f778fa7bdc93721ebfff56c2a0ba5",
+        "requests.json": "fc55ce363c27808d96918e6f69b9fdf6edc8fda2cccd088fe59d33d9c793c5c0",
+        "bucket-timing.jsonl": "cee6b2e00d154970c4b330455e95b69933460f23f1f5dccdae3437bf257b2c8c",
+        "ssd-demand.jsonl.gz": "50321bafe65693a0ed9dc32c43ebfb98e47875dd67d9a5d79ce1c355b5ae1949",
+        "ssd-10s.csv": "0fe419891a163d384c8e82ea890d9d46f8cef1128212ea8fc066bd819d2eb28b",
+        "ssd-summary.json": "7d4a69d82445ba35b6d6c0b2152271fe05373e4cc4c2b51f8283f7f87b014d30",
+        "restore-summary.json": "4268bde25c7c47a7aece75b4b24e67a84cac20d535ec664bad5879e676077a91",
+        "objects.json": "1418188501a6ca22a4c4514c5b77fb3edf0937d2d944400cc8d1b9201bb60050",
+        "reuse.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/base-staged": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "951c31ec6eedcd7ab7b3732ffe65b8ab627c512b2d63f1e5e0dd37913c5b4c65",
+        "requests.json": "d834fc270af4348cc8479c94ae75154b701bf4022e87631664868224cac58d35",
+        "bucket-timing.jsonl": "7c1746c8e52e1743ae7d44e44beb0524451d75764950022894d41cc6e6c8603e",
+        "ssd-demand.jsonl.gz": "89ad3b4e7bc498d53a7a742e4b5da13a9e34fcc7176d604980e2e15e37688e6c",
+        "ssd-10s.csv": "ed36f7565208b77c19932c4f790dd8919f686c8c16d6e6743ce875e14384f07c",
+        "ssd-summary.json": "4d4bb504a7f3a459295191a0fb6892e60c5658ef442fcaa23cd7435b5ac88d29",
+        "restore-summary.json": "4ab9e262464bf8d621cc49741af0fd6572edeafe98d84f867918552bd526fd0d",
+        "objects.json": "ab5933f79abc5c551a5e93090e246be93695eda628dec8fa651c268028269248",
+        "reuse.jsonl": "4d87c08a2f04b68d16bfec761811d786e47058460af31528c9415556d5743fdf"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/tp8-pressure": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "b30031a0298b59b0420434b02f3475cb1bb08c222675f3f8a58c997664220409",
+        "requests.json": "b43ab7494502f6838a1651b296eb628907ea9e51a1a19f317115e306eff38938",
+        "bucket-timing.jsonl": "0a662ebe5ca1ee8f9fa9c67c34e9be8aa3e8b898ca2c6e6df21c9681eab120e4",
+        "ssd-demand.jsonl.gz": "b6fad6fa112176c7c22a2f59cb61b927baa389334ff7fbcab1359a6b331508d1",
+        "ssd-10s.csv": "d2d715d65f34d08d5568eb02c59fc689949d795df08db4e32cf16061ed3898ad",
+        "ssd-summary.json": "58eb8554fb8db82603f86de2e60efb52f41631e38a6e13309e61ddf5f7107993",
+        "restore-summary.json": "9467414473b0a85cc60ede13bc54edcd202add1d386bcbe72ca1277d5891bc5a",
+        "objects.json": "58e576c8f36e50fb6b4122c0fa70abd4ba209c6410e2d7a546394a64d7178fc9",
+        "reuse.jsonl": "717a0b962abad11f8622c5f29992f4862087ea6981869e615361429255141700"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/matched-legacy": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "660e3cc67fee38ecfa16e5613e013bb13481537694ebb98eca9b05fea301fc06",
+        "requests.json": "fef42bd463d05af2eedcd9518b0e65c3d7c9f5590c2f202c4a0f606738adf661",
+        "bucket-timing.jsonl": "7c1746c8e52e1743ae7d44e44beb0524451d75764950022894d41cc6e6c8603e",
+        "ssd-demand.jsonl.gz": "89ad3b4e7bc498d53a7a742e4b5da13a9e34fcc7176d604980e2e15e37688e6c",
+        "ssd-10s.csv": "ed36f7565208b77c19932c4f790dd8919f686c8c16d6e6743ce875e14384f07c",
+        "ssd-summary.json": "0b2cdfd080f7da4b498fd7be9259854e61796cd18b2396d55c9419b2b337c9c3",
+        "objects.json": "ab5933f79abc5c551a5e93090e246be93695eda628dec8fa651c268028269248",
+        "reuse.jsonl": "4d87c08a2f04b68d16bfec761811d786e47058460af31528c9415556d5743fdf"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/child-staged": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "a2fd059a0f73b3bacab52bcb4159a46206cb9e6411385bfae7b250acbfd54f4a",
+        "requests.json": "ca1047029f43c8ebf336b2e3ecf7c260e6ed22743c937889c6c7063f0a2ae22d",
+        "bucket-timing.jsonl": "7c1746c8e52e1743ae7d44e44beb0524451d75764950022894d41cc6e6c8603e",
+        "ssd-demand.jsonl.gz": "89ad3b4e7bc498d53a7a742e4b5da13a9e34fcc7176d604980e2e15e37688e6c",
+        "ssd-10s.csv": "098770796861d41d0eeb5e5fbde37ddd36a543e6506ee1d6da2d41603d624e05",
+        "ssd-summary.json": "aef8f51cbdbecd2dfee27a8b715b33311eea80c3646d58516cbdd5e61921ff5e",
+        "restore-summary.json": "4ab9e262464bf8d621cc49741af0fd6572edeafe98d84f867918552bd526fd0d",
+        "objects.json": "ab5933f79abc5c551a5e93090e246be93695eda628dec8fa651c268028269248",
+        "reuse.jsonl": "4d87c08a2f04b68d16bfec761811d786e47058460af31528c9415556d5743fdf"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/child-legacy": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "4e31611662c8fb9976936f88da47796cc38af6f2c1412bdc4caa99511cdbf54c",
+        "requests.json": "a014d96ae2ea4d8b5d33f02e8146bc1bf5dfcf55ee5ae2a8b04dfbd4a72181c4",
+        "bucket-timing.jsonl": "7c1746c8e52e1743ae7d44e44beb0524451d75764950022894d41cc6e6c8603e",
+        "ssd-demand.jsonl.gz": "89ad3b4e7bc498d53a7a742e4b5da13a9e34fcc7176d604980e2e15e37688e6c",
+        "ssd-10s.csv": "098770796861d41d0eeb5e5fbde37ddd36a543e6506ee1d6da2d41603d624e05",
+        "ssd-summary.json": "6546cff9d6beecc09a2bbf9e84fa73897a78732270346cf90071df2593e8c7fd",
+        "objects.json": "ab5933f79abc5c551a5e93090e246be93695eda628dec8fa651c268028269248",
+        "reuse.jsonl": "4d87c08a2f04b68d16bfec761811d786e47058460af31528c9415556d5743fdf"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/quota-768": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "66e43ce51a420ab76a5a450add205c7535563098c4c9aafd22af2356c563f9cb",
+        "requests.json": "2ed2e76dbd5dd7e38172a23f48c423eb0ceb6dd152d005176c34a337149e3ca6",
+        "bucket-timing.jsonl": "7a6ae02173817536a63d1f23c884cf8390eacbe76fbf02a01aa3a0218a29d497",
+        "ssd-demand.jsonl.gz": "61a4124c52c182ef73d1f772e4890b0a51ecbbb1819e1f5cdcb1116435de1b67",
+        "ssd-10s.csv": "364d16da3e7f321113bbabe1a60fc493849f1a61307c0dd085b01b5f730e5f48",
+        "ssd-summary.json": "819f7eae93b553a2168eec9a544b299980547d58cb46d58a687eef4dd1c4b210",
+        "restore-summary.json": "7fcda942b783ac5591c9e91dbedf03e025a12023d76ea821c17991fa68df89f3",
+        "objects.json": "05d6c84e6e8514e7d2b4a6ecb821b761b0394eb017caff91635c073344c87b29",
+        "reuse.jsonl": "40ae7eed01d9eacb053792073ff0eb88a5f7fcb9bcb88fa4c2eb97d8478a18c6"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "small/quota-1450": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "2b2979ba15b89de15e45d10b13ecee1ee7cdde9e7731ba1726cca43d593b7467",
+        "requests.json": "2ed2e76dbd5dd7e38172a23f48c423eb0ceb6dd152d005176c34a337149e3ca6",
+        "bucket-timing.jsonl": "7a6ae02173817536a63d1f23c884cf8390eacbe76fbf02a01aa3a0218a29d497",
+        "ssd-demand.jsonl.gz": "61a4124c52c182ef73d1f772e4890b0a51ecbbb1819e1f5cdcb1116435de1b67",
+        "ssd-10s.csv": "364d16da3e7f321113bbabe1a60fc493849f1a61307c0dd085b01b5f730e5f48",
+        "ssd-summary.json": "819f7eae93b553a2168eec9a544b299980547d58cb46d58a687eef4dd1c4b210",
+        "restore-summary.json": "7fcda942b783ac5591c9e91dbedf03e025a12023d76ea821c17991fa68df89f3",
+        "objects.json": "aef880607e96bf5d5afd994c0ae3ed20268d87b36dc5521e38f6e66b9018f79f",
+        "reuse.jsonl": "40ae7eed01d9eacb053792073ff0eb88a5f7fcb9bcb88fa4c2eb97d8478a18c6"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "default": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "bc7600f2be50764a4c8f4c7feb8e13bf2ab1671872f9dfbdb19f42470a82d16b",
+        "requests.json": "d077c41d674220c4de4f402ff2dd22a0303472affe6a7e561451c6aade282eab",
+        "bucket-timing.jsonl": "8ad82c54b48fab78ed3a85f0042b5c6186ca9c7e58c9db43a8b8af2d6e2118b6",
+        "ssd-demand.jsonl.gz": "f24ef474a77149844145444ded6bceb31d90f1f70c2d050aa68aaa409ef778b7",
+        "ssd-10s.csv": "9dadcb3f45955b61e67a77c9eea719dfbd93e54fe5aac6401256feafa80437d1",
+        "ssd-summary.json": "0e96af31fdf236d3439ba3b1e5486fa6260f8b5f3879d7be2ff7470b743f7270",
+        "restore-summary.json": "7fcda942b783ac5591c9e91dbedf03e025a12023d76ea821c17991fa68df89f3",
+        "objects.json": "a7965bd5c22565958d69c57c3a958f4ea5423a1438cecfda1d273fd962fba514",
+        "reuse.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    },
+    "timeline": {
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "951c31ec6eedcd7ab7b3732ffe65b8ab627c512b2d63f1e5e0dd37913c5b4c65",
+        "requests.json": "d834fc270af4348cc8479c94ae75154b701bf4022e87631664868224cac58d35",
+        "bucket-timing.jsonl": "7c1746c8e52e1743ae7d44e44beb0524451d75764950022894d41cc6e6c8603e",
+        "ssd-demand.jsonl.gz": "89ad3b4e7bc498d53a7a742e4b5da13a9e34fcc7176d604980e2e15e37688e6c",
+        "ssd-10s.csv": "ed36f7565208b77c19932c4f790dd8919f686c8c16d6e6743ce875e14384f07c",
+        "ssd-summary.json": "4d4bb504a7f3a459295191a0fb6892e60c5658ef442fcaa23cd7435b5ac88d29",
+        "restore-summary.json": "4ab9e262464bf8d621cc49741af0fd6572edeafe98d84f867918552bd526fd0d",
+        "objects.json": "ab5933f79abc5c551a5e93090e246be93695eda628dec8fa651c268028269248",
+        "reuse.jsonl": "4d87c08a2f04b68d16bfec761811d786e47058460af31528c9415556d5743fdf"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+          "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+        },
+        "executable_sha256": {
+          "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+          "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+        }
+      }
+    }
+  },
+  "formal_359_decode_on": {
+    "status": "passed",
+    "source_files": 83,
+    "output_sha256": {
+      "events.jsonl": "7bf2c8835bb563849dd5edad2f75ae76716ec0f1f4588e188db7a2da4330dfaf",
+      "requests.json": "aff4f6898c334441da9c6af65a5dba102cf001260eb4df02fdb745fc295a98f1",
+      "bucket-timing.jsonl": "9f538873ab23c80ee4eff4ff7a59219621233034f00147f6193ebd7ed2766b2e",
+      "ssd-demand.jsonl.gz": "73605890ea115950dd4e28e13ae97264a8b7b3ed126b8874785f80bf55c875b1",
+      "ssd-10s.csv": "28e653ddb8e90b03183ad66937385a400ffeab9089717f89b64c65399979f6f9",
+      "ssd-summary.json": "95833e374095dc889dea534ba61eb0e78b6d48f8d879d34c4594e4818b9bcc78",
+      "restore-summary.json": "fcb786b3b54b8ef8dc573779407f51e0cc926ba7b619288e125cf3df2c61c030",
+      "objects.json": "8086574c12ba6116e721f8b3a271b5c64e4d0c0a610d7d1174c78f4c8e15c4e9",
+      "reuse.jsonl": "c4d9c2e3a2a5e637592e7e4dc7ea0aeb611105089d46459ea76932df573f11b0"
+    },
+    "verified_driver_change": {
+      "driver_source_sha256": {
+        "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+        "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+      },
+      "executable_sha256": {
+        "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+        "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+      }
+    },
+    "counts": {
+      "get_disk": 0,
+      "get_memory": 2928,
+      "evict_memory": 0,
+      "put_allocated": 63986
+    },
+    "nonpreferred_put_allocations": 0,
+    "previous_wall_s": 293.19,
+    "current_wall_s": 283.95
+  },
+  "native_build": {
+    "backend": "mooncake.MasterService.BatchEvict",
+    "mooncake_version": "0.3.14",
+    "revision": "e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+    "archive_url": "https://codeload.github.com/kvcache-ai/Mooncake/tar.gz/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+    "archive_sha256": "482df63a230655e2210789179110a6bcf581360cb577acda5b941939d33709a7",
+    "wheel_dso": "/home/yzh/projects/kv-ssd-sim/.venv/lib/python3.13/site-packages/mooncake/_store.cpython-313-x86_64-linux-gnu.so",
+    "wheel_dso_sha256": "19573f3ed46c577e52e62851667266bd3cc8d40781300ae22ce8a73a624814a8",
+    "online_master_sha256": "0985bbe1e3662e2e0d935c08101322b88b654bcaf81eec925d6f5a8d01ecbe92",
+    "master_source_sha256": "40899db810afcb48b6dc9bc6c6ad08b70005b688362dd7f58ec531a115c84a5b",
+    "driver_source_sha256": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af",
+    "builder_sha256": "7c62d48c63c5ab5ca5a36abbaeb5f1269f6809427546afbe3d02b0060d6a73ea",
+    "executable_sha256": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7",
+    "compiler": "g++-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0"
+  },
+  "natural_359": {
+    "common_settings": "reference-context, 4x, Decode save enabled, 8 clients, 2781 blocks/rank; only the native memory high watermark is 0.07 in both runs",
+    "status": "passed",
+    "source_files": 83,
+    "output_sha256": {
+      "events.jsonl": "f6d8f3ee08c2233efed791f701e22dd22c040d240a3428732cded222b290574a",
+      "requests.json": "c24af7a2f4ea8e7d1e98f1b1be21f4b334e7a67da75887c98084da087ff248c3",
+      "bucket-timing.jsonl": "1145ecc1daf9f075b9788f5d5dc805919bcd156b95ea133488605c6b3e4c2b15",
+      "ssd-demand.jsonl.gz": "e3d13e637e43e8dad96cc09d545c54c3545be5d28b4b9fd78455c593b48dda1a",
+      "ssd-10s.csv": "cbe7adae5b89b857ad9d78e1de845c491c70514b6827ff6f4e90afbaad6249a4",
+      "ssd-summary.json": "81fe6cad11f5f7c9f37273a8d36d8c3213c0aab20f8fe33b811f6ac1ac1c30cb",
+      "restore-summary.json": "89169fb6b1a4fc67616a423bbd310ff21097c60bfc262aeb35b24f4be0cd69d8",
+      "objects.json": "1391eb839b5f9088da84f58e1d5202ffb0bba0b2abafd39ef585ed7bbebb1d68",
+      "reuse.jsonl": "583be81bf9effb16e5daa0fcd458a61948db224f8de47ab7b12fcfc76710f723"
+    },
+    "verified_driver_change": {
+      "driver_source_sha256": {
+        "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+        "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+      },
+      "executable_sha256": {
+        "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+        "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+      }
+    },
+    "counts": {
+      "get_disk": 1944,
+      "get_memory": 984,
+      "evict_memory": 57960,
+      "evict_disk": 0,
+      "staging_wait": 0
+    },
+    "scalar_seconds": 285.46,
+    "batched_seconds": 284.13,
+    "nonpreferred_put_allocations": 0
+  },
+  "memory_359": {
+    "native_memory_high_watermark": 0.35,
+    "status": "passed",
+    "source_files": 83,
+    "output_sha256": {
+      "events.jsonl": "522b6d482a54e7ee36fa1d4aae6478aba7b28aa7d5d31af9711bc7a879b76d7f",
+      "requests.json": "aff4f6898c334441da9c6af65a5dba102cf001260eb4df02fdb745fc295a98f1",
+      "bucket-timing.jsonl": "9f538873ab23c80ee4eff4ff7a59219621233034f00147f6193ebd7ed2766b2e",
+      "ssd-demand.jsonl.gz": "73605890ea115950dd4e28e13ae97264a8b7b3ed126b8874785f80bf55c875b1",
+      "ssd-10s.csv": "28e653ddb8e90b03183ad66937385a400ffeab9089717f89b64c65399979f6f9",
+      "ssd-summary.json": "95833e374095dc889dea534ba61eb0e78b6d48f8d879d34c4594e4818b9bcc78",
+      "restore-summary.json": "fcb786b3b54b8ef8dc573779407f51e0cc926ba7b619288e125cf3df2c61c030",
+      "objects.json": "b6aa6cc17338732d106f64a7d0adddfa48648fce31b68158a8cf5c8cc5e3b8df",
+      "reuse.jsonl": "c4d9c2e3a2a5e637592e7e4dc7ea0aeb611105089d46459ea76932df573f11b0"
+    },
+    "verified_driver_change": {
+      "driver_source_sha256": {
+        "before": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+        "after": "d61b03f0e5f337c354a5310a15ffa0cc1685fe13b91a4d7a5e13fdfeb7c303af"
+      },
+      "executable_sha256": {
+        "before": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+        "after": "2c06b95ed3393fca9d57d1bec344021f88e91cc0660664deecd8cbf518b5c6e7"
+      }
+    },
+    "counts": {
+      "get_disk": 0,
+      "get_memory": 2928,
+      "evict_memory": 33908,
+      "evict_disk": 0,
+      "staging_wait": 0
+    },
+    "scalar_seconds": 285.98,
+    "batched_seconds": 273.23,
+    "nonpreferred_put_allocations": 0
+  },
+  "native_randomness": {
+    "unseeded_controls": {
+      "unseeded_ab": {
+        "runs": [
+          "store-only-scalar",
+          "store-only-batched"
+        ],
+        "line": 286175,
+        "time_ns": 2602078957322,
+        "event": "put_allocated",
+        "changed_fields": [
+          "owner"
+        ],
+        "rank": 6,
+        "left_owner": 5,
+        "right_owner": 2,
+        "prior_object_gets": 0,
+        "key_sha256": "679ddfa14264c06d96627c9d1df099a5dd843d3be30e50be65e325c7b4776651"
+      },
+      "unseeded_aa": {
+        "runs": [
+          "store-only-scalar",
+          "store-only-scalar-repeat"
+        ],
+        "line": 353422,
+        "time_ns": 2852636878937,
+        "event": "put_allocated",
+        "changed_fields": [
+          "owner"
+        ],
+        "rank": 6,
+        "left_owner": 2,
+        "right_owner": 3,
+        "prior_object_gets": 0,
+        "key_sha256": "c3830226b0c6972d7b172d0566ffdedadddb103bb64737707bb7ec6e8489d062"
+      }
+    },
+    "pinned_upstream_header_sha256": {
+      "random.h": "53d24ae3d2a2a4f2a853106fe65d8982a2f1d71e2f68acdf28d7bf153e17f154",
+      "allocation_strategy.h": "f2f9fdbe6d0d97e465044e7879976e3a17aca0c2c375a51c96ef53e0b8c3642e"
+    },
+    "seeded_equal": {
+      "validation_seed": 20261127,
+      "validation_only": true,
+      "segment_mib_per_client": 8192,
+      "scalar_binary_sha256": "aaa2c7e35ad6ade3b5b232d92e3b2e90da543f39f60b98a3dd489b39d8e2d999",
+      "batched_binary_sha256": "c1afa69ccb2931d873a328ee69ae4e6ffb38a6daaa4a9422cd1acf573c748122",
+      "status": "passed",
+      "source_files": 83,
+      "output_sha256": {
+        "events.jsonl": "d21eba499cf10b8b546ae3d2dbdb1df3a1903ce350a07c1fee5feb8cc31cd048",
+        "requests.json": "1a32528b0680552ac472de83acf9ec3fa604121caf3593f829abe751ea2673bd",
+        "bucket-timing.jsonl": "317bdd6a0b6d91fd4d68eb371ab43eb95f1e68482dbe405c680b18cda49403d5",
+        "ssd-demand.jsonl.gz": "4b2cac326ef633bae898a411cc181c1af226b684b1de442527420f523d41dffa",
+        "ssd-10s.csv": "7b60c871ad58ec3956e015b20bf5e89bd4d0a7d16d4e854e6789ffdd2a577cac",
+        "ssd-summary.json": "a0a9fa879a909ad8d63b6c7fa98b4779dae18626e639c5248ea925040b56cd28",
+        "restore-summary.json": "b275eb25445dbe868cc29e8bed0eed3966df333b6fdd218cf5b9bbff62eeb6fe",
+        "objects.json": "5a8e8f1ed7be8a23351a3c93248145ecc41e1d35ea3c480182ce6f46acf3c903",
+        "reuse.jsonl": "f30ae843e0d5342cb50bbabfc1f7775fa03d0bac58f561326cdb9d339a300a2c"
+      },
+      "verified_driver_change": {
+        "driver_source_sha256": {
+          "before": "859d9b71399b3324c60f36a65c3a811e6a35b1527c95c9c879bfd1cc5015ba29",
+          "after": "776133a49cc69431ab4266758bf097ef19e0a0eedbae0923f77923d6acb875da"
+        },
+        "executable_sha256": {
+          "before": "aaa2c7e35ad6ade3b5b232d92e3b2e90da543f39f60b98a3dd489b39d8e2d999",
+          "after": "c1afa69ccb2931d873a328ee69ae4e6ffb38a6daaa4a9422cd1acf573c748122"
+        }
+      },
+      "counts": {
+        "get_disk": 1959,
+        "get_memory": 969,
+        "evict_memory": 58589,
+        "evict_disk": 0,
+        "staging_wait": 0
+      },
+      "scalar_seconds": 287.03,
+      "batched_seconds": 282.38,
+      "nonpreferred_put_allocations": 8
+    },
+    "production_default": "Unmodified native randomly seeded placement; the seed is set only in the two validation driver builds.",
+    "archived_day_off_owner_counts": {
+      "archived_event_sha256": "1516825a4f359018357de7a3c74718b0aa245533d7bd56e999f34a2d3874b046",
+      "put_allocations": 2336310,
+      "nonpreferred_put_allocations": 0,
+      "first_nonpreferred": null,
+      "by_writer_and_owner": {
+        "0/0": 292006,
+        "1/1": 291947,
+        "2/2": 291918,
+        "3/3": 291970,
+        "4/4": 291957,
+        "5/5": 292221,
+        "6/6": 292150,
+        "7/7": 292141
+      }
+    }
+  },
+  "native_lookup_timing": {
+    "kind": "native lookup IPC only",
+    "timed_keys_per_sample": 6144,
+    "source_batch": [
+      1932,
+      0,
+      1
+    ],
+    "keys": 256,
+    "key_sha256": "bd9c9f38a1d143d71bdc93093440e0fae67f22c7a574990e86c9fa355cd6f814",
+    "all_replies_equal": true,
+    "seconds": {
+      "scalar": [
+        0.39465750099952857,
+        0.4330847419987549,
+        0.4585871210001642,
+        0.4950027909999335,
+        0.4780769730004977,
+        0.4219538230008766,
+        0.41363982900111296
+      ],
+      "batched": [
+        0.2502758190003078,
+        0.24944987500020943,
+        0.2575000840006396,
+        0.2558636049998313,
+        0.2526292750007997,
+        0.25254139299977396,
+        0.25084198100012145
+      ]
+    },
+    "median_s": {
+      "scalar": 0.4330847419987549,
+      "batched": 0.25254139299977396
+    },
+    "speedup": 1.7149059679065861
+  },
+  "analysis_reader": {
+    "reader": "orjson 3.13.0",
+    "archived_event_sha256": "1516825a4f359018357de7a3c74718b0aa245533d7bd56e999f34a2d3874b046",
+    "totals": {
+      "requests": 14216,
+      "unique_keys": 2336310,
+      "object_counts": {
+        "get_disk": 7832992,
+        "get_memory": 44157584,
+        "get_complete": 51990576,
+        "put_allocated": 2336310
+      },
+      "ssd_full_including_warmup": {
+        "start_ns": 0,
+        "end_ns": 236348770000000,
+        "bins": 23635,
+        "read_bytes": 13909495504896,
+        "write_bytes": 12316891299840,
+        "read_peak_10s_bytes": 156145139712,
+        "write_peak_10s_bytes": 6413303808
+      }
+    },
+    "verified": true,
+    "timings": {
+      "reuse": {
+        "seconds": 1772.9900433929997
+      },
+      "ssd": {
+        "seconds": 1249.7817531389992
+      },
+      "restore": {
+        "seconds": 2152.9816286250007
+      }
+    },
+    "requests": 14216,
+    "events_bytes": 175703162133,
+    "gets": {
+      "memory": 44157584,
+      "disk": 7832992
+    },
+    "logical_sha256": {
+      "reuse.jsonl": "80155a32b2cec8930283633cca58ad24b7abd6b64e5690e9eeeada78b77440ff",
+      "ssd-demand.jsonl.gz": "933bd8c3f27d79d3bfdb4b3ad3071ca79b128e139ae42cf8d4ab4194c930a12b",
+      "ssd-10s.csv": "f267b5a51a196b9cae403d7231e4c06c1156bb327b5c6840332afa3538e0c08b"
+    },
+    "historical_stage_elapsed_s_from_file_mtime": {
+      "reuse": 3273.598685207,
+      "ssd": 2419.567914304,
+      "restore": 3126.099231524
+    },
+    "historical_post_total_s": 8819.265831035,
+    "new_post_total_s": 5175.753425157,
+    "method": "Same sealed raw journal on n15. Historical intervals use file modification times. New intervals include computing the corresponding report. Independent final digest comparisons are outside these intervals. Other host tasks were active."
+  },
+  "volume": {
+    "first_write": {
+      "daily_input": true,
+      "requested_output": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/replay-speed-att4ged0/accepted/day-volume-smoke",
+      "physical_output": "/data/yzh/day-volume-smoke-wso8hr_q",
+      "events_path": "/data/yzh/day-volume-smoke-wso8hr_q/events.jsonl",
+      "data_root": "/data/yzh",
+      "filesystem_device": 2064,
+      "free_bytes_at_start": 1291775668224,
+      "required_free_gib": 300
+    },
+    "complete": true,
+    "smoke_input": "Small archived return fixture with the day compiler's trace-ID form",
+    "actual_daily_space_rejection": {
+      "rejected": true,
+      "exit": 1,
+      "message": "ValueError: /data/yzh has 1199.7 GiB free, need 1000000 GiB",
+      "created_output": false
+    }
+  },
+  "active_study_auditor": {
+    "snapshot": "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/recovery-20261127/frozen-auditor",
+    "snapshot_manifest_sha256": "5e14fdfda7b5744b0231226efca6adefb60036dd3bde097dd4115eec56d24b61",
+    "files": 162,
+    "original_audit_driver_sha256": "a684125aee7d342a065a3f990d11f9bdb8e684d6ea4494128e8ec372f44bb563",
+    "pinned_audit_driver_sha256": "245f1db1a1bd83ac95b15abc3430645affc2581e0ba299eeb55b56cd3dd6929a",
+    "original_service_pids": {
+      "foreground": 6989,
+      "off_audit": 8226,
+      "coordinator": 8878
+    },
+    "original_sealer_sha256": "f983ea5f78e3ef2f9c5623daa89be3a5dddaffa85188cb65bb1d36db7bed9325",
+    "pinned_sealer_sha256": "6cc7302702c97fd0f79e8ab6f1eac7813f06fb6e19cdef473ecfd25d5a7e3608",
+    "resumed_service_pids": {
+      "foreground": 6989,
+      "off_audit": 8226,
+      "coordinator": 25852
+    }
+  }
+}

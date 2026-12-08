@@ -1,0 +1,32 @@
+{
+  "recorded": "2026-12-07T10:55:25.811964+08:00",
+  "scope": "first complete natural read in the in-progress formal run",
+  "journal": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+  "verified_prefix_bytes": 1066312594,
+  "put_cohort": "warmup",
+  "read_cohort": "warmup",
+  "sample": {
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@4d710201484c5a39e5feba71656d349028e9d9f28c2faf1cca1598e6d5f87fb5",
+    "group": 3,
+    "bytes": 1769472,
+    "owner": 4,
+    "put_request": "4534018a-1b59-48e9-b9bf-0efcdb378dc0/1957558",
+    "put_rank": 4,
+    "put_ns": 340098264834,
+    "delivered_ns": 14750000000000,
+    "write_submit_ns": 14750997934774,
+    "write_io_id": 85,
+    "publish_ns": 14751102125651,
+    "bucket_id": 11,
+    "memory_evicted_ns": 14782020000000,
+    "read_request": "d1043930-1db0-4cc4-af8d-9c3621051167/1960206",
+    "read_rank": 0,
+    "restore_id": 323,
+    "get_disk_ns": 26089297315331,
+    "disk_read_submit_ns": 26089297315331,
+    "read_io_id": 3619,
+    "disk_read_complete_ns": 26089297380386,
+    "h2d_complete_ns": 26089299499215,
+    "get_complete_ns": 26089299499215
+  }
+}

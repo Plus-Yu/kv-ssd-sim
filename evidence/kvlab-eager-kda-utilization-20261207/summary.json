@@ -1,0 +1,757 @@
+{
+  "scope": {
+    "source_day": "2026-09-07 Asia/Shanghai",
+    "warmup": 6285,
+    "measured": 7931,
+    "input_sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e",
+    "KDA_shard_bytes": 18723840,
+    "KDA_shards_per_checkpoint": 24,
+    "inputs": {
+      "off": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off",
+      "on": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/recovery-20261127/day-on"
+    }
+  },
+  "definitions": {
+    "day_write_generations": "Each successful measured shard PUT once. Attribute subsequent actual Store GETs to the preceding PUT of the exact native rank/group key until its next PUT or observation end. Counts include repeated writes. The source-request chain for every cross-request touched shard was cross-checked against the sequence of actual write request IDs; a credited producer did not write that shard twice. All recovered shards were written by a different request.",
+    "checkpoint_first_day": "One distinct native prefix hash first published by a measured source request; assembly of all 24 distinct rank/group shards verified. Multiple GETs and rewrites count once here.",
+    "hbm_only_store_only_both": "The observed KDA Store GET endpoint and the independently matched deepest native HBM prefix endpoint are qualified by exact token content. The HBM match requires admission of a different request at or after full 24-shard SSD publication. It shows the state was useful in HBM, independently of the exported copy.",
+    "later_input": "Another measurement request has the same token prefix, strictly shorter than its prompt and is admitted at or after the checkpoint has been fully published. The two in-flight interval counts show the maximum additional possible matches between producer admission and full SSD publication.",
+    "by_later_consumer_admission": "The HBM endpoints and strict-prefix opportunities in this partition only require a different request on the measurement day admitted at or after the first writer admission, including cases before disk publication. Actual Store use is determined by actual GETs. It describes use of checkpoint content, independent of when the copy arrives on SSD. The utilization and by_first_writer_boundary partitions instead use the complete SSD publication cutoff for HBM and input matches.",
+    "boundary": "Last strictly shorter prompt boundary = floor((input_tokens-1)/128)*128. Exactly the full prompt and any boundary beyond the prompt are tallied separately. Time of transfer is not inferred from token position.",
+    "validation": "Recomputed each entire input SHA-256 from the frozen token recipe, regenerated native vLLM SHA-256 prefix hashes at every 128-token boundary including the synthetic output, matched every KDA GET/writer key to the exact request token prefix, and verified per-request tier GETs and total byte counts in both groups. Every external restoration retrieved the 24 distinct shards of its final prefix endpoint."
+  },
+  "runs": {
+    "off": {
+      "shard_traffic": {
+        "warmup": {
+          "get_memory": 4032,
+          "get_disk": 264,
+          "put_complete": 231408
+        },
+        "day": {
+          "get_disk": 2640,
+          "get_memory": 92760,
+          "put_complete": 251232
+        }
+      },
+      "day_bytes": {
+        "put_complete": 4704027770880,
+        "get_memory": 1736823398400,
+        "get_disk": 49430937600
+      },
+      "day_write_generations": {
+        "no_store_get": 232704,
+        "dram_only": 18192,
+        "ssd_only": 120,
+        "dram_and_ssd": 216
+      },
+      "writes_by_boundary_and_later_store_get": {
+        "last_strict_prompt_boundary": {
+          "no_store_get": 184848,
+          "dram_only": 4200,
+          "ssd_only": 24,
+          "dram_and_ssd": 24
+        },
+        "prompt_interior": {
+          "no_store_get": 47856,
+          "dram_only": 13992,
+          "ssd_only": 96,
+          "dram_and_ssd": 192
+        }
+      },
+      "new_vs_repeated_day_write_events": {
+        "new_shard": 251232
+      },
+      "unique_shards_written_in_day": 251232,
+      "unique_shards_read_in_day": 18816,
+      "day_gets_by_writer_then_tier": {
+        "warmup": {
+          "get_disk": 1320
+        },
+        "day": {
+          "get_memory": 92760,
+          "get_disk": 1320
+        }
+      },
+      "day_gets_by_writer_reader_session_then_tier": {
+        "different_sessions": {
+          "get_disk": 1680,
+          "get_memory": 984
+        },
+        "same_session": {
+          "get_disk": 960,
+          "get_memory": 91776
+        }
+      },
+      "checkpoint_first_day": {
+        "n": 10468,
+        "by_later_consumer_admission": {
+          "hbm_only": 2743,
+          "matched_later_but_not_chosen": 2952,
+          "no_later_input_match": 4001,
+          "both": 40,
+          "store_only": 732
+        },
+        "chronological_utilization_by_boundary": {
+          "last_strict_prompt_boundary": {
+            "hbm_only": 2067,
+            "no_later_input_match": 3533,
+            "matched_later_but_not_chosen": 2102,
+            "both": 11,
+            "store_only": 166
+          },
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 850,
+            "no_later_input_match": 468,
+            "hbm_only": 676,
+            "both": 29,
+            "store_only": 566
+          }
+        },
+        "utilization": {
+          "hbm_only": 1985,
+          "matched_later_but_not_chosen": 3660,
+          "no_later_input_match": 4051,
+          "both": 28,
+          "store_only": 744
+        },
+        "by_first_writer_boundary": {
+          "last_strict_prompt_boundary": {
+            "hbm_only": 1425,
+            "matched_later_but_not_chosen": 2707,
+            "no_later_input_match": 3570,
+            "both": 6,
+            "store_only": 171
+          },
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 953,
+            "no_later_input_match": 481,
+            "hbm_only": 560,
+            "both": 22,
+            "store_only": 573
+          }
+        },
+        "later_input_match_after_full_disk_publication": 6416,
+        "matched_hbm_endpoint_after_full_disk_publication": 2013,
+        "observed_store_endpoint": 772,
+        "input_match_only_inside_writer_admission_to_publication_interval": 51,
+        "hbm_endpoint_only_inside_writer_admission_to_publication_interval": 770,
+        "used_point_without_later_strict_postpublication_input_match": 1
+      },
+      "checkpoint_first_day_absent_in_other_run": {
+        "n": 323,
+        "by_later_consumer_admission": {
+          "no_later_input_match": 104,
+          "matched_later_but_not_chosen": 39,
+          "hbm_only": 24,
+          "both": 4,
+          "store_only": 152
+        },
+        "chronological_utilization_by_boundary": {
+          "prompt_interior": {
+            "no_later_input_match": 104,
+            "matched_later_but_not_chosen": 39,
+            "hbm_only": 24,
+            "both": 4,
+            "store_only": 152
+          }
+        },
+        "utilization": {
+          "no_later_input_match": 105,
+          "matched_later_but_not_chosen": 45,
+          "hbm_only": 17,
+          "both": 3,
+          "store_only": 153
+        },
+        "by_first_writer_boundary": {
+          "prompt_interior": {
+            "no_later_input_match": 105,
+            "matched_later_but_not_chosen": 45,
+            "hbm_only": 17,
+            "both": 3,
+            "store_only": 153
+          }
+        },
+        "later_input_match_after_full_disk_publication": 217,
+        "matched_hbm_endpoint_after_full_disk_publication": 20,
+        "observed_store_endpoint": 156,
+        "input_match_only_inside_writer_admission_to_publication_interval": 2,
+        "hbm_endpoint_only_inside_writer_admission_to_publication_interval": 8,
+        "used_point_without_later_strict_postpublication_input_match": 1
+      },
+      "checkpoint_first_day_at_least_12h_to_drain": {
+        "n": 7238,
+        "by_later_consumer_admission": {
+          "hbm_only": 2108,
+          "matched_later_but_not_chosen": 1803,
+          "no_later_input_match": 2910,
+          "both": 25,
+          "store_only": 392
+        },
+        "chronological_utilization_by_boundary": {
+          "last_strict_prompt_boundary": {
+            "hbm_only": 1575,
+            "no_later_input_match": 2592,
+            "matched_later_but_not_chosen": 1147,
+            "both": 7,
+            "store_only": 92
+          },
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 656,
+            "no_later_input_match": 318,
+            "hbm_only": 533,
+            "both": 18,
+            "store_only": 300
+          }
+        },
+        "utilization": {
+          "hbm_only": 1552,
+          "matched_later_but_not_chosen": 2330,
+          "no_later_input_match": 2939,
+          "both": 17,
+          "store_only": 400
+        },
+        "by_first_writer_boundary": {
+          "last_strict_prompt_boundary": {
+            "hbm_only": 1093,
+            "matched_later_but_not_chosen": 1609,
+            "no_later_input_match": 2612,
+            "both": 4,
+            "store_only": 95
+          },
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 721,
+            "no_later_input_match": 327,
+            "hbm_only": 459,
+            "both": 13,
+            "store_only": 305
+          }
+        },
+        "later_input_match_after_full_disk_publication": 4299,
+        "matched_hbm_endpoint_after_full_disk_publication": 1569,
+        "observed_store_endpoint": 417,
+        "input_match_only_inside_writer_admission_to_publication_interval": 29,
+        "hbm_endpoint_only_inside_writer_admission_to_publication_interval": 564,
+        "used_point_without_later_strict_postpublication_input_match": 0
+      },
+      "checkpoints_all_count": 20110,
+      "checkpoints_all_mixed_first_writers": 0,
+      "unique_checkpoints_read_day_by_first_writer": {
+        "day": 772,
+        "warmup": 12
+      },
+      "unique_checkpoints_read_day": 784,
+      "unique_checkpoints_read_day_tier": {
+        "from_dram": 767,
+        "from_ssd": 26,
+        "both": 9
+      },
+      "requests_by_kda_get_source": {
+        "no_external": 3956,
+        "ssd": 110,
+        "dram": 3865
+      },
+      "requests_by_local_external_reuse": {
+        "no_prefix": 716,
+        "local_only": 3240,
+        "store_only": 3958,
+        "local_and_store": 17
+      },
+      "requests_by_writer_day": {
+        "warmup": 55,
+        "day": 3920
+      },
+      "tokens_recovered_externally_by_kda_get_source": {
+        "no_external": 0,
+        "ssd": 18086400,
+        "dram": 777621504
+      },
+      "requests_by_disk_object_type": {
+        "kda_disk_requests": 110,
+        "mla_only_disk_requests": 917
+      },
+      "local_endpoint_requests": {
+        "day_writer": 2359,
+        "no_prior_full_disk_publication": 890,
+        "warmup_writer": 8
+      },
+      "request_tokens": {
+        "external_load_tokens": 795707904,
+        "local_reuse_tokens": 743234176,
+        "prompt_tokens": 1857790791,
+        "computed_prompt_tokens": 318848711
+      },
+      "top5_store_read_checkpoints": [
+        {
+          "origin": "f741f052-5ca6-417a-b07c-1d293596d271/1978127",
+          "boundary_tokens": 245760,
+          "readers": 107,
+          "dram_get_shards": 2568,
+          "ssd_get_shards": 0,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 79
+        },
+        {
+          "origin": "5707c756-f1ca-4f3d-860a-1280a409afde/1989300",
+          "boundary_tokens": 99840,
+          "readers": 70,
+          "dram_get_shards": 1560,
+          "ssd_get_shards": 120,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 2
+        },
+        {
+          "origin": "6659e4c8-045b-4520-9227-af58365929f0/1986083",
+          "boundary_tokens": 86016,
+          "readers": 62,
+          "dram_get_shards": 1344,
+          "ssd_get_shards": 144,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 0
+        },
+        {
+          "origin": "0e24e7f1-4f37-49de-bdf3-ee9f121a0461/1985197",
+          "boundary_tokens": 185856,
+          "readers": 58,
+          "dram_get_shards": 1392,
+          "ssd_get_shards": 0,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 11
+        },
+        {
+          "origin": "c251a066-851b-4035-878f-8b764582b0ea/1984025",
+          "boundary_tokens": 208896,
+          "readers": 50,
+          "dram_get_shards": 1200,
+          "ssd_get_shards": 0,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 0
+        }
+      ],
+      "cross_request_transition_shard_keys_checked": 21624,
+      "crosschecks": {
+        "audited_source_sha256": "1516825a4f359018357de7a3c74718b0aa245533d7bd56e999f34a2d3874b046",
+        "audited_source_bytes": 175703162133,
+        "audited_file": "evidence/kvlab-day-4x-20261126/raw-day-off.json",
+        "request_ledger_and_frozen_prefixes_match": true,
+        "actual_raw_events_sampled_against_regenerated_native_depth_and_hash": {
+          "put_complete": 2799,
+          "get_memory": 294,
+          "get_disk": 15
+        }
+      },
+      "day_write_generation_payload_bytes": {
+        "no_store_get": 4357112463360,
+        "dram_only": 340624097280,
+        "ssd_only": 2246860800,
+        "dram_and_ssd": 4044349440
+      },
+      "day_write_payload_by_boundary_bytes": {
+        "last_strict_prompt_boundary": 3540603248640,
+        "prompt_interior": 1163424522240
+      },
+      "day_results_zh": {
+        "写入外部副本中观察期内有后续Store读取的字节": 346915307520,
+        "写入外部副本中观察期内有后续SSD读取的字节": 6291210240,
+        "测量请求读取预热写入KDA的字节": 24715468800
+      }
+    },
+    "on": {
+      "shard_traffic": {
+        "warmup": {
+          "get_memory": 1488,
+          "get_disk": 840,
+          "put_complete": 543336
+        },
+        "day": {
+          "get_disk": 9713,
+          "get_memory": 97063,
+          "put_complete": 1830930
+        }
+      },
+      "day_bytes": {
+        "put_complete": 34282040371200,
+        "get_memory": 1817392081920,
+        "get_disk": 181864657920
+      },
+      "day_write_generations": {
+        "no_store_get": 1779498,
+        "ssd_only": 2057,
+        "dram_only": 48079,
+        "dram_and_ssd": 1296
+      },
+      "writes_by_boundary_and_later_store_get": {
+        "prompt_interior": {
+          "no_store_get": 1500522,
+          "ssd_only": 1817,
+          "dram_only": 44047,
+          "dram_and_ssd": 1128
+        },
+        "last_strict_prompt_boundary": {
+          "no_store_get": 184704,
+          "dram_only": 3984,
+          "ssd_only": 240,
+          "dram_and_ssd": 168
+        },
+        "past_prompt": {
+          "no_store_get": 94152
+        },
+        "exact_prompt_end": {
+          "no_store_get": 120,
+          "dram_only": 48
+        }
+      },
+      "new_vs_repeated_day_write_events": {
+        "new_shard": 1817424,
+        "previously_written_shard_put": 13506
+      },
+      "unique_shards_written_in_day": 1823160,
+      "unique_shards_read_in_day": 51696,
+      "day_gets_by_writer_then_tier": {
+        "warmup": {
+          "get_disk": 624
+        },
+        "day": {
+          "get_disk": 9089,
+          "get_memory": 97063
+        }
+      },
+      "day_gets_by_writer_reader_session_then_tier": {
+        "different_sessions": {
+          "get_disk": 792,
+          "get_memory": 96
+        },
+        "same_session": {
+          "get_disk": 8921,
+          "get_memory": 96967
+        }
+      },
+      "checkpoint_first_day": {
+        "n": 75726,
+        "by_later_consumer_admission": {
+          "matched_later_but_not_chosen": 12131,
+          "hbm_only": 2769,
+          "no_later_input_match": 58690,
+          "store_only": 2044,
+          "both": 92
+        },
+        "chronological_utilization_by_boundary": {
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 9968,
+            "no_later_input_match": 51232,
+            "hbm_only": 767,
+            "store_only": 1880,
+            "both": 71
+          },
+          "last_strict_prompt_boundary": {
+            "hbm_only": 2000,
+            "no_later_input_match": 3532,
+            "matched_later_but_not_chosen": 2163,
+            "store_only": 163,
+            "both": 20
+          },
+          "past_prompt": {
+            "no_later_input_match": 3923
+          },
+          "exact_prompt_end": {
+            "hbm_only": 2,
+            "both": 1,
+            "no_later_input_match": 3,
+            "store_only": 1
+          }
+        },
+        "utilization": {
+          "matched_later_but_not_chosen": 12931,
+          "hbm_only": 1771,
+          "no_later_input_match": 58888,
+          "store_only": 2067,
+          "both": 69
+        },
+        "by_first_writer_boundary": {
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 10034,
+            "no_later_input_match": 51388,
+            "hbm_only": 545,
+            "store_only": 1894,
+            "both": 57
+          },
+          "last_strict_prompt_boundary": {
+            "hbm_only": 1225,
+            "matched_later_but_not_chosen": 2896,
+            "no_later_input_match": 3574,
+            "store_only": 172,
+            "both": 11
+          },
+          "past_prompt": {
+            "no_later_input_match": 3923
+          },
+          "exact_prompt_end": {
+            "matched_later_but_not_chosen": 1,
+            "both": 1,
+            "no_later_input_match": 3,
+            "store_only": 1,
+            "hbm_only": 1
+          }
+        },
+        "later_input_match_after_full_disk_publication": 16833,
+        "matched_hbm_endpoint_after_full_disk_publication": 1840,
+        "observed_store_endpoint": 2136,
+        "input_match_only_inside_writer_admission_to_publication_interval": 203,
+        "hbm_endpoint_only_inside_writer_admission_to_publication_interval": 1021,
+        "used_point_without_later_strict_postpublication_input_match": 5
+      },
+      "checkpoint_first_day_absent_in_other_run": {
+        "n": 65581,
+        "by_later_consumer_admission": {
+          "matched_later_but_not_chosen": 9057,
+          "no_later_input_match": 54805,
+          "hbm_only": 231,
+          "store_only": 1457,
+          "both": 31
+        },
+        "chronological_utilization_by_boundary": {
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 9057,
+            "no_later_input_match": 50879,
+            "hbm_only": 231,
+            "store_only": 1457,
+            "both": 31
+          },
+          "past_prompt": {
+            "no_later_input_match": 3923
+          },
+          "exact_prompt_end": {
+            "no_later_input_match": 3
+          }
+        },
+        "utilization": {
+          "matched_later_but_not_chosen": 9014,
+          "no_later_input_match": 54942,
+          "hbm_only": 137,
+          "store_only": 1464,
+          "both": 24
+        },
+        "by_first_writer_boundary": {
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 9014,
+            "no_later_input_match": 51016,
+            "hbm_only": 137,
+            "store_only": 1464,
+            "both": 24
+          },
+          "past_prompt": {
+            "no_later_input_match": 3923
+          },
+          "exact_prompt_end": {
+            "no_later_input_match": 3
+          }
+        },
+        "later_input_match_after_full_disk_publication": 10634,
+        "matched_hbm_endpoint_after_full_disk_publication": 161,
+        "observed_store_endpoint": 1488,
+        "input_match_only_inside_writer_admission_to_publication_interval": 142,
+        "hbm_endpoint_only_inside_writer_admission_to_publication_interval": 101,
+        "used_point_without_later_strict_postpublication_input_match": 5
+      },
+      "checkpoint_first_day_at_least_12h_to_drain": {
+        "n": 34430,
+        "by_later_consumer_admission": {
+          "matched_later_but_not_chosen": 8923,
+          "hbm_only": 2274,
+          "no_later_input_match": 22061,
+          "store_only": 1113,
+          "both": 59
+        },
+        "chronological_utilization_by_boundary": {
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 7955,
+            "no_later_input_match": 17258,
+            "hbm_only": 671,
+            "store_only": 1043,
+            "both": 49
+          },
+          "last_strict_prompt_boundary": {
+            "hbm_only": 1602,
+            "no_later_input_match": 2357,
+            "matched_later_but_not_chosen": 968,
+            "store_only": 69,
+            "both": 9
+          },
+          "past_prompt": {
+            "no_later_input_match": 2444
+          },
+          "exact_prompt_end": {
+            "hbm_only": 1,
+            "both": 1,
+            "no_later_input_match": 2,
+            "store_only": 1
+          }
+        },
+        "utilization": {
+          "matched_later_but_not_chosen": 9589,
+          "hbm_only": 1452,
+          "no_later_input_match": 22217,
+          "store_only": 1124,
+          "both": 48
+        },
+        "by_first_writer_boundary": {
+          "prompt_interior": {
+            "matched_later_but_not_chosen": 8013,
+            "no_later_input_match": 17387,
+            "hbm_only": 484,
+            "store_only": 1052,
+            "both": 40
+          },
+          "last_strict_prompt_boundary": {
+            "hbm_only": 968,
+            "matched_later_but_not_chosen": 1575,
+            "no_later_input_match": 2384,
+            "store_only": 71,
+            "both": 7
+          },
+          "past_prompt": {
+            "no_later_input_match": 2444
+          },
+          "exact_prompt_end": {
+            "matched_later_but_not_chosen": 1,
+            "both": 1,
+            "no_later_input_match": 2,
+            "store_only": 1
+          }
+        },
+        "later_input_match_after_full_disk_publication": 12210,
+        "matched_hbm_endpoint_after_full_disk_publication": 1500,
+        "observed_store_endpoint": 1172,
+        "input_match_only_inside_writer_admission_to_publication_interval": 159,
+        "hbm_endpoint_only_inside_writer_admission_to_publication_interval": 833,
+        "used_point_without_later_strict_postpublication_input_match": 3
+      },
+      "checkpoints_all_count": 98365,
+      "checkpoints_all_mixed_first_writers": 0,
+      "unique_checkpoints_read_day_by_first_writer": {
+        "day": 2136,
+        "warmup": 18
+      },
+      "unique_checkpoints_read_day": 2154,
+      "unique_checkpoints_read_day_tier": {
+        "from_dram": 2056,
+        "from_ssd": 157,
+        "both": 59
+      },
+      "requests_by_kda_get_source": {
+        "no_external": 3482,
+        "ssd": 404,
+        "dram": 4042,
+        "mixed": 3
+      },
+      "requests_by_local_external_reuse": {
+        "no_prefix": 238,
+        "local_only": 3244,
+        "store_only": 4433,
+        "local_and_store": 16
+      },
+      "requests_by_writer_day": {
+        "warmup": 26,
+        "day": 4423
+      },
+      "tokens_recovered_externally_by_kda_get_source": {
+        "no_external": 0,
+        "ssd": 93262848,
+        "dram": 828169728,
+        "mixed": 508416
+      },
+      "requests_by_disk_object_type": {
+        "kda_disk_requests": 407,
+        "mla_only_disk_requests": 1818
+      },
+      "local_endpoint_requests": {
+        "day_writer": 2097,
+        "no_prior_full_disk_publication": 1151,
+        "warmup_writer": 12
+      },
+      "request_tokens": {
+        "external_load_tokens": 921940992,
+        "local_reuse_tokens": 720356096,
+        "prompt_tokens": 1857790791,
+        "computed_prompt_tokens": 215493703
+      },
+      "top5_store_read_checkpoints": [
+        {
+          "origin": "f741f052-5ca6-417a-b07c-1d293596d271/1978108",
+          "boundary_tokens": 245760,
+          "readers": 99,
+          "dram_get_shards": 1392,
+          "ssd_get_shards": 984,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 84
+        },
+        {
+          "origin": "0e24e7f1-4f37-49de-bdf3-ee9f121a0461/1984873",
+          "boundary_tokens": 185856,
+          "readers": 85,
+          "dram_get_shards": 648,
+          "ssd_get_shards": 1392,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 6
+        },
+        {
+          "origin": "c251a066-851b-4035-878f-8b764582b0ea/1984200",
+          "boundary_tokens": 211968,
+          "readers": 43,
+          "dram_get_shards": 96,
+          "ssd_get_shards": 936,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 0
+        },
+        {
+          "origin": "0e24e7f1-4f37-49de-bdf3-ee9f121a0461/1982730",
+          "boundary_tokens": 112128,
+          "readers": 35,
+          "dram_get_shards": 840,
+          "ssd_get_shards": 0,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 2
+        },
+        {
+          "origin": "5707c756-f1ca-4f3d-860a-1280a409afde/1989300",
+          "boundary_tokens": 99840,
+          "readers": 14,
+          "dram_get_shards": 144,
+          "ssd_get_shards": 192,
+          "distinct_reader_sessions": 1,
+          "hbm_endpoint_users": 2
+        }
+      ],
+      "cross_request_transition_shard_keys_checked": 65736,
+      "crosschecks": {
+        "audited_source_sha256": "a8bcab06035e49da80f7741f93847b99d734e9fb1ac97e0f1ac2d13bfeba2e64",
+        "audited_source_bytes": 258149925865,
+        "audited_file": "evidence/kvlab-day-4x-20261126/raw-day-on.json",
+        "request_ledger_and_frozen_prefixes_match": true,
+        "actual_raw_events_sampled_against_regenerated_native_depth_and_hash": {
+          "put_complete": 8493,
+          "get_memory": 195,
+          "get_disk": 25
+        }
+      },
+      "day_write_generation_payload_bytes": {
+        "no_store_get": 33319035832320,
+        "ssd_only": 38514938880,
+        "dram_only": 900223503360,
+        "dram_and_ssd": 24266096640
+      },
+      "day_write_payload_by_boundary_bytes": {
+        "prompt_interior": 28975404533760,
+        "last_strict_prompt_boundary": 3540603248640,
+        "past_prompt": 1762886983680,
+        "exact_prompt_end": 3145605120
+      },
+      "day_results_zh": {
+        "写入外部副本中观察期内有后续Store读取的字节": 963004538880,
+        "写入外部副本中观察期内有后续SSD读取的字节": 62781035520,
+        "测量请求读取预热写入KDA的字节": 11683676160
+      }
+    }
+  },
+  "measurement_note_zh": "对象流量按 7,931 条测量请求归属。写入利用按每次分片 PUT 归因，checkpoint 利用按当天首次写入的完整 24 分片前缀内容去重。主表 by_later_consumer_admission 的本地终点和输入机会按另一请求在写入方接纳之后接纳计算，包含异步落盘前的本地复用。"
+}

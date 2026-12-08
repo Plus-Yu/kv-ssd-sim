@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from kv_ssd_sim.adapters.mooncake import build_info
 from kv_ssd_sim.core.paths import PROJECT_ROOT
 from kv_ssd_sim.experiments.profiles import verify_reference
 
@@ -21,6 +22,11 @@ def digest(path):
 def settings(folder):
     launch = json.loads((folder / "launch.json").read_bytes())
     sources = launch.pop("source_sha256")
+    # Older drivers supported eager offload exclusively.
+    launch["store"].setdefault("offload_on_evict", False)
+    launch["store"].setdefault("promotion_on_hit", False)
+    launch["store"].setdefault("promotion_admission_threshold", 2)
+    launch["store"].setdefault("promotion_copy_mib_s", None)
     # Replays predating explicit scheduler settings used the dense native allocation default.
     launch.setdefault(
         "scheduler",
@@ -48,6 +54,22 @@ def settings(folder):
 def compare(before, after, source_root=None):
     reference, _ = settings(before)
     candidate, sources = settings(after)
+    driver_change = {}
+    old_native = reference.get("native_master", {})
+    new_native = candidate.get("native_master", {})
+    if (
+        source_root
+        and "driver_source_sha256" in old_native
+        and "driver_source_sha256" in new_native
+        and old_native["driver_source_sha256"] != new_native["driver_source_sha256"]
+    ):
+        # The adapter can change while the linked MasterService stays pinned.
+        # Verify the candidate binary and keep both implementation identities.
+        _, installed = build_info(source_root)
+        if new_native != installed:
+            raise ValueError("Candidate native driver differs from its verified build")
+        for field in ("driver_source_sha256", "executable_sha256", "builder_sha256"):
+            driver_change[field] = {"before": old_native.pop(field), "after": new_native.pop(field)}
     old_profile, new_profile = (m.get("reference_settings") for m in (reference, candidate))
     if source_root and new_profile:
         verify_reference(new_profile, source_root)
@@ -96,7 +118,10 @@ def compare(before, after, source_root=None):
 
     if logical_summary(before) != logical_summary(after):
         raise ValueError("Replica, resource or service summary differs")
-    return {"status": "passed", "source_files": len(sources), "output_sha256": hashes}
+    result = {"status": "passed", "source_files": len(sources), "output_sha256": hashes}
+    if driver_change:
+        result["verified_driver_change"] = driver_change
+    return result
 
 
 if __name__ == "__main__":

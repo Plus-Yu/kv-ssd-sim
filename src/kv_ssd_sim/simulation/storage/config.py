@@ -27,6 +27,10 @@ class StoreConfig:
     disk_low_watermark: float | None = None
     h2d_mib_s: float | None = 8192  # None explicitly selects the historical completion clock.
     host_copy_lanes: int | None = None
+    offload_on_evict: bool = False
+    promotion_on_hit: bool = False
+    promotion_admission_threshold: int = 2
+    promotion_copy_mib_s: float | None = None
 
     def __post_init__(self):
         if self.host_copy_lanes is not None and (
@@ -58,7 +62,11 @@ class StoreConfig:
         low, high = self.disk_low_watermark, self.disk_high_watermark
         if (low, high) != (None, None) and (low is None or high is None or not 0 < low < high <= 1):
             raise ValueError("Expected both disk watermarks with 0 < low < high <= 1")
+        if not 1 <= self.promotion_admission_threshold <= 255:
+            raise ValueError("Native promotion threshold must lie in [1, 255]")
         rates = [self.device_mib_s, self.memory_mib_s]
+        if self.promotion_copy_mib_s is not None:
+            rates.append(self.promotion_copy_mib_s)
         rates.extend(
             v for v in (self.device_read_mib_s, self.put_mib_s, self.h2d_mib_s) if v is not None
         )

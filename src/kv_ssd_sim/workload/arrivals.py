@@ -5,6 +5,8 @@ import json
 import math
 from collections import defaultdict, deque
 
+from .recipes import expand_prompt
+
 
 class Admissions:
     """Release an arrival after every predecessor edge and its own delay are satisfied."""
@@ -12,29 +14,49 @@ class Admissions:
     def __init__(self, inputs, offsets, clock, limit):
         self.clock = clock
         self.rows = {}
+        self.recipe_seeds = {}
         self.followers = defaultdict(list)
         self.gates = {}
         self.release_time = {}
         self.ready = deque()
-        trace_ids = set()
+        self.trace_ids = set()
         for path, offset in zip(inputs, offsets, strict=True):
             data = json.loads(path.read_bytes())
-            if data["schema"] != 1 or data["trace_id"] in trace_ids:
+            if data["schema"] not in (1, 2) or data["trace_id"] in self.trace_ids:
                 raise ValueError("Expected compiled inputs with distinct local trace IDs")
-            trace_ids.add(data["trace_id"])
+            self.trace_ids.add(data["trace_id"])
+            seeds = None
+            if data["schema"] == 2:
+                seeds = data["token_seeds"]
+                if data["token_encoding"] != "kvlab-shake256-v1" or not (
+                    isinstance(seeds, list) and all(isinstance(s, str) for s in seeds)
+                ):
+                    raise ValueError("Invalid kvlab token dictionary")
             for row in data["requests"]:
                 rid = row["id"]
-                if rid in self.rows or not row["tokens"] or row["output_tokens"] < 1:
+                if seeds is None:
+                    tokens = row["tokens"]
+                    length = len(tokens)
+                    if any(type(t) is not int or not 4 <= t < 32000 for t in tokens):
+                        raise ValueError("Invalid compiled synthetic token IDs")
+                    digest = hashlib.sha256(b"".join(t.to_bytes(4, "big") for t in tokens))
+                    if digest.hexdigest() != row["prompt_sha256"]:
+                        raise ValueError(f"Token digest mismatch for {rid}")
+                else:
+                    spans = row["token_spans"]
+                    if any(
+                        type(i) is not int or not 0 <= i < len(seeds) or type(n) is not int or n < 1
+                        for i, n in spans
+                    ):
+                        raise ValueError(f"Invalid prompt span for {rid}")
+                    length = sum(n for _, n in spans)
+                    if length != row["input_tokens"]:
+                        raise ValueError(f"Token recipe length differs for {rid}")
+                    self.recipe_seeds[rid] = seeds
+                if rid in self.rows or not length or row["output_tokens"] < 1:
                     raise ValueError(f"Duplicate or empty request {rid}")
-                if len(row["tokens"]) + row["output_tokens"] > limit:
+                if length + row["output_tokens"] > limit:
                     raise ValueError(f"{rid} exceeds configured context/pool limit {limit}")
-                if any(type(t) is not int or not 4 <= t < 32000 for t in row["tokens"]):
-                    raise ValueError("Invalid compiled synthetic token IDs")
-                digest = hashlib.sha256(
-                    b"".join(t.to_bytes(4, "big") for t in row["tokens"])
-                ).hexdigest()
-                if digest != row["prompt_sha256"]:
-                    raise ValueError(f"Token digest mismatch for {rid}")
                 self.rows[rid] = row
                 edges = row["dependencies"]
                 self.gates[rid] = len(edges)
@@ -50,6 +72,12 @@ class Admissions:
                     clock.at(self.release_time[rid], self.arrive, rid)
         if not self.rows or any(parent not in self.rows for parent, _ in self.followers):
             raise ValueError("Empty workload or unresolved predecessor")
+
+    def request(self, rid):
+        row = self.rows[rid]
+        if rid in self.recipe_seeds:
+            return dict(row, tokens=expand_prompt(self.recipe_seeds[rid], row))
+        return row
 
     def arrive(self, rid):
         self.ready.append(rid)

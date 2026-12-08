@@ -1,0 +1,10 @@
+{
+  "daily_input": true,
+  "requested_output": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run",
+  "physical_output": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run",
+  "events_path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+  "data_root": "/data/yzh",
+  "filesystem_device": 2064,
+  "free_bytes_at_start": 1054229520384,
+  "required_free_gib": 300
+}

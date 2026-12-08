@@ -14,35 +14,84 @@ def synthetic_tokens(n, seed):
     return [0x3404 + (a * 256 + b) % 6400 for a, b in zip(raw[::2], raw[1::2], strict=True)]
 
 
-def render(request, rid, lengths=None):
+def token_recipe(parts, target, rid, lengths):
     # One redacted content hash represents one immutable block. Its reported
     # token estimate can drift across calls. Learn lengths in arrival order only.
-    if lengths is None:
-        lengths = {}
-    target = request["input_tokens"]
-    tokens = []
+    spans = []
+    remaining = target
     declared = 0
     unknown = 0
     adjusted = drift = 0
-    for index, (role, key, measured) in enumerate(block_spec(request)):
+    for index, (role, key, measured) in enumerate(parts):
         size = lengths.setdefault((role, key), measured) if key else measured
         adjusted += size != measured
         drift += size - measured
         declared += size
-        take = min(target - len(tokens), size)
+        take = min(remaining, size)
         if not key:
             key = f"unknown/{rid}/{index}"
             unknown += take
-        tokens.extend(synthetic_tokens(take, role + "/" + key))
-    residual = target - len(tokens)
-    tokens.extend(synthetic_tokens(residual, "unobserved-tail/" + rid))
-    return tokens, {
-        "fingerprinted_tokens": len(tokens) - residual - unknown,
-        "unshared_tail_tokens": residual,
+        if take:
+            spans.append((role + "/" + key, take))
+            remaining -= take
+    if remaining:
+        spans.append(("unobserved-tail/" + rid, remaining))
+    return spans, {
+        "fingerprinted_tokens": target - remaining - unknown,
+        "unshared_tail_tokens": remaining,
         "unidentified_block_tokens": unknown,
         "clipped_representation_tokens": max(0, declared - target),
         "blocks_using_prior_length": adjusted,
         "canonical_minus_reported_tokens": drift,
+    }
+
+
+def render(request, rid, lengths=None):
+    spans, audit = token_recipe(
+        block_spec(request), request["input_tokens"], rid, {} if lengths is None else lengths
+    )
+    tokens = []
+    for seed, size in spans:
+        tokens.extend(synthetic_tokens(size, seed))
+    return tokens, audit
+
+
+def source_row(sid, call, calls, origin, anchor):
+    r = call.request
+    rid = f"{sid}/{r['request_id']}"
+    edges = []
+    if call.parent is not None:
+        parent = calls[call.parent]
+        edges.append([f"{sid}/{parent.request['request_id']}", call.marker, call.delay_ns / MS])
+    return {
+        "id": rid,
+        "session": sid,
+        "source_index": [call.instance, call.number],
+        "source_request_id": r["request_id"],
+        "source_utc_ns": call.start,
+        "source_end_utc_ns": call.finish,
+        "think_ref": r["think_ref"],
+        "think_ms": r["think_ms"],
+        "total_ms": r["total_ms"],
+        "input_tokens": r["input_tokens"],
+        "source_usage": {
+            k: r.get(k)
+            for k in (
+                "model",
+                "max_tokens",
+                "prefill_tokens",
+                "cache_read_tokens",
+                "cache_creation_tokens",
+            )
+        },
+        "observed_overlap_ns": call.overlap_ns,
+        "dependencies": edges,
+        "root_arrival_ms": (call.start - origin) / MS if not edges else 0,
+        "source_ms": (call.start - origin) / MS,
+        "measurement_anchor": rid == anchor,
+        "tokens": None,
+        "output_tokens": r["output_tokens"],
+        "prompt_sha256": None,
     }
 
 
@@ -75,42 +124,7 @@ def compile_window(source, db, choice, out, limit, source_sha):
             if not c.closed_mask & (1 << LIMITS.index(limit)):
                 raise ValueError(f"Uncovered request {rid}")
             requests[rid] = r
-            edges = []
-            if c.parent is not None:
-                parent = calls[c.parent]
-                edges.append([f"{sid}/{parent.request['request_id']}", c.marker, c.delay_ns / MS])
-            rows.append(
-                {
-                    "id": rid,
-                    "session": sid,
-                    "source_index": [c.instance, c.number],
-                    "source_request_id": r["request_id"],
-                    "source_utc_ns": c.start,
-                    "source_end_utc_ns": c.finish,
-                    "think_ref": r["think_ref"],
-                    "think_ms": r["think_ms"],
-                    "total_ms": r["total_ms"],
-                    "input_tokens": r["input_tokens"],
-                    "source_usage": {
-                        k: r.get(k)
-                        for k in (
-                            "model",
-                            "max_tokens",
-                            "prefill_tokens",
-                            "cache_read_tokens",
-                            "cache_creation_tokens",
-                        )
-                    },
-                    "observed_overlap_ns": c.overlap_ns,
-                    "dependencies": edges,
-                    "root_arrival_ms": (c.start - choice["start"]) / MS if not edges else 0,
-                    "source_ms": (c.start - choice["start"]) / MS,
-                    "measurement_anchor": rid == choice["anchor"],
-                    "tokens": None,
-                    "output_tokens": r["output_tokens"],
-                    "prompt_sha256": None,
-                }
-            )
+            rows.append(source_row(sid, c, calls, choice["start"], choice["anchor"]))
     rows.sort(key=lambda r: (r["source_utc_ns"], r["session"], r["source_index"]))
     lengths = {}
     history = []

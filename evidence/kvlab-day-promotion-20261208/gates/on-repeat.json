@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_files": 85,
+  "output_sha256": {
+    "events.jsonl": "f81977774086fc3b5e2c5452bb8ac226e3be767f29ee68870907c5aa28cc91d1",
+    "requests.json": "2557c4a2fb34851084a102776b0b3bca7ab77699991522c6dc9fa0007bffa4ea",
+    "bucket-timing.jsonl": "0e271656c4856c4b83dbccdcf21efe53ff8b9dc9902aca1035fefb4d904ffe50",
+    "ssd-demand.jsonl.gz": "47583804059c1106a63ad023fbce2ee5b11c5b122147cd25cbaa7071455f63d9",
+    "ssd-10s.csv": "7b88339e6f78fd40d05e227dc37e97144a11cf7d599dd50b479792d176d8b3f3",
+    "ssd-summary.json": "9b9c1492d366087de5942a5512395000582e2693a36930950067a204c85e2c25",
+    "restore-summary.json": "a36a0e157ae5baa79786be082cc6bcdebea89df7069707a4bd40d8a2be38d5c4",
+    "objects.json": "0f1f56da778002f51e16f6d1956ad4a2e3bb459d18d7cecf9dec226339e86a66",
+    "reuse.jsonl": "c492332ccfcf6bea1fd0e344fc4f22e7b80b2250d6cce689ca1c2149164573fa"
+  }
+}

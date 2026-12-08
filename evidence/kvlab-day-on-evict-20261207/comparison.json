@@ -1,0 +1,1146 @@
+{
+  "verified": true,
+  "input_sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e",
+  "counts_and_bytes": {
+    "measurement": {
+      "MLA": {
+        "dram_put": {
+          "objects": {
+            "eager": 1578623,
+            "on_evict": 1579227,
+            "delta": 604
+          },
+          "bytes": {
+            "eager": 2793329197056,
+            "on_evict": 2794397958144,
+            "delta": 1068761088
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 32684264,
+            "on_evict": 27669176,
+            "delta": -5015088
+          },
+          "bytes": {
+            "eager": 57833889988608,
+            "on_evict": 48959832195072,
+            "delta": -8874057793536
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 1578623,
+            "on_evict": 1563904,
+            "delta": -14719
+          },
+          "bytes": {
+            "eager": 2793329197056,
+            "on_evict": 2767284338688,
+            "delta": -26044858368
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 24937048,
+            "on_evict": 30149608,
+            "delta": 5212560
+          },
+          "bytes": {
+            "eager": 44125408198656,
+            "on_evict": 53348887166976,
+            "delta": 9223478968320
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 0.9902971517077659,
+          "delta": -0.009702848292234112
+        }
+      },
+      "KDA": {
+        "dram_put": {
+          "objects": {
+            "eager": 1830930,
+            "on_evict": 1837203,
+            "delta": 6273
+          },
+          "bytes": {
+            "eager": 34282040371200,
+            "on_evict": 34399495019520,
+            "delta": 117454648320
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 97063,
+            "on_evict": 96756,
+            "delta": -307
+          },
+          "bytes": {
+            "eager": 1817392081920,
+            "on_evict": 1811643863040,
+            "delta": -5748218880
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 1830930,
+            "on_evict": 1816435,
+            "delta": -14495
+          },
+          "bytes": {
+            "eager": 34282040371200,
+            "on_evict": 34010638310400,
+            "delta": -271402060800
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 9713,
+            "on_evict": 10524,
+            "delta": 811
+          },
+          "bytes": {
+            "eager": 181864657920,
+            "on_evict": 197049692160,
+            "delta": 15185034240
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 0.9886958599566842,
+          "delta": -0.011304140043315813
+        }
+      },
+      "ALL": {
+        "dram_put": {
+          "objects": {
+            "eager": 3409553,
+            "on_evict": 3416430,
+            "delta": 6877
+          },
+          "bytes": {
+            "eager": 37075369568256,
+            "on_evict": 37193892977664,
+            "delta": 118523409408
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 32781327,
+            "on_evict": 27765932,
+            "delta": -5015395
+          },
+          "bytes": {
+            "eager": 59651282070528,
+            "on_evict": 50771476058112,
+            "delta": -8879806012416
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 3409553,
+            "on_evict": 3380339,
+            "delta": -29214
+          },
+          "bytes": {
+            "eager": 37075369568256,
+            "on_evict": 36777922649088,
+            "delta": -297446919168
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 24946761,
+            "on_evict": 30160132,
+            "delta": 5213371
+          },
+          "bytes": {
+            "eager": 44307272856576,
+            "on_evict": 53545936859136,
+            "delta": 9238664002560
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 0.9888161659005202,
+          "delta": -0.011183834099479761
+        }
+      }
+    },
+    "warmup": {
+      "MLA": {
+        "dram_put": {
+          "objects": {
+            "eager": 340013,
+            "on_evict": 340013,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 601643483136,
+            "on_evict": 601643483136,
+            "delta": 0
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 629712,
+            "on_evict": 629224,
+            "delta": -488
+          },
+          "bytes": {
+            "eager": 1114257752064,
+            "on_evict": 1113394249728,
+            "delta": -863502336
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 340013,
+            "on_evict": 340013,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 601643483136,
+            "on_evict": 601643483136,
+            "delta": 0
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 632880,
+            "on_evict": 633368,
+            "delta": 488
+          },
+          "bytes": {
+            "eager": 1119863439360,
+            "on_evict": 1120726941696,
+            "delta": 863502336
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 1.0,
+          "delta": 0.0
+        }
+      },
+      "KDA": {
+        "dram_put": {
+          "objects": {
+            "eager": 543336,
+            "on_evict": 543336,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 10173336330240,
+            "on_evict": 10173336330240,
+            "delta": 0
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 1488,
+            "on_evict": 1505,
+            "delta": 17
+          },
+          "bytes": {
+            "eager": 27861073920,
+            "on_evict": 28179379200,
+            "delta": 318305280
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 543336,
+            "on_evict": 543336,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 10173336330240,
+            "on_evict": 10173336330240,
+            "delta": 0
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 840,
+            "on_evict": 823,
+            "delta": -17
+          },
+          "bytes": {
+            "eager": 15728025600,
+            "on_evict": 15409720320,
+            "delta": -318305280
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 1.0,
+          "delta": 0.0
+        }
+      },
+      "ALL": {
+        "dram_put": {
+          "objects": {
+            "eager": 883349,
+            "on_evict": 883349,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 10774979813376,
+            "on_evict": 10774979813376,
+            "delta": 0
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 631200,
+            "on_evict": 630729,
+            "delta": -471
+          },
+          "bytes": {
+            "eager": 1142118825984,
+            "on_evict": 1141573628928,
+            "delta": -545197056
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 883349,
+            "on_evict": 883349,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 10774979813376,
+            "on_evict": 10774979813376,
+            "delta": 0
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 633720,
+            "on_evict": 634191,
+            "delta": 471
+          },
+          "bytes": {
+            "eager": 1135591464960,
+            "on_evict": 1136136662016,
+            "delta": 545197056
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 1.0,
+          "delta": 0.0
+        }
+      }
+    },
+    "full": {
+      "MLA": {
+        "dram_put": {
+          "objects": {
+            "eager": 1918636,
+            "on_evict": 1919240,
+            "delta": 604
+          },
+          "bytes": {
+            "eager": 3394972680192,
+            "on_evict": 3396041441280,
+            "delta": 1068761088
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 33313976,
+            "on_evict": 28298400,
+            "delta": -5015576
+          },
+          "bytes": {
+            "eager": 58948147740672,
+            "on_evict": 50073226444800,
+            "delta": -8874921295872
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 1918636,
+            "on_evict": 1903917,
+            "delta": -14719
+          },
+          "bytes": {
+            "eager": 3394972680192,
+            "on_evict": 3368927821824,
+            "delta": -26044858368
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 25569928,
+            "on_evict": 30782976,
+            "delta": 5213048
+          },
+          "bytes": {
+            "eager": 45245271638016,
+            "on_evict": 54469614108672,
+            "delta": 9224342470656
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 0.9920161105437569,
+          "delta": -0.007983889456243065
+        }
+      },
+      "KDA": {
+        "dram_put": {
+          "objects": {
+            "eager": 2374266,
+            "on_evict": 2380539,
+            "delta": 6273
+          },
+          "bytes": {
+            "eager": 44455376701440,
+            "on_evict": 44572831349760,
+            "delta": 117454648320
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 98551,
+            "on_evict": 98261,
+            "delta": -290
+          },
+          "bytes": {
+            "eager": 1845253155840,
+            "on_evict": 1839823242240,
+            "delta": -5429913600
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 2374266,
+            "on_evict": 2359771,
+            "delta": -14495
+          },
+          "bytes": {
+            "eager": 44455376701440,
+            "on_evict": 44183974640640,
+            "delta": -271402060800
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 10553,
+            "on_evict": 11347,
+            "delta": 794
+          },
+          "bytes": {
+            "eager": 197592683520,
+            "on_evict": 212459412480,
+            "delta": 14866728960
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 0.9912759253261552,
+          "delta": -0.00872407467384484
+        }
+      },
+      "ALL": {
+        "dram_put": {
+          "objects": {
+            "eager": 4292902,
+            "on_evict": 4299779,
+            "delta": 6877
+          },
+          "bytes": {
+            "eager": 47850349381632,
+            "on_evict": 47968872791040,
+            "delta": 118523409408
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 33412527,
+            "on_evict": 28396661,
+            "delta": -5015866
+          },
+          "bytes": {
+            "eager": 60793400896512,
+            "on_evict": 51913049687040,
+            "delta": -8880351209472
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 4292902,
+            "on_evict": 4263688,
+            "delta": -29214
+          },
+          "bytes": {
+            "eager": 47850349381632,
+            "on_evict": 47552902462464,
+            "delta": -297446919168
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 25580481,
+            "on_evict": 30794323,
+            "delta": 5213842
+          },
+          "bytes": {
+            "eager": 45442864321536,
+            "on_evict": 54682073521152,
+            "delta": 9239209199616
+          }
+        },
+        "write_to_put_ratio": {
+          "eager": 1.0,
+          "on_evict": 0.9913283280516506,
+          "delta": -0.008671671948349391
+        }
+      }
+    },
+    "after_anchor": {
+      "MLA": {
+        "dram_put": {
+          "objects": {
+            "eager": 1578623,
+            "on_evict": 1579227,
+            "delta": 604
+          },
+          "bytes": {
+            "eager": 2793329197056,
+            "on_evict": 2794397958144,
+            "delta": 1068761088
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 32684264,
+            "on_evict": 27669176,
+            "delta": -5015088
+          },
+          "bytes": {
+            "eager": 57833889988608,
+            "on_evict": 48959832195072,
+            "delta": -8874057793536
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 1578623,
+            "on_evict": 1580638,
+            "delta": 2015
+          },
+          "bytes": {
+            "eager": 2793329197056,
+            "on_evict": 2796894683136,
+            "delta": 3565486080
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 24937048,
+            "on_evict": 30149608,
+            "delta": 5212560
+          },
+          "bytes": {
+            "eager": 44125408198656,
+            "on_evict": 53348887166976,
+            "delta": 9223478968320
+          }
+        }
+      },
+      "KDA": {
+        "dram_put": {
+          "objects": {
+            "eager": 1830930,
+            "on_evict": 1837203,
+            "delta": 6273
+          },
+          "bytes": {
+            "eager": 34282040371200,
+            "on_evict": 34399495019520,
+            "delta": 117454648320
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 97063,
+            "on_evict": 96756,
+            "delta": -307
+          },
+          "bytes": {
+            "eager": 1817392081920,
+            "on_evict": 1811643863040,
+            "delta": -5748218880
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 1830930,
+            "on_evict": 1840579,
+            "delta": 9649
+          },
+          "bytes": {
+            "eager": 34282040371200,
+            "on_evict": 34462706703360,
+            "delta": 180666332160
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 9713,
+            "on_evict": 10524,
+            "delta": 811
+          },
+          "bytes": {
+            "eager": 181864657920,
+            "on_evict": 197049692160,
+            "delta": 15185034240
+          }
+        }
+      },
+      "ALL": {
+        "dram_put": {
+          "objects": {
+            "eager": 3409553,
+            "on_evict": 3416430,
+            "delta": 6877
+          },
+          "bytes": {
+            "eager": 37075369568256,
+            "on_evict": 37193892977664,
+            "delta": 118523409408
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 32781327,
+            "on_evict": 27765932,
+            "delta": -5015395
+          },
+          "bytes": {
+            "eager": 59651282070528,
+            "on_evict": 50771476058112,
+            "delta": -8879806012416
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 3409553,
+            "on_evict": 3421217,
+            "delta": 11664
+          },
+          "bytes": {
+            "eager": 37075369568256,
+            "on_evict": 37259601386496,
+            "delta": 184231818240
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 24946761,
+            "on_evict": 30160132,
+            "delta": 5213371
+          },
+          "bytes": {
+            "eager": 44307272856576,
+            "on_evict": 53545936859136,
+            "delta": 9238664002560
+          }
+        }
+      }
+    },
+    "after_last_response": {
+      "MLA": {
+        "dram_put": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 9,
+            "on_evict": 0,
+            "delta": -9
+          },
+          "bytes": {
+            "eager": 15925248,
+            "on_evict": 0,
+            "delta": -15925248
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        }
+      },
+      "KDA": {
+        "dram_put": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 48,
+            "on_evict": 0,
+            "delta": -48
+          },
+          "bytes": {
+            "eager": 898744320,
+            "on_evict": 0,
+            "delta": -898744320
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        }
+      },
+      "ALL": {
+        "dram_put": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        },
+        "dram_get": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        },
+        "ssd_write": {
+          "objects": {
+            "eager": 57,
+            "on_evict": 0,
+            "delta": -57
+          },
+          "bytes": {
+            "eager": 914669568,
+            "on_evict": 0,
+            "delta": -914669568
+          }
+        },
+        "ssd_read": {
+          "objects": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          },
+          "bytes": {
+            "eager": 0,
+            "on_evict": 0,
+            "delta": 0
+          }
+        }
+      }
+    }
+  },
+  "input_token_work": {
+    "warmup": {
+      "prompt_tokens": {
+        "eager": 1292623263,
+        "on_evict": 1292623263,
+        "delta": 0
+      },
+      "output_tokens": {
+        "eager": 4399143,
+        "on_evict": 4399143,
+        "delta": 0
+      },
+      "local_reuse_tokens": {
+        "eager": 1227235840,
+        "on_evict": 1227235840,
+        "delta": 0
+      },
+      "external_load_tokens": {
+        "eager": 20201472,
+        "on_evict": 20201472,
+        "delta": 0
+      },
+      "computed_prompt_tokens": {
+        "eager": 45185951,
+        "on_evict": 45185951,
+        "delta": 0
+      },
+      "preemptions": {
+        "eager": 0,
+        "on_evict": 0,
+        "delta": 0
+      },
+      "requests": {
+        "eager": 6285,
+        "on_evict": 6285,
+        "delta": 0
+      }
+    },
+    "measurement": {
+      "prompt_tokens": {
+        "eager": 1857790791,
+        "on_evict": 1857790791,
+        "delta": 0
+      },
+      "output_tokens": {
+        "eager": 6065445,
+        "on_evict": 6065445,
+        "delta": 0
+      },
+      "local_reuse_tokens": {
+        "eager": 720356096,
+        "on_evict": 712865024,
+        "delta": -7491072
+      },
+      "external_load_tokens": {
+        "eager": 921940992,
+        "on_evict": 925100544,
+        "delta": 3159552
+      },
+      "computed_prompt_tokens": {
+        "eager": 215493703,
+        "on_evict": 219825223,
+        "delta": 4331520
+      },
+      "preemptions": {
+        "eager": 0,
+        "on_evict": 0,
+        "delta": 0
+      },
+      "requests": {
+        "eager": 7931,
+        "on_evict": 7931,
+        "delta": 0
+      }
+    },
+    "full": {
+      "prompt_tokens": {
+        "eager": 3150414054,
+        "on_evict": 3150414054,
+        "delta": 0
+      },
+      "output_tokens": {
+        "eager": 10464588,
+        "on_evict": 10464588,
+        "delta": 0
+      },
+      "local_reuse_tokens": {
+        "eager": 1947591936,
+        "on_evict": 1940100864,
+        "delta": -7491072
+      },
+      "external_load_tokens": {
+        "eager": 942142464,
+        "on_evict": 945302016,
+        "delta": 3159552
+      },
+      "computed_prompt_tokens": {
+        "eager": 260679654,
+        "on_evict": 265011174,
+        "delta": 4331520
+      },
+      "preemptions": {
+        "eager": 0,
+        "on_evict": 0,
+        "delta": 0
+      },
+      "requests": {
+        "eager": 14216,
+        "on_evict": 14216,
+        "delta": 0
+      }
+    }
+  },
+  "mechanisms": {
+    "eager": {
+      "evict_memory": 4210470,
+      "evict_disk": 2285026,
+      "offload_task_delivered": 4292902,
+      "disk_publish": 4292902,
+      "offload_rejected": 0,
+      "offload_unqueued": 0,
+      "put_rejected": 0,
+      "delivery_count_source": "closed publications + explicit NACKs",
+      "eviction_bytes": {
+        "evict_memory": 46937947379712,
+        "evict_disk": 26441382958080
+      },
+      "h2d_bytes": {
+        "memory": 60793400896512,
+        "disk": 45442864321536
+      },
+      "d2h_save_bytes_by_source": {
+        "warmup": 10774979813376,
+        "measurement": 37075369568256
+      },
+      "ssd_windows": {
+        "full": {
+          "start_ns": 0,
+          "end_ns": 212626280000000,
+          "bins": 21263,
+          "read_bytes": 45442864321536,
+          "write_bytes": 47850349381632,
+          "read_peak_10s_bytes": 214987087872,
+          "write_peak_10s_bytes": 8238237696
+        },
+        "measurement": {
+          "start_ns": 87971195484902,
+          "end_ns": 212626280000000,
+          "bins": 12466,
+          "read_bytes": 44307272856576,
+          "write_bytes": 37075369568256,
+          "read_peak_10s_bytes": 202820345856,
+          "write_peak_10s_bytes": 8217492480
+        }
+      },
+      "tail_completed_bytes": 914669568,
+      "measure_anchor_ns": 87971195484902,
+      "last_response_ns": 212622986054872,
+      "end_ns": 212626280000000
+    },
+    "on_evict": {
+      "evict_memory": 4218425,
+      "evict_disk": 2334036,
+      "offload_task_delivered": 4263688,
+      "disk_publish": 4263688,
+      "offload_rejected": 0,
+      "offload_unqueued": 0,
+      "put_rejected": 0,
+      "delivery_count_source": "actual heartbeat",
+      "eviction_bytes": {
+        "evict_memory": 47073925435392,
+        "evict_disk": 27056335070208
+      },
+      "h2d_bytes": {
+        "memory": 51913049687040,
+        "disk": 54682073521152
+      },
+      "d2h_save_bytes_by_source": {
+        "warmup": 10774979813376,
+        "measurement": 37193892977664
+      },
+      "ssd_windows": {
+        "full": {
+          "start_ns": 0,
+          "end_ns": 213675870000000,
+          "bins": 21368,
+          "read_bytes": 54682073521152,
+          "write_bytes": 47552902462464,
+          "read_peak_10s_bytes": 262203826176,
+          "write_peak_10s_bytes": 201888979968
+        },
+        "measurement": {
+          "start_ns": 87971195484902,
+          "end_ns": 213675870000000,
+          "bins": 12571,
+          "read_bytes": 53545936859136,
+          "write_bytes": 37259601386496,
+          "read_peak_10s_bytes": 216013529088,
+          "write_peak_10s_bytes": 200826605568
+        }
+      },
+      "tail_completed_bytes": 0,
+      "measure_anchor_ns": 87971195484902,
+      "last_response_ns": 213675866014684,
+      "end_ns": 213675870000000
+    }
+  },
+  "launch_comparison": {
+    "native_policy": {
+      "enable_offload": true,
+      "offload_on_evict": true,
+      "offload_force_evict": false,
+      "promotion_on_hit": false,
+      "offloading_queue_limit": 50000,
+      "offload_cap_ratio": 0.5,
+      "bucket_eviction": "FIFO",
+      "flush_partial_buckets": true
+    },
+    "native_builds": {
+      "driver_source_sha256": {
+        "eager": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+        "on_evict": "3d278191ef52eedf41f330043cb7626e1692e3994100bd5737a48a5930ab68c7"
+      },
+      "executable_sha256": {
+        "eager": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+        "on_evict": "048b8bceb93678c9bb439ebf82231f32a5797e5f30bd32aa5b3cca27faa1941c"
+      },
+      "builder_sha256": {
+        "eager": "7c62d48c63c5ab5ca5a36abbaeb5f1269f6809427546afbe3d02b0060d6a73ea",
+        "on_evict": "416b60ea53c44c9825de973e3c5c1b4855aa540e4f1fad1dcff337c12159f9d7"
+      }
+    },
+    "linked_mooncake": {
+      "backend": "mooncake.MasterService.BatchEvict",
+      "mooncake_version": "0.3.14",
+      "revision": "e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+      "archive_url": "https://codeload.github.com/kvcache-ai/Mooncake/tar.gz/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+      "archive_sha256": "482df63a230655e2210789179110a6bcf581360cb577acda5b941939d33709a7",
+      "wheel_dso": "/home/yzh/projects/kv-ssd-sim/.venv/lib/python3.13/site-packages/mooncake/_store.cpython-313-x86_64-linux-gnu.so",
+      "wheel_dso_sha256": "19573f3ed46c577e52e62851667266bd3cc8d40781300ae22ce8a73a624814a8",
+      "online_master_sha256": "0985bbe1e3662e2e0d935c08101322b88b654bcaf81eec925d6f5a8d01ecbe92",
+      "master_source_sha256": "40899db810afcb48b6dc9bc6c6ad08b70005b688362dd7f58ec531a115c84a5b",
+      "compiler": "g++-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0"
+    },
+    "changed_python_sources": {
+      "src/kv_ssd_sim/adapters/mooncake.py": {
+        "eager": "d89f1826595a10f720e99d3dfa12281d5f3adb9a8dc870f1ffe917a9d7337d52",
+        "on_evict": "c96893460f3d6c25ea805d136d04496ced1460ca204a260a0a6096e0dad62b82"
+      },
+      "src/kv_ssd_sim/analysis/ledger.py": {
+        "eager": null,
+        "on_evict": "ddafe33e1bee0b8be036aa4ce18cf38f3831bc3f54c81679f7914a868111c229"
+      },
+      "src/kv_ssd_sim/analysis/restore.py": {
+        "eager": "afbe46e3d645aa858a0b04385dfaf15fcf2f0d2a2a52d4db9db49332bd2031ed",
+        "on_evict": "d6fe93143d0c0352160f6f7ee845880ce4e6267e85859d1f5530237edb4a3377"
+      },
+      "src/kv_ssd_sim/analysis/reuse.py": {
+        "eager": "a190988a956763e2e1bda5a4132f883c9fa1095c4880e0e7d003487c25c439d0",
+        "on_evict": "166464252c8a3aea2e701869bd67867ebbc74e4eee978b50eff49977703c3cb9"
+      },
+      "src/kv_ssd_sim/analysis/traffic.py": {
+        "eager": "946b15b8324a58f23f24fc3104cfedebbb6ca9aa4ac4cca681a9d1769b0b8805",
+        "on_evict": "ef31bcb84e0369e654284af3f3c5a400d0932c4823acb8b37a6c1ca721951c06"
+      },
+      "src/kv_ssd_sim/experiments/output.py": {
+        "eager": null,
+        "on_evict": "6141f1e6ebf0f7c7287d1d18b50cdc6a7b69a879e725b6d5f246ea0b51cde21e"
+      },
+      "src/kv_ssd_sim/experiments/runner.py": {
+        "eager": "154cd5db87c3aebc6f5840d7427b90a46be822000f01d8d236024f788e87d7fd",
+        "on_evict": "d863ceb59b090c96c1b91a03e1fd39f52fffc057390f7e6b96335d197e26925c"
+      },
+      "src/kv_ssd_sim/experiments/settings.py": {
+        "eager": "1fcd329570c9b6e8b4970c46f31bed747f818d50be1ef5c77b210a5d182fbc14",
+        "on_evict": "6182b5be1a952e498d4ebb7f1092e0ea4743ae165da9178c85af05cde8a2399c"
+      },
+      "src/kv_ssd_sim/simulation/clock.py": {
+        "eager": "1a426153941f115e1b7bca4870b57222bfb3a0b74c24107e071cde9230476535",
+        "on_evict": "0fd10796abcd3262f451db525cb8d31d98de0d5ee9ae3e3dde134b65cf66f655"
+      },
+      "src/kv_ssd_sim/simulation/storage/config.py": {
+        "eager": "9c180eb763e20b4111822c36709066d3150f14a5661423ba88d0de1fa6ecdce7",
+        "on_evict": "a640243cea944e6a35e776bfea7e4b338a6fd3c93574e8c6a812872403019ed9"
+      },
+      "src/kv_ssd_sim/simulation/storage/offload.py": {
+        "eager": "72b977235928cce8179f0ce4b40c2883e42abdb8a1bff46c5e193fa81e62310f",
+        "on_evict": "0aafe6d9d6fb6bea61935c2a5035144e02ee6e874eeea3ad9cbdd663b1081553"
+      },
+      "src/kv_ssd_sim/simulation/storage/store.py": {
+        "eager": "62cede1190f5edf3b9e48fab730dc6e2ccb84468d93b09f3bff4a339755309d0",
+        "on_evict": "1ff938d63d566004f10491e1c4b60e298117508256f37439aec14becb3a78c76"
+      },
+      "src/kv_ssd_sim/simulation/worker.py": {
+        "eager": "8a14c0401367ad1e4537fae97f544b71062762cf882bf923a5bf9d1a88a2e8c2",
+        "on_evict": "6b90f5fee6dea557023e4a98ae132d23c3fddd7b538c58515ac1c9a24ed5e0f9"
+      },
+      "src/kv_ssd_sim/workload/arrivals.py": {
+        "eager": "ec0c8a57d256fd27f51492464e950a2934a178420d099dbe64beddc5aa197972",
+        "on_evict": "3090f1b1ad65b6de9f605be572de3a00668fae840312e38cb0dda483ad9c7af0"
+      }
+    },
+    "final_boundary_descriptions": {
+      "eager": "first native maintenance boundary strictly after the last event",
+      "on_evict": "first native maintenance boundary after the last event, then drain delivered work"
+    },
+    "effective_settings_match": true
+  },
+  "eager_raw_sha256": "a8bcab06035e49da80f7741f93847b99d734e9fb1ac97e0f1ac2d13bfeba2e64",
+  "on_evict_raw_sha256": "f58583142020b87259f5577c3d30e5af307777905fba975ac1c32c3bd2f9ed2e",
+  "first_natural_disk_restore": {
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@4d710201484c5a39e5feba71656d349028e9d9f28c2faf1cca1598e6d5f87fb5",
+    "group": 3,
+    "bytes": 1769472,
+    "owner": 4,
+    "put_request": "4534018a-1b59-48e9-b9bf-0efcdb378dc0/1957558",
+    "put_rank": 4,
+    "put_ns": 340098264834,
+    "delivered_ns": 14750000000000,
+    "write_submit_ns": 14750997934774,
+    "write_io_id": 85,
+    "publish_ns": 14751102125651,
+    "bucket_id": 11,
+    "memory_evicted_ns": 14782020000000,
+    "read_request": "d1043930-1db0-4cc4-af8d-9c3621051167/1960206",
+    "read_rank": 0,
+    "restore_id": 323,
+    "get_disk_ns": 26089297315331,
+    "disk_read_submit_ns": 26089297315331,
+    "read_io_id": 3619,
+    "disk_read_complete_ns": 26089297380386,
+    "h2d_complete_ns": 26089299499215,
+    "get_complete_ns": 26089299499215
+  },
+  "max_put_to_delivery_ns": 41265154207782
+}

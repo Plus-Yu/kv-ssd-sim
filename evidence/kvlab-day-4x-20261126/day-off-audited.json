@@ -1,0 +1,630 @@
+{
+  "bindings": {
+    "case": "off",
+    "window_sha256": "08fd46b6fad80b1b2602e063873de3b9d9c15c6facb29e9c941aaa1e6b13a483",
+    "auditor_sha256": {
+      "scripts/compare_decode_pair.py": "18246664d42841763fbb806215e4122204fb0dd85455e627c9966f5a53752d04",
+      "scripts/compare_volume_replay.py": "584a1d3ddc42896acbeefaf9534f41828afc391cf3b348d8f740839d39dbd6f2",
+      "scripts/check_public_replay.py": "8cb64c8e6cf87b8906c4d0c42362926fce03074312725d5fdaad67a6b54330b1",
+      "src/kv_ssd_sim/analysis/restore.py": "afbe46e3d645aa858a0b04385dfaf15fcf2f0d2a2a52d4db9db49332bd2031ed",
+      "configs/kimi-k3-b300-step2/resolved.json": "5baf48628a17addfdece7714e313b7717425770f12516c9849e55c5dc7fe3b83"
+    },
+    "closed_files": {
+      "launch.json": [
+        "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off/launch.json",
+        64768,
+        9062912,
+        22058,
+        1795705120704803093,
+        1795705120704803093
+      ],
+      "events.jsonl": [
+        "/data/yzh/kv-ssd-sim-day4x-wtFNxlAT/day-off/events.jsonl",
+        2064,
+        136733461,
+        175703162133,
+        1795739342416463617,
+        1795739342416463617
+      ],
+      "requests.json": [
+        "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off/requests.json",
+        64768,
+        9063033,
+        10917614,
+        1795742616695121911,
+        1795742616695121911
+      ],
+      "ssd-demand.jsonl.gz": [
+        "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off/ssd-demand.jsonl.gz",
+        64768,
+        9063037,
+        521494867,
+        1795745012570914724,
+        1795745012570914724
+      ],
+      "ssd-summary.json": [
+        "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off/ssd-summary.json",
+        64768,
+        9063039,
+        1764,
+        1795745035583063128,
+        1795745035583063128
+      ],
+      "restore-summary.json": [
+        "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off/restore-summary.json",
+        64768,
+        9063046,
+        1751239,
+        1795748161666294715,
+        1795748161666294715
+      ],
+      "summary.json": [
+        "/home/yzh/projects/kv-ssd-sim/.object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/day-off/summary.json",
+        64768,
+        9063047,
+        4503,
+        1795748161682294652,
+        1795748161682294652
+      ]
+    }
+  },
+  "accepted_at": "2026-11-27T18:29:25.382211+08:00",
+  "report": {
+    "settings": {
+      "profile": "reference-context",
+      "num_blocks": 2781,
+      "max_model_len": 1048576,
+      "store": {
+        "clients": 8,
+        "segment_bytes": 128000000000,
+        "staging_bytes": 4294967296,
+        "quota_bytes": 3000000000000,
+        "offload_delay_ms": 10000,
+        "device_mib_s": 19073.486328125,
+        "memory_mib_s": 53119.659423828125,
+        "lease_ms": 10000,
+        "save_ms": 0,
+        "high_watermark": 0.9,
+        "eviction_ratio": 0.05,
+        "put_allocation_ms": 0,
+        "first_offload_ms": 0,
+        "device_read_mib_s": 25939.94140625,
+        "put_mib_s": 54645.538330078125,
+        "disk_high_watermark": 0.9,
+        "disk_low_watermark": 0.8,
+        "h2d_mib_s": 53119.659423828125
+      },
+      "prefill_ms": null,
+      "decode_ms": null,
+      "step_timing": {
+        "prefill_anchor_tokens": 1024,
+        "prefill_anchor_ms": 241,
+        "decode_context_tokens": [
+          1536,
+          8512
+        ],
+        "decode_batch": [
+          1,
+          8,
+          16,
+          32
+        ],
+        "decode_short_ms": [
+          9.45,
+          14.57,
+          17.84,
+          24.12
+        ],
+        "decode_long_ms": [
+          null,
+          18.1,
+          22.3,
+          34.2
+        ],
+        "ms_per_query_key_pair": 8.192e-08,
+        "ms_per_history_token": 1.783741935483871e-06,
+        "scale": 1
+      },
+      "ssd_time_scale": 1,
+      "restore_path": "host-staged",
+      "root_offsets_s": [
+        0
+      ],
+      "vllm_version": "0.34.0rc1.dev302+gbe47189f3.cpu",
+      "pythonhashseed": "0",
+      "geometry_sha256": "5baf48628a17addfdece7714e313b7717425770f12516c9849e55c5dc7fe3b83",
+      "compiled_inputs": [
+        {
+          "file": ".object-replay-build/trials/kvlab-pilot-4x-tjA19Nlo/input-day/input.json",
+          "sha256": "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e"
+        }
+      ],
+      "service_profile": null,
+      "compute_calibration": {
+        "file": "/home/yzh/projects/kv-ssd-sim/configs/compute/b300-tp8-context.json",
+        "sha256": "621dd224b33828b9416da9830e84b3edf46117f2b4ea98031f9a948021cfc335",
+        "parameters": {
+          "id": "kimi-k3-b300-tp8-aws-context-v1",
+          "target": {
+            "model": "Kimi-K3",
+            "gpu": "B300",
+            "tp": 8,
+            "dcp": 1,
+            "pp": 1,
+            "speculative": false
+          },
+          "prefill_anchor_tokens": 1024,
+          "prefill_anchor_ms": 241,
+          "decode_context_tokens": [
+            1536,
+            8512
+          ],
+          "decode_batch": [
+            1,
+            8,
+            16,
+            32
+          ],
+          "decode_short_ms": [
+            9.45,
+            14.57,
+            17.84,
+            24.12
+          ],
+          "decode_long_ms": [
+            null,
+            18.1,
+            22.3,
+            34.2
+          ],
+          "dense_tflops_per_gpu": 2250,
+          "hbm_gb_s_per_gpu": 7750,
+          "sources": {
+            "prefill_and_decode": "https://github.com/aws-samples/sample-llm-inference-on-eks/blob/main/docs/KIMI-K3-B300-PERFORMANCE.md",
+            "dense_compute": "https://www.nvidia.com/en-us/data-center/hgx/",
+            "hbm": "https://resources.nvidia.com/en-us-dgx-software/dgx-b300-datasheet",
+            "basis": "AWS sections 4 and 5, one aggregated 8xB300 vLLM deployment, MXFP4 / FP8 KV. C1 mean TTFT for 1024 tokens and client mean ITL for 1024/1024 and 8000/1024. Use prompt plus half the generated length for mean decode context. Concurrency proxies scheduled batch. Endpoint timings include service overhead and ramp-up. There is no C1 longer-context measurement. Outside these points infer incremental dense MLA work from the pinned K3 geometry at HGX dense BF16 peak (36 sparse PF/s / 2 / 8) and DGX node HBM peak (62 TB/s / 8). These are sensitivity assumptions, not GPU step measurements."
+          }
+        },
+        "model_geometry_sha256": "9710e121a58d03ac92c8d6da287a19541994319afbbe6d6202af001ffd379213",
+        "context_cost_scale": 1
+      },
+      "reference_settings": {
+        "file": "configs/profiles/reference.json",
+        "sha256": "8c1d97afc1e46216b6d570a4bca74566c1e87c6fc8afa4b8c7813dabf579bd7e",
+        "inputs_sha256": {
+          "configs/profiles/reference.json": "8c1d97afc1e46216b6d570a4bca74566c1e87c6fc8afa4b8c7813dabf579bd7e",
+          "configs/hardware/b300-tp8.json": "57309e780a9af44c7dc5e03e40149fbd86d8a8951cc18615715697afae606712",
+          "configs/storage/mooncake-single-volume.json": "03f03a838364aed57ed836993dc231fa41db806b0690e11a4a72ad46167b7c7d"
+        },
+        "baseline": {
+          "kv_gib_per_rank": 55.0,
+          "compute": {
+            "prefill_tokens_s": 22000,
+            "decode_ms_batch_1": 11.77,
+            "decode_ms_batch_8": 14.1
+          },
+          "store": {
+            "lease_ms": 10000,
+            "offload_delay_ms": 10000,
+            "first_offload_ms": 0,
+            "high_watermark": 0.9,
+            "eviction_ratio": 0.05,
+            "disk_high_watermark": 0.9,
+            "disk_low_watermark": 0.8,
+            "put_allocation_ms": 0,
+            "save_ms": 0
+          },
+          "bandwidth": {
+            "put_d2h_GB_s": 57.3,
+            "get_h2d_GB_s": 55.7,
+            "ssd_write_MB_s": 5000,
+            "ssd_read_MB_s": 6800
+          },
+          "id": "tp8-b300-large-single-ssd-staged-20261125",
+          "max_model_len": 1048576,
+          "topology": "One large logical SSD (one FIFO). Eight storage clients have independent quotas, file buckets and restore arenas. No member disks are simulated.",
+          "natural_restore": "Memory replicas take priority. Disk-only objects use staging at the file owner and a separate H2D transfer to the requesting TP rank.",
+          "volume": {
+            "member_count": 1,
+            "nominal_bytes_per_member": 30720000000000,
+            "offload_quota_bytes_per_client": 3000000000000,
+            "service_rate_multipliers": {
+              "1x": 1,
+              "4x": 4,
+              "8x": 8
+            },
+            "default_service": "1x",
+            "service_model": "One bidirectional FIFO. All scenarios use one logical device. The optional speedup scales this device only."
+          },
+          "restore_path": "host-staged",
+          "sources": {
+            "kv": {
+              "url": "https://github.com/aws-samples/sample-llm-inference-on-eks/blob/main/docs/KIMI-K3-B300-PERFORMANCE.md",
+              "basis": "Single B300 TP8 node, K3 MXFP4, FP8 KV, utilization 0.95, max length 1048576. Reported 55.0 GiB per GPU, rounded. Convert with the pinned local hybrid geometry. Endpoint latency is a separate comparator."
+            },
+            "prefill": {
+              "url": "https://github.com/whn09/kimi-k3-sglang",
+              "basis": "K3 2P+2D, eight B300 per prefill node, EP8, SGLang. Per-node active prefill throughput about 22k tokens/s with an 8192-token chunk. Cross-engine proxy for fresh tokens."
+            },
+            "decode": {
+              "url": "https://github.com/pegainfer-project/kern-k3-pp-prefill/blob/main/roofline/decode.md",
+              "basis": "K3 CUDA graph step p50, eight GB300, 8192-token context, TP8/EP8/DCP8, synthetic routing. Interpolate batches 1 through 8. Context scaling and mixed steps are uncalibrated."
+            },
+            "host_copy": {
+              "url": "https://github.com/ricardojacomini/b300-benchmarks/blob/main/report/b300_benchmark_report.md",
+              "basis": "Pinned 1024 MB cudaMemcpy, per GPU, 20 iterations. Optimistic local-copy proxy. Fixed control time is set to zero. NUMA, cross-rank contention, RPC and filesystem overhead need calibration."
+            },
+            "leases_eviction": {
+              "url": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/include/types.h",
+              "basis": "Pinned Mooncake 0.3.14 defaults for ordinary read leases, memory high watermark and eviction ratio."
+            },
+            "offload": {
+              "url": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/src/file_storage.cpp",
+              "defaults_url": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/include/storage_backend.h",
+              "bucket_url": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/src/storage_backend.cpp",
+              "basis": "Eager offload, initial poll at service start, then a 10 s wait after work. Virtual clients start together. At heartbeat completion, reclaim above 90% to at most 80% of the per-client disk quota using native FIFO bucket selection. Usage is accounted in payload bytes."
+            },
+            "topology": {
+              "url": "https://docs.vllm.ai/en/v0.34.0/features/mooncake_store_connector_usage/",
+              "hardware_url": "https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html",
+              "basis": "The eight 3.84 TB DGX cache devices supply the capacity budget only. This study represents 30.72 TB with one modeled SSD, a 24 TB KV budget and eight 3 TB client quotas.",
+              "os_url": "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/installing_on_ubuntu.html"
+            },
+            "ssd": {
+              "url": "https://assets.micron.com/adobe/assets/urn%3Aaaid%3Aaem%3Ad133a40b-b36c-4b17-b768-659acc4d4bca/renditions/original/as/7450-nvme-ssd-tech-prod-spec.pdf",
+              "part_number": "MTFDKCE3T8TFR-1BC15ABYY",
+              "table_url": "https://www.micron.com/products/storage/ssd/data-center-ssd/7450-ssd/part-catalog",
+              "basis": "Use 6.8/5.0 GB/s from the single Micron 7450 PRO E1.S surrogate as the default read/write service of one FIFO. 4x and 8x are optional service-rate sensitivities on the same device."
+            },
+            "restore": {
+              "file": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/src/file_storage.cpp#L231-L266",
+              "transfer": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/src/real_client.cpp#L9516-L9665",
+              "completion": "https://github.com/kvcache-ai/Mooncake/blob/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c/mooncake-store/src/client_service.cpp#L4411-L4431",
+              "basis": "Model file-owner restore space and a destination copy, with per-object pipelining within connector sub-batches. Use the host_copy H2D proxy until target measurements are available."
+            }
+          }
+        },
+        "overrides": {}
+      },
+      "logical_volume": {
+        "members": 1,
+        "nominal_bytes_per_member": 30720000000000,
+        "nominal_bytes": 30720000000000,
+        "kv_quota_bytes": 24000000000000,
+        "quota_scope": "per storage client",
+        "fifo_queues": 1,
+        "service_scenario": "4x",
+        "service_rate_multiplier": 4,
+        "effective_read_bytes_s": 27200000000.0,
+        "effective_write_bytes_s": 20000000000.0,
+        "io_scope": "logical volume; owner identifies a storage client, not a physical drive"
+      },
+      "restore_model": {
+        "destination_h2d_ports": 8,
+        "h2d_bytes_s_per_rank": 55700000000.0,
+        "staging_scope": "payload bytes at the disk replica owner, reserved before SSD submit through H2D completion",
+        "granularity": "object pipeline within a native vLLM GET sub-batch; one sequential receiver per rank",
+        "memory_get": "one copy occupies both the owner's memory-read port and the destination H2D port",
+        "disk_get": "SSD completion releases the file pin; H2D completion releases staging",
+        "request_ack": "all objects in all receiver sub-batches on all TP ranks complete"
+      },
+      "source_sha256": {
+        "src/kv_ssd_sim/__init__.py": "61e261907cad6a033775f6b30308856fd3fcb7632dcb4d9c19c7f6e9c6b993fb",
+        "src/kv_ssd_sim/__main__.py": "623f28034c957052cec0e98f74a0b4698a9d6ed5c4b72f1a1438244a8a6ab9fe",
+        "src/kv_ssd_sim/adapters/__init__.py": "ee40bd8f732284e1978095fc070503a6cda70b599690e82560bffccec07b037b",
+        "src/kv_ssd_sim/adapters/mooncake.py": "d89f1826595a10f720e99d3dfa12281d5f3adb9a8dc870f1ffe917a9d7337d52",
+        "src/kv_ssd_sim/adapters/vllm.py": "7fb6e985b506559a3a88b595296173fe406787ec8911f7f2478b50b86c08f4eb",
+        "src/kv_ssd_sim/analysis/__init__.py": "d2f2b13161e3a4e57673050a4d774af750f3135232e90fa4dc607820c427badb",
+        "src/kv_ssd_sim/analysis/aiperf.py": "1eeb1a28d16cb767169ea7f65c51b7f9bb9a28ceb776ceb841d11570386df98c",
+        "src/kv_ssd_sim/analysis/block_capture.py": "6422aafc6c586963fafdf141bb2dc5ad3f50ccf4bcbf5f5a90f4df36d74aa20f",
+        "src/kv_ssd_sim/analysis/block_io.py": "c02a13377fb6adf4d859f88b4b5bda99dd2e6bd5ee2f0bc271327cf42213f638",
+        "src/kv_ssd_sim/analysis/femu.py": "c4cf0d96f5bbc69fa6dbb33fac1c58dedcbf13aa8ed94334874b91456c53bab8",
+        "src/kv_ssd_sim/analysis/nand.py": "2f82142363e8ef7b5d5c78ac781f54fd0969f3bc9431c3c7629a035c1544a6e8",
+        "src/kv_ssd_sim/analysis/natural.py": "feaca9517b5531c551839c302b7f0cc1acda1319231b14111085208dd8ed41fa",
+        "src/kv_ssd_sim/analysis/pressure.py": "733f4684012b24927c1ef034160ebf89c133095bd94eb0cf1845c52ca7c10536",
+        "src/kv_ssd_sim/analysis/restore.py": "afbe46e3d645aa858a0b04385dfaf15fcf2f0d2a2a52d4db9db49332bd2031ed",
+        "src/kv_ssd_sim/analysis/reuse.py": "a190988a956763e2e1bda5a4132f883c9fa1095c4880e0e7d003487c25c439d0",
+        "src/kv_ssd_sim/analysis/traffic.py": "946b15b8324a58f23f24fc3104cfedebbb6ca9aa4ac4cca681a9d1769b0b8805",
+        "src/kv_ssd_sim/cli.py": "dfad8c7ad83084aec26e1843ab13da633d845c5137bc0d950ccbb8ae3e368e23",
+        "src/kv_ssd_sim/core/__init__.py": "31e740e7e4f5da4d439659b4d31c713e4395c03312de5d40fd330090889d3e64",
+        "src/kv_ssd_sim/core/events.py": "315b341b3b4ea14a7e33dbec0a4c27c68cd6ff36b4b2c9b2a0a1bc8f7eb300a7",
+        "src/kv_ssd_sim/core/paths.py": "1605d136cea520e050d24347c98b8bb2898e66812da17c8b1ce5f536e92fac6d",
+        "src/kv_ssd_sim/core/provenance.py": "0207e3d16f834e344523d59f42bc9096f3e4f91f663af3f8f59ccdc7eef8a7d1",
+        "src/kv_ssd_sim/devices/__init__.py": "f838a1af7d5e7ae3596ab65511291f33d627b6c704c1c6423421fe1d91ea84bc",
+        "src/kv_ssd_sim/devices/femu/__init__.py": "f623a83da15eff00eefa18d110f81c085c3a123fb0f19486915e4c92ff248d7e",
+        "src/kv_ssd_sim/devices/femu/block_capture.py": "9f9d01bfb86be78385982ceca3615d2bbbc591d063da38e4b4fb167e20c56f5f",
+        "src/kv_ssd_sim/devices/femu/device.py": "c17ae39642dd421f1ddd53fb98bf0a52537d2e1a07d7d4529fd6e327442c96ac",
+        "src/kv_ssd_sim/devices/femu/launcher.py": "b3503c27856e743942c654704c53e03301ffdfb78170fffeb5cef525838a0d4c",
+        "src/kv_ssd_sim/devices/femu/layout.py": "4c74ab6057068774ce17908c040ca764dcc784ac9ade9d61374546b3304bed28",
+        "src/kv_ssd_sim/devices/femu/nand.py": "677f26fe4abb85e269d68e25b90e69b29d424fc02023e4aa17d1cb54bda1d4a3",
+        "src/kv_ssd_sim/devices/femu/probe.py": "9b1cb36bb569466fad18c3d8e1a127e82b1f4b745a07d0629667d5f7dc37a01c",
+        "src/kv_ssd_sim/devices/femu/qmp.py": "79f5b0f467e22d40e2f465c24d0e82971cc793d766648256dd9368d987130159",
+        "src/kv_ssd_sim/devices/femu/workload.py": "3aa959abb1c3752ad605415a3334d8bbbf26f0b48738a3f29b30364be8273598",
+        "src/kv_ssd_sim/experiments/__init__.py": "ff034e821ab1a3cd169eba3dc73e0a276156d805864602b40547c6d910e245a5",
+        "src/kv_ssd_sim/experiments/profiles.py": "5b24983af08af2743b45594820e14edcf816242051ce57006aa108296b26eb46",
+        "src/kv_ssd_sim/experiments/runner.py": "154cd5db87c3aebc6f5840d7427b90a46be822000f01d8d236024f788e87d7fd",
+        "src/kv_ssd_sim/experiments/settings.py": "1fcd329570c9b6e8b4970c46f31bed747f818d50be1ef5c77b210a5d182fbc14",
+        "src/kv_ssd_sim/models/__init__.py": "50cb5fc8d655c06ec376a6012d389015c956929caafc565cddb59ef4e02ccffc",
+        "src/kv_ssd_sim/models/deployment.py": "129baa879b658fcf8013810b220a183ec4630084367f9323f833f61bf65d66d0",
+        "src/kv_ssd_sim/models/hybrid.py": "f252cc98973d56a9b8667deeb8df75433657745fc4f2f313753a7136db240113",
+        "src/kv_ssd_sim/models/kimi_k3.py": "3c80251b862f917ad0674fb882403e0fb817e4d60117cbbe27692298ea6fc4be",
+        "src/kv_ssd_sim/online/__init__.py": "b6a69945d71aa281d1734d182a908ec80c5d5079e1390e7578810429cf8160e0",
+        "src/kv_ssd_sim/online/buffers.py": "83e550475ecbe33bd2d540842d084bb993849b87fad40e829a0a7f5ae469f14d",
+        "src/kv_ssd_sim/online/engine.py": "7985f4a0d16a90ab3eece5b0461381d72f91b6247a67432a81ceb7d31238016d",
+        "src/kv_ssd_sim/online/experiment.py": "0447c00a42f965aa485503e2ea3cbad08c1ad642b9c096d1990bbf42683c0daa",
+        "src/kv_ssd_sim/online/k3_online.py": "6276759a93f1c7a11e002ec8bc5734f519504466677d8b27a50486885738a2e9",
+        "src/kv_ssd_sim/online/metadata_cache.py": "ca1a5cdddac39f9c1d59c4c4fc67184deb519861c51bd2fbd1b217d471f552bf",
+        "src/kv_ssd_sim/online/native.py": "cabd766debbfc1b13a613bc4aeb6df8bba45b3d668b5ecfd3d381de1329ca089",
+        "src/kv_ssd_sim/online/payload.py": "0f3d199ac6327178fc041b7d3eb50f522d5f202d0be18bcb8cecf244a03b9c5d",
+        "src/kv_ssd_sim/online/pressure.py": "5f82fa5c8b0205c7829c984f367e9f912ce1af872745bfc23f72ea85654bf47f",
+        "src/kv_ssd_sim/online/runtime.py": "c2a062b3e036bf98f17dbb28691559906d0e8069056906b6eb8127424f1ffab6",
+        "src/kv_ssd_sim/online/server.py": "e6e8dd7c30c2075b681804cc2a8e77878857bb3f20c8815af4ffabc757fe30c1",
+        "src/kv_ssd_sim/online/smoke.py": "31f70c8b1bc30f6b260559e226cd5f60578e7c1b9542acff4d159933daddf109",
+        "src/kv_ssd_sim/online/storage.py": "1080307086eb4ce3fb47d2f81d1048680a1c3cb1568a361fbafea4cc499a4219",
+        "src/kv_ssd_sim/online/timing.py": "82d8b9c23f5dba551232ac8d54494d92a8cb02a73109bf2291db8d1cf7c12915",
+        "src/kv_ssd_sim/simulation/__init__.py": "1f76c8e30d0865df633044adaadade190a67755997c88ff84daff212d6bf9099",
+        "src/kv_ssd_sim/simulation/clock.py": "1a426153941f115e1b7bca4870b57222bfb3a0b74c24107e071cde9230476535",
+        "src/kv_ssd_sim/simulation/engine.py": "7c637d40a524e80472e9027607618967c7dfa648427e743a76c9fdda06c31266",
+        "src/kv_ssd_sim/simulation/storage/__init__.py": "5698780060933ec6637c86a08dac0bbed212abf78c22f4637b099af7fd606b95",
+        "src/kv_ssd_sim/simulation/storage/config.py": "9c180eb763e20b4111822c36709066d3150f14a5661423ba88d0de1fa6ecdce7",
+        "src/kv_ssd_sim/simulation/storage/device.py": "fa09cfd4818376c0a609652b55fe2246fa834f5a77a4bcd9f0cfe7806d45c1e6",
+        "src/kv_ssd_sim/simulation/storage/offload.py": "72b977235928cce8179f0ce4b40c2883e42abdb8a1bff46c5e193fa81e62310f",
+        "src/kv_ssd_sim/simulation/storage/restore.py": "50e6115f2ded1cc434c53d0d1237099b9ccce3df91ddba5de2aefc7ad639678b",
+        "src/kv_ssd_sim/simulation/storage/staging.py": "5551f3005ee6fb79440f90d28a5828d3a6110f5954186c9c97f8ee1a38a54d64",
+        "src/kv_ssd_sim/simulation/storage/state.py": "bec1913a243869627ffa72e6036a8113782fd0f1fc60f7a459c377ed477f4649",
+        "src/kv_ssd_sim/simulation/storage/store.py": "62cede1190f5edf3b9e48fab730dc6e2ccb84468d93b09f3bff4a339755309d0",
+        "src/kv_ssd_sim/simulation/storage/transfer.py": "d1c9ec5e35d43b19c438022a33939ff833c827be7e13d1124570e55d03ac5b8c",
+        "src/kv_ssd_sim/simulation/timing.py": "da2afa3de9b3cb4b45dad6053a5c1df6919ce5abcbe563b523ce38a03e7a41a9",
+        "src/kv_ssd_sim/simulation/worker.py": "8a14c0401367ad1e4537fae97f544b71062762cf882bf923a5bf9d1a88a2e8c2",
+        "src/kv_ssd_sim/workload/__init__.py": "e624c8a59231d31ce996d3c0d2f043279a078fd291af36457ef8e78f8c7d9fb3",
+        "src/kv_ssd_sim/workload/aiperf.py": "fd61aef4de0a47ec008b4692f9d183dc1c4055b263665108774ff2ee0229992e",
+        "src/kv_ssd_sim/workload/arrivals.py": "ec0c8a57d256fd27f51492464e950a2934a178420d099dbe64beddc5aa197972",
+        "src/kv_ssd_sim/workload/audit.py": "7156f2760e2172ec8a0072f50ce81095acb2c715ea61a5d08c6ebca77b4a3d9e",
+        "src/kv_ssd_sim/workload/compiler.py": "c76872ce57eb224462552f98822f4f1be421d4ebb65855660cf9f0a28ca6de89",
+        "src/kv_ssd_sim/workload/corpus.py": "974621420adff17dc2a7582869b62f7c91b95eb099eab45d7a0f2ad11f987a4d",
+        "src/kv_ssd_sim/workload/day.py": "ffdbdf1776b0d8fa0c1f9441f9b56d9d66200601e15d93153eb555d006475adc",
+        "src/kv_ssd_sim/workload/prepare.py": "024be3a0139690bb23fd40f65c05ced196b40035fa477312986b7055c39e27d6",
+        "src/kv_ssd_sim/workload/recipes.py": "b4a949be6a9ed21b761f48e01f68dc79731d3e6d53aa7f177e3de191dc615fc2",
+        "src/kv_ssd_sim/workload/tokens.py": "3bf7b4ce9ba108b9b28c2888af5acb3dd3d04d7688952bee08a43bb6b0509a8d",
+        "src/kv_ssd_sim/workload/weka.py": "944d9eca9d1b16ea730890669c422b27408b15e433cb82d94c3a62946958478e",
+        "src/kv_ssd_sim/workload/weka_audit.py": "5e3c270be55f1f2c01b1dab08f75093080f73dbfb21344c2276f0c3c0bebad34",
+        "src/kv_ssd_sim/workload/weka_compiler.py": "c20a4298c1276e8349c0837836f115833b4bac6e8540634133263dce4dbc9b61",
+        "src/kv_ssd_sim/workload/windows.py": "c7e32f09e85b1a2885edaa0bd9a29f5b4955273c86466d518f526849c3d95b9d"
+      },
+      "service_model": "Native offset allocators, writer-preferred segments, global MasterService.BatchEvict, eager offload with periodic client heartbeats, native bucket grouping and source leases, one shared virtual FIFO for storage service, native FIFO bucket selection at the virtual payload quota, one memory read port per client.",
+      "clock": {
+        "epoch_unix_ns": 1700000000000000000,
+        "same_time_order": "native maintenance, then external events in enqueue order",
+        "final_boundary": "first native maintenance boundary strictly after the last event"
+      },
+      "offload_timing_input": null,
+      "native_master": {
+        "backend": "mooncake.MasterService.BatchEvict",
+        "mooncake_version": "0.3.14",
+        "revision": "e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+        "archive_url": "https://codeload.github.com/kvcache-ai/Mooncake/tar.gz/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+        "archive_sha256": "482df63a230655e2210789179110a6bcf581360cb577acda5b941939d33709a7",
+        "wheel_dso": "/home/yzh/projects/kv-ssd-sim/.venv/lib/python3.13/site-packages/mooncake/_store.cpython-313-x86_64-linux-gnu.so",
+        "wheel_dso_sha256": "19573f3ed46c577e52e62851667266bd3cc8d40781300ae22ce8a73a624814a8",
+        "online_master_sha256": "0985bbe1e3662e2e0d935c08101322b88b654bcaf81eec925d6f5a8d01ecbe92",
+        "master_source_sha256": "40899db810afcb48b6dc9bc6c6ad08b70005b688362dd7f58ec531a115c84a5b",
+        "driver_source_sha256": "d3ee17f033b05b59ad9f37670b78d6605480c2e8770510427fb8ceccd32b328c",
+        "builder_sha256": "7c62d48c63c5ab5ca5a36abbaeb5f1269f6809427546afbe3d02b0060d6a73ea",
+        "executable_sha256": "7f353b84a89a177fc5f2b8db7293c7685615c9cf9a4d9ee51bdc07a51eefc1f1",
+        "compiler": "g++-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0"
+      },
+      "scheduler": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 4096,
+        "chunked_prefill": true,
+        "async_scheduling": false,
+        "prefix_cache_retention_input": 0,
+        "load_async": true,
+        "lookup_async": false
+      }
+    },
+    "metrics": {
+      "profile": "reference-context",
+      "client_quota_bytes": 3000000000000,
+      "total_quota_bytes": 24000000000000,
+      "effective_bytes_s": {
+        "write": 20000000000.0,
+        "read": 27200000000.0
+      },
+      "scopes": {
+        "full": {
+          "by_client": [
+            {
+              "read": 1740171525120,
+              "write": 1539553462272
+            },
+            {
+              "read": 1736660892672,
+              "write": 1539449063424
+            },
+            {
+              "read": 1735273626624,
+              "write": 1539397748736
+            },
+            {
+              "read": 1735202847744,
+              "write": 1539489761280
+            },
+            {
+              "read": 1734155320320,
+              "write": 1539466758144
+            },
+            {
+              "read": 1743144238080,
+              "write": 1539933898752
+            },
+            {
+              "read": 1743186705408,
+              "write": 1539808266240
+            },
+            {
+              "read": 1741700348928,
+              "write": 1539792340992
+            }
+          ],
+          "by_type": {
+            "MLA": {
+              "read": 13855121473536,
+              "write": 3280017162240
+            },
+            "KDA": {
+              "read": 54374031360,
+              "write": 9036874137600
+            }
+          },
+          "start_ns": 0,
+          "end_ns": 236348770000000,
+          "bins": 23635,
+          "read_bytes": 13909495504896,
+          "write_bytes": 12316891299840,
+          "read_peak_10s_bytes": 156145139712,
+          "write_peak_10s_bytes": 6413303808,
+          "disk_reads": {
+            "occurrences": 7832992,
+            "unique_keys": 42562,
+            "bytes": 13909495504896
+          }
+        },
+        "measurement": {
+          "by_client": [
+            {
+              "read": 1691055949824,
+              "write": 926641483776
+            },
+            {
+              "read": 1687686875136,
+              "write": 926586630144
+            },
+            {
+              "read": 1686299609088,
+              "write": 926537084928
+            },
+            {
+              "read": 1686228830208,
+              "write": 926659178496
+            },
+            {
+              "read": 1685181302784,
+              "write": 926583091200
+            },
+            {
+              "read": 1693915416576,
+              "write": 926933446656
+            },
+            {
+              "read": 1693957883904,
+              "write": 926843203584
+            },
+            {
+              "read": 1692584773632,
+              "write": 926795427840
+            }
+          ],
+          "by_type": {
+            "MLA": {
+              "read": 13467479703552,
+              "write": 2709551775744
+            },
+            "KDA": {
+              "read": 49430937600,
+              "write": 4704027770880
+            }
+          },
+          "start_ns": 88016057863361,
+          "end_ns": 236348770000000,
+          "bins": 14834,
+          "read_bytes": 13516910641152,
+          "write_bytes": 7413579546624,
+          "read_peak_10s_bytes": 178178752512,
+          "write_peak_10s_bytes": 5077573632,
+          "disk_reads": {
+            "occurrences": 7613656,
+            "unique_keys": 35918,
+            "bytes": 13516910641152
+          }
+        }
+      },
+      "unique_objects": 2336310,
+      "write_identity_sha256": "368e67ef260066eef87138dc8aaed35245830e3798335e07a63d6fc9a8b80161",
+      "memory_gets": 44157584,
+      "evicted_memory_objects": 2101444,
+      "evicted_disk_objects": 0,
+      "peak_disk_bytes_by_client": [
+        1539553462272,
+        1539449063424,
+        1539397748736,
+        1539489761280,
+        1539466758144,
+        1539933898752,
+        1539808266240,
+        1539792340992
+      ],
+      "anchor": {
+        "time_ns": 88016057863361,
+        "event": "measurement_anchor",
+        "request": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+        "allocated_bytes": 902639299584,
+        "capacity_bytes": 1024000000000,
+        "local_pool_usage": 0.0,
+        "local_cached_hashes": 2373,
+        "in_progress_allocations": 0,
+        "memory_payload_bytes": 902639299584,
+        "reserved_disk_bytes": 4903311753216,
+        "published_disk_bytes": 4903311753216,
+        "counts": {
+          "put_allocated": 553801,
+          "put_complete": 553801,
+          "disk_write_submit": 553801,
+          "disk_write_start": 553801,
+          "disk_publish": 553801,
+          "get_memory": 1944096,
+          "h2d_ready": 2163432,
+          "h2d_start": 2163432,
+          "h2d_complete": 2163432,
+          "get_complete": 2163432,
+          "evict_memory": 444031,
+          "get_disk": 219336,
+          "staging_reserve": 219336,
+          "disk_read_submit": 219336,
+          "disk_read_start": 219336,
+          "disk_read_complete": 219336,
+          "staging_release": 219336
+        }
+      },
+      "requests_admitted_before_anchor": 6285,
+      "requests_finished_before_anchor": 6285,
+      "last_request_finished_ns": 236340273232119,
+      "last_io_complete_ns": 236348765143583,
+      "drain_after_last_finish_ns": 8491911464,
+      "submitted_after_last_finish_bytes": {
+        "read": 0,
+        "write": 914669568
+      },
+      "outstanding_at_last_finish_bytes": {
+        "read": 0,
+        "write": 0
+      },
+      "peak_outstanding_bytes": 32001619968,
+      "volume_ios": {
+        "read": 7832992,
+        "write": 105177
+      },
+      "source_request_bytes": {
+        "warmup": {
+          "read": 392584863744,
+          "write": 4903311753216
+        },
+        "measurement": {
+          "read": 13516910641152,
+          "write": 7413579546624
+        }
+      }
+    }
+  }
+}

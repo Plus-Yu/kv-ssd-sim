@@ -1,0 +1,7 @@
+{
+  "source_directory": "/home/yzh/projects/kv-ssd-sim/evidence/kvlab-day-on-evict-20261207",
+  "verified_files": 35,
+  "manifest_sha256": "1d886a0bf5c680c3c654c6d8454c6d48c4525009592a31601c908ac4d8cefe1d",
+  "sealed_at": "2026-12-08T01:14:01.562867+08:00",
+  "sealed_journal_sha256": "f58583142020b87259f5577c3d30e5af307777905fba975ac1c32c3bd2f9ed2e"
+}

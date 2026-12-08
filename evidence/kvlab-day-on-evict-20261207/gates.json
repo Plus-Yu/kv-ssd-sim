@@ -1,0 +1,70 @@
+{
+  "no-pressure": {
+    "directory": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/pytest-gates/test_decode_on_evict_returns_a0/run",
+    "counts": {
+      "put_allocated": 108,
+      "put_complete": 108,
+      "get_memory": 120,
+      "h2d_ready": 120,
+      "h2d_start": 120,
+      "h2d_complete": 120,
+      "get_complete": 120
+    },
+    "bytes": {
+      "put_allocated": 1411817472,
+      "put_complete": 1411817472,
+      "get_memory": 619241472,
+      "h2d_ready": 619241472,
+      "h2d_start": 619241472,
+      "h2d_complete": 619241472,
+      "get_complete": 619241472
+    },
+    "driver": "048b8bceb93678c9bb439ebf82231f32a5797e5f30bd32aa5b3cca27faa1941c",
+    "events_sha256": "1a94e874b90245a55b8a7a0d063109468d4a9ad5665b5c3d7c8d294d313a2479"
+  },
+  "pressure": {
+    "directory": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/pytest-gates/test_decode_on_evict_returns_a1/run",
+    "counts": {
+      "put_allocated": 108,
+      "put_complete": 108,
+      "offload_task_delivered": 108,
+      "disk_write_submit": 108,
+      "disk_write_start": 108,
+      "disk_publish": 108,
+      "evict_memory": 9,
+      "get_memory": 118,
+      "h2d_ready": 120,
+      "h2d_start": 120,
+      "get_disk": 2,
+      "staging_reserve": 2,
+      "disk_read_submit": 2,
+      "disk_read_start": 2,
+      "h2d_complete": 120,
+      "get_complete": 120,
+      "disk_read_complete": 2,
+      "staging_release": 2
+    },
+    "bytes": {
+      "put_allocated": 1411817472,
+      "put_complete": 1411817472,
+      "offload_task_delivered": 1411817472,
+      "disk_write_submit": 1411817472,
+      "disk_write_start": 1411817472,
+      "disk_publish": 1411817472,
+      "evict_memory": 100697088,
+      "get_memory": 581793792,
+      "h2d_ready": 619241472,
+      "h2d_start": 619241472,
+      "get_disk": 37447680,
+      "staging_reserve": 37447680,
+      "disk_read_submit": 37447680,
+      "disk_read_start": 37447680,
+      "h2d_complete": 619241472,
+      "get_complete": 619241472,
+      "disk_read_complete": 37447680,
+      "staging_release": 37447680
+    },
+    "driver": "048b8bceb93678c9bb439ebf82231f32a5797e5f30bd32aa5b3cca27faa1941c",
+    "events_sha256": "131cac0b47dba80ed5a22bb3fa82ff77d549519f821229eb0d95f9248e8cfc6c"
+  }
+}

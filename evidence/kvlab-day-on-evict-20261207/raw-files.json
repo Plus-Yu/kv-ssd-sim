@@ -1,0 +1,76 @@
+{
+  "case": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207",
+  "run": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run",
+  "files": {
+    "bucket-timing.jsonl": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/bucket-timing.jsonl",
+      "size": 905752861,
+      "sha256": "98b67c86ab744aaac75999511b9c1fab6da2452e8c606ceabc49377a9874f484"
+    },
+    "events.jsonl": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/events.jsonl",
+      "size": 276407458265,
+      "sha256": "f58583142020b87259f5577c3d30e5af307777905fba975ac1c32c3bd2f9ed2e"
+    },
+    "launch.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/launch.json",
+      "size": 22644,
+      "sha256": "b615aa8975f816c50c1dd2a9cac427aabd8823675ced4ca5f5044e2dc3b4d0ab"
+    },
+    "master.log": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/master.log",
+      "size": 340082,
+      "sha256": "004424f0659ab65fd80acd0345efdc138fe3f83dddccee7777143c2196d86909"
+    },
+    "objects.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/objects.json",
+      "size": 1303214816,
+      "sha256": "6e68b6b79370a148443a8814771b383ad8e1ad07bd05d1f7912b155805534e59"
+    },
+    "output-storage.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/output-storage.json",
+      "size": 401,
+      "sha256": "5d70dbf413b6c2b9ae63130ce36dfe52774409692dcc883971664eddd44b8e0c"
+    },
+    "requests.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/requests.json",
+      "size": 11026748,
+      "sha256": "814093576ffc48e8dd9d6e8b53088566144b3bb7d0072f1e1d40677b93805658"
+    },
+    "restore-summary.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/restore-summary.json",
+      "size": 1941732,
+      "sha256": "b0d23bf0656a2e2d665ea41b940ac8b7b017cb0aac5c20321e25ed8e486f578e"
+    },
+    "reuse.jsonl": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/reuse.jsonl",
+      "size": 4285826917,
+      "sha256": "f33b052b7f4687fcaa6a9138d91c988720885f0a27df933a1ec6eb71440ec38f"
+    },
+    "ssd-10s.csv": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/ssd-10s.csv",
+      "size": 1682420,
+      "sha256": "33ae7ef060c89dfccfd15b53d4bf62058639beffed886c173aca347b043d02d7"
+    },
+    "ssd-demand.jsonl.gz": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/ssd-demand.jsonl.gz",
+      "size": 1912193937,
+      "sha256": "a2e1431091ee0e98b98c246e4be24748e1fc73850af6fbece07e3d782f44caf8"
+    },
+    "ssd-summary.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/ssd-summary.json",
+      "size": 1796,
+      "sha256": "f8d2465a0951e622a92ad194a954f250d371b322f0e7d7562dee6f7138435137"
+    },
+    "summary.json": {
+      "path": "/data/yzh/kv-ssd-sim-day4x-decode-on-evict-20261207/run/summary.json",
+      "size": 4661,
+      "sha256": "b4f895fa065797e2b7be304449dd8149ca2ab0650fc4a72d5bed62ee898db699"
+    }
+  },
+  "baseline_events": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-wtFNxlAT/day-on-retry-20261127/events.jsonl",
+    "size": 258149925865,
+    "sha256": "a8bcab06035e49da80f7741f93847b99d734e9fb1ac97e0f1ac2d13bfeba2e64"
+  }
+}
