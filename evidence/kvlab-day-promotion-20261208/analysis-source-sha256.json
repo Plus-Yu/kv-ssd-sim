@@ -1,0 +1,5 @@
+{
+  "scripts/report_promotion.py": "ef6346461ce0205dcfa06d221ea15d339e52b9cfbcc7ed62bf579a6ff7be3bc9",
+  "scripts/audit_promotion_reuse.py": "ca025e2f81fdc3b8a58b513ad8ae0c073603a6956abed7b7d4792b1e4b23b15e",
+  "scripts/compare_promotion.py": "5228a5892d8169390532d9900a1aeba889f71cc6cd745cdc057700bb998183e1"
+}

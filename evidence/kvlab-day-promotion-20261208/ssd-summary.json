@@ -1,0 +1,85 @@
+{
+  "scopes": {
+    "full": {
+      "start_ns": 0,
+      "end_ns": 364575860000000,
+      "bins": 36458,
+      "read_bytes": 52178992730112,
+      "write_bytes": 47588647775232,
+      "read_peak_10s_bytes": 234196623360,
+      "write_peak_10s_bytes": 201888979968
+    },
+    "measurement": {
+      "start_ns": 87971195484902,
+      "end_ns": 364575860000000,
+      "bins": 27661,
+      "read_bytes": 51052785248256,
+      "write_bytes": 37302864006144,
+      "read_peak_10s_bytes": 241357676544,
+      "write_peak_10s_bytes": 201065063424
+    }
+  },
+  "anchors": [
+    {
+      "time_ns": 87971195484902,
+      "event": "measurement_anchor",
+      "request": "ad41e11b-8bdf-41b4-b3f4-0c7120f97c7b/1973443",
+      "allocated_bytes": 891614146560,
+      "capacity_bytes": 1024000000000,
+      "local_pool_usage": 0.0,
+      "local_cached_hashes": 2616,
+      "in_progress_allocations": 0,
+      "memory_payload_bytes": 891614146560,
+      "reserved_disk_bytes": 10285783769088,
+      "published_disk_bytes": 10285783769088,
+      "counts": {
+        "put_allocated": 883277,
+        "put_complete": 883277,
+        "get_memory": 701720,
+        "h2d_ready": 1319688,
+        "h2d_start": 1319688,
+        "h2d_complete": 1319688,
+        "get_complete": 1319688,
+        "offload_task_delivered": 841902,
+        "disk_write_submit": 841902,
+        "disk_write_start": 841902,
+        "disk_publish": 841902,
+        "evict_memory": 815434,
+        "get_disk": 617968,
+        "staging_reserve": 617968,
+        "disk_read_submit": 627861,
+        "disk_read_start": 627861,
+        "disk_read_complete": 627861,
+        "staging_release": 617968,
+        "promotion_task_delivered": 21311,
+        "promotion_allocated": 9893,
+        "promotion_staging_reserve": 9893,
+        "promotion_copy_start": 9893,
+        "promotion_copy_complete": 9893,
+        "promotion_published": 9893,
+        "promotion_staging_release": 9893,
+        "promotion_failed": 11418,
+        "staging_wait": 8096
+      },
+      "promotion": {
+        "in_flight": 0,
+        "candidates": 0,
+        "admitted": 41676,
+        "completed": 9893,
+        "completed_bytes": 18760009728,
+        "failed": 0,
+        "expired": 31783,
+        "cancelled": 0,
+        "frequency_rejections": 29253,
+        "watermark_rejections": 0,
+        "cap_rejections": 0,
+        "retry_admitted": 0,
+        "candidate_expired_evaluated": 0,
+        "candidate_expired_unevaluated": 0
+      }
+    }
+  ],
+  "last_request_finished_ns": 214014159309372,
+  "submitted_after_last_finish_bytes": 0,
+  "completed_after_last_finish_bytes": 0
+}

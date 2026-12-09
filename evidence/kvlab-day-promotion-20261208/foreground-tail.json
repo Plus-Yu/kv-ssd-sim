@@ -1,0 +1,40 @@
+{
+  "source": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/events.jsonl",
+  "file_bytes": 271436218795,
+  "method": "From the final request_finished through EOF; counts use time_ns strictly greater than the response.",
+  "last_response_offset": 271333526273,
+  "suffix_sha256": "405934894199f0021181ed1a9d845c640dec5a71acfd5d4f0bfce96afe8efd5d",
+  "last_response_request": "9432862c-6bd9-4bce-a36e-9340cfda4b28/1991320",
+  "last_response_ns": 214014159309372,
+  "last_journal_ns": 364575854546614,
+  "last_event": "promotion_failed",
+  "last_device_event_in_tail_ns": null,
+  "seconds_from_response_to_last_event": 150561.695237242,
+  "seconds_from_last_tail_device_event_to_last_event": null,
+  "events_after_last_response": {
+    "promotion_task_delivered": 118772,
+    "promotion_failed": 118772
+  },
+  "device_bytes_after_last_response": {
+    "disk_read_submit": 0,
+    "disk_write_submit": 0,
+    "disk_read_complete": 0,
+    "disk_publish": 0
+  },
+  "client_failed_by_phase": [
+    {
+      "phase": "allocation",
+      "code": -704,
+      "native_error": "OBJECT_NOT_FOUND",
+      "notify_code": -704,
+      "count": 77169
+    },
+    {
+      "phase": "allocation",
+      "code": -703,
+      "native_error": "REPLICA_IS_NOT_READY",
+      "notify_code": 0,
+      "count": 41603
+    }
+  ]
+}

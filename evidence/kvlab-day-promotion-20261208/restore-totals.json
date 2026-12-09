@@ -1,0 +1,49 @@
+{
+  "gets": {
+    "memory": 29748010,
+    "disk": 29344478
+  },
+  "h2d_bytes": {
+    "memory": 54314684749824,
+    "disk": 52106152544256
+  },
+  "ssd_read_bytes": 52178992730112,
+  "demand_ssd_read_bytes": 52106152544256,
+  "promotion_ssd_read_bytes": 72840185856,
+  "promotion_published_bytes": 72840185856,
+  "peak_concurrent_h2d_ranks": 8,
+  "h2d_service_ns_sum": {
+    "memory": 975132058344,
+    "disk": 935481460344
+  },
+  "h2d_queue_ns_sum": {
+    "memory": 649252226216762,
+    "disk": 3872368706415
+  },
+  "staging_capacity_bytes_per_client": 4294967296,
+  "staging_peak_bytes_by_client": [
+    4294508544,
+    4294797312,
+    4294508544,
+    4294508544,
+    4154720256,
+    4294508544,
+    4190109696,
+    4294508544
+  ],
+  "staging_final_bytes_by_client": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "staging_wait_objects": 8472,
+  "staging_wait_ns_sum": 587612922750,
+  "disk_complete_to_get_ns_sum": 4807850166759,
+  "disk_complete_to_get_ns_max": 104698841,
+  "load_count": 4567
+}

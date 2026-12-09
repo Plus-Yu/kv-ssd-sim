@@ -1,0 +1,67 @@
+{
+  "bucket-timing.jsonl": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/bucket-timing.jsonl",
+    "bytes": 906270294,
+    "sha256": "0fefcddb5d351e65344cbbacd2ed49d8e8eb988cb91c10c96537b1072e648f8a"
+  },
+  "events.jsonl": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/events.jsonl",
+    "bytes": 271436218795,
+    "sha256": "624bd3e0f895fc0d02bb88758667c826deea7de019a991a0a9155e083fe36329"
+  },
+  "launch.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/launch.json",
+    "bytes": 23363,
+    "sha256": "2ffdf43cc35a87a3616be3e1ce80d522b79e007a365daeb0ba75c241390363cf"
+  },
+  "master.log": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/master.log",
+    "bytes": 56097614,
+    "sha256": "3bf51ea5849d242bd2d1d27794e32c451e769946841d812291e82a35a122a26b"
+  },
+  "objects.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/objects.json",
+    "bytes": 1398552044,
+    "sha256": "6c8ec5ade413f44dc027f11f1f11a92cea8018e2d0e732a87ce5ce068cd35e9d"
+  },
+  "output-storage.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/output-storage.json",
+    "bytes": 382,
+    "sha256": "593f1cccae6bf41a412bef6b7572a0e63171f9de1e6d020caf04a8b16f2d0af8"
+  },
+  "requests.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/requests.json",
+    "bytes": 11031280,
+    "sha256": "42e2967abe11a8c758d5b30ef1dd06d82973374a0a821d19b5fab2fd292f95a8"
+  },
+  "restore-summary.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/restore-summary.json",
+    "bytes": 1939937,
+    "sha256": "cb76ddc115829e0a8e6fd0f5f46db376d9067bd577bac0e3d3465fb830ff7b05"
+  },
+  "reuse.jsonl": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/reuse.jsonl",
+    "bytes": 4546008070,
+    "sha256": "0f2374b5b0224526073e5f73eb634f43584e638a836134957fc49dc1fa440f28"
+  },
+  "ssd-10s.csv": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/ssd-10s.csv",
+    "bytes": 3232154,
+    "sha256": "3f1735a92e9bf52c57a969462ac887649d7ee6d371b078446cdc7f54a39ea777"
+  },
+  "ssd-demand.jsonl.gz": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/ssd-demand.jsonl.gz",
+    "bytes": 1830925796,
+    "sha256": "93274a2994d33be965a4a91cc36b6649779f6f98fed563f43ea39e25dc8fe533"
+  },
+  "ssd-summary.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/ssd-summary.json",
+    "bytes": 2604,
+    "sha256": "1a47666c90378727186a403eb3a559b7af55ac59087416a079c24dd094d8ddf7"
+  },
+  "summary.json": {
+    "path": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run/summary.json",
+    "bytes": 5761,
+    "sha256": "07c97eab202d1b9226ef9dff1b5247d6c7ee807cc008db2b529ed75be388dc7a"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-09T03:01:35.075547+08:00",
+  "phase": "verified",
+  "pid": 1105190,
+  "warm_expected": 6285,
+  "measurement_expected": 7931,
+  "warm_finished": 6285,
+  "measurement_finished": 7931
+}

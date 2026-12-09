@@ -1,0 +1,69 @@
+{
+  "status": "verified",
+  "published": 38003,
+  "published_bytes": 72840185856,
+  "lifetimes_with_a_later_get": 21035,
+  "subsequent_dram_gets": 1488605,
+  "subsequent_dram_get_bytes": 2639215948800,
+  "released": 36442,
+  "resident_at_boundary": 1561,
+  "by_group": {
+    "3": {
+      "published": 37673,
+      "lifetimes_with_a_later_get": 20941,
+      "warmup_get_bytes": 72505884672,
+      "measurement_get_bytes": 2560999292928
+    },
+    "2": {
+      "published": 106,
+      "lifetimes_with_a_later_get": 29,
+      "warmup_get_bytes": 18723840,
+      "measurement_get_bytes": 2040898560
+    },
+    "0": {
+      "published": 118,
+      "lifetimes_with_a_later_get": 32,
+      "warmup_get_bytes": 37447680,
+      "measurement_get_bytes": 1591526400
+    },
+    "1": {
+      "published": 106,
+      "lifetimes_with_a_later_get": 33,
+      "warmup_get_bytes": 37447680,
+      "measurement_get_bytes": 1984727040
+    }
+  },
+  "first_published": {
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@4d710201484c5a39e5feba71656d349028e9d9f28c2faf1cca1598e6d5f87fb5",
+    "id": 1,
+    "disk_owner": 4,
+    "size": 1769472,
+    "group": 3,
+    "delivered_ns": 26095852558019,
+    "target_owner": 1,
+    "ssd_submit_ns": 26095852558019,
+    "io_id": 3628,
+    "bucket_id": 11,
+    "ssd_complete_ns": 26095852623074,
+    "published_ns": 26095852654842,
+    "used": false
+  },
+  "first_reused": {
+    "key": "k3-online-tp8@model@store_tp:8@store_pp:1@store_format:attention_head_major@store_schema:1ef8899f7324c9ad@tp_rank:0@pcp0@dcp0@pp_rank:0@group:3@b5843b731324eb54466ad940ad65d019d2e0eaa0711cb43aa61a9017c06015be",
+    "id": 3937,
+    "disk_owner": 5,
+    "size": 1769472,
+    "group": 3,
+    "delivered_ns": 66181371212228,
+    "target_owner": 1,
+    "ssd_submit_ns": 66181371212228,
+    "io_id": 72973,
+    "bucket_id": 2588,
+    "ssd_complete_ns": 66181371277283,
+    "published_ns": 66181371309051,
+    "used": true,
+    "first_get_ns": 67401939146022,
+    "first_get_request": "1ddb69bf-7d5b-455f-aa27-6829af1ed142/1967276",
+    "first_get_rank": 0
+  }
+}

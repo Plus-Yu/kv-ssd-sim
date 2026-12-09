@@ -1,0 +1,510 @@
+{
+  "status": "verified",
+  "window_sha256": "08fd46b6fad80b1b2602e063873de3b9d9c15c6facb29e9c941aaa1e6b13a483",
+  "warmup_source_requests": 6285,
+  "measurement_source_requests": 7931,
+  "launch": {
+    "native_policy": {
+      "admission_threshold": 2,
+      "queue_limit": 50000,
+      "max_per_heartbeat": 1,
+      "allocator_random_seed": 0,
+      "copy_mib_s_per_target": 53119.659423828125,
+      "copy_model": "host staging to target Store DRAM, shares the target memory port with foreground reads; effective bandwidth scenario",
+      "clock": "virtual main-thread retry and native task expiry"
+    },
+    "drivers": {
+      "driver_source_sha256": [
+        "3d278191ef52eedf41f330043cb7626e1692e3994100bd5737a48a5930ab68c7",
+        "900f62a1993683cd939ae15347c19f818624bfbb7515dfdb796ef969aad77fbd"
+      ],
+      "builder_sha256": [
+        "416b60ea53c44c9825de973e3c5c1b4855aa540e4f1fad1dcff337c12159f9d7",
+        "416b60ea53c44c9825de973e3c5c1b4855aa540e4f1fad1dcff337c12159f9d7"
+      ],
+      "executable_sha256": [
+        "048b8bceb93678c9bb439ebf82231f32a5797e5f30bd32aa5b3cca27faa1941c",
+        "49b8f21122975bd16de7be1f5ac8262d6095989100077e663b709e090ae86261"
+      ]
+    },
+    "linked_master": {
+      "backend": "mooncake.MasterService.BatchEvict",
+      "mooncake_version": "0.3.14",
+      "revision": "e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+      "archive_url": "https://codeload.github.com/kvcache-ai/Mooncake/tar.gz/e1ea5d31bb5e46ff2df9f90e7c2fbaf52fcdee8c",
+      "archive_sha256": "482df63a230655e2210789179110a6bcf581360cb577acda5b941939d33709a7",
+      "wheel_dso": "/home/yzh/projects/kv-ssd-sim/.venv/lib/python3.13/site-packages/mooncake/_store.cpython-313-x86_64-linux-gnu.so",
+      "wheel_dso_sha256": "19573f3ed46c577e52e62851667266bd3cc8d40781300ae22ce8a73a624814a8",
+      "online_master_sha256": "0985bbe1e3662e2e0d935c08101322b88b654bcaf81eec925d6f5a8d01ecbe92",
+      "master_source_sha256": "40899db810afcb48b6dc9bc6c6ad08b70005b688362dd7f58ec531a115c84a5b",
+      "compiler": "g++-12 (Ubuntu 12.3.0-1ubuntu1~22.04.2) 12.3.0"
+    },
+    "drain_definitions": [
+      "first native maintenance boundary after the last event, then drain delivered work",
+      "drain delivered I/O, native mailboxes and bounded candidate retries"
+    ],
+    "compiled_inputs": [
+      "c3e6327ebf0eadf8ac50751988945215608de3dc167e55b969553b9a5f740c8e"
+    ],
+    "source_changes": {
+      "src/kv_ssd_sim/adapters/mooncake.py": [
+        "c96893460f3d6c25ea805d136d04496ced1460ca204a260a0a6096e0dad62b82",
+        "9c61473d353623c07cf09be2cd5ff1b47f1da73dd200c903ccd89261bf72129b"
+      ],
+      "src/kv_ssd_sim/analysis/promotion.py": [
+        null,
+        "84c93623f63ceffaee1858761f1ff40d85f5ac53c38a296699459b8487d92e02"
+      ],
+      "src/kv_ssd_sim/analysis/restore.py": [
+        "d6fe93143d0c0352160f6f7ee845880ce4e6267e85859d1f5530237edb4a3377",
+        "f6778e18a4bfc8aa1a38881f19220ba1161fefa1772b77079ebf6d905c300851"
+      ],
+      "src/kv_ssd_sim/analysis/traffic.py": [
+        "ef31bcb84e0369e654284af3f3c5a400d0932c4823acb8b37a6c1ca721951c06",
+        "ccefe38294a6040bff48c0217da7c3773366c0929ab28ebc03ae19093ab3eeda"
+      ],
+      "src/kv_ssd_sim/experiments/runner.py": [
+        "d863ceb59b090c96c1b91a03e1fd39f52fffc057390f7e6b96335d197e26925c",
+        "63545334ba85563a5d92a0041cf030e8a6f54d11d5b5a582faf04fa345c34ac7"
+      ],
+      "src/kv_ssd_sim/experiments/settings.py": [
+        "6182b5be1a952e498d4ebb7f1092e0ea4743ae165da9178c85af05cde8a2399c",
+        "0a80d0429e8ccffbc9c9f80297bac49509e30365bfd5578fc6ef013d1ccaa71c"
+      ],
+      "src/kv_ssd_sim/simulation/storage/config.py": [
+        "a640243cea944e6a35e776bfea7e4b338a6fd3c93574e8c6a812872403019ed9",
+        "10f58df64c97c0193317f96065e9ecf7c3eeaea2823dda1ad65258a31d5a14eb"
+      ],
+      "src/kv_ssd_sim/simulation/storage/offload.py": [
+        "0aafe6d9d6fb6bea61935c2a5035144e02ee6e874eeea3ad9cbdd663b1081553",
+        "6a030f91a28be963bef9a89e7a5aee74d73bad05b6f5d6697c889488876264f8"
+      ],
+      "src/kv_ssd_sim/simulation/storage/promotion.py": [
+        null,
+        "69069dd49542fdad09f78f8476b1b0e032dda3d529ff7817350787e3378ac18f"
+      ],
+      "src/kv_ssd_sim/simulation/storage/restore.py": [
+        "50e6115f2ded1cc434c53d0d1237099b9ccce3df91ddba5de2aefc7ad639678b",
+        "56d72c1a93e8d6425641dae908ac19220ccce8019bae7c15aceb40d2db34160f"
+      ],
+      "src/kv_ssd_sim/simulation/storage/staging.py": [
+        "5551f3005ee6fb79440f90d28a5828d3a6110f5954186c9c97f8ee1a38a54d64",
+        "3c4944d1f600f23f446da846f67df296d2ed2cd336cb7b189cfa443c520fbb88"
+      ],
+      "src/kv_ssd_sim/simulation/storage/state.py": [
+        "bec1913a243869627ffa72e6036a8113782fd0f1fc60f7a459c377ed477f4649",
+        "8b0060f90d1d1b82324650be8735e678483cf28d25da0ea1833e67fc811b4a34"
+      ],
+      "src/kv_ssd_sim/simulation/storage/store.py": [
+        "1ff938d63d566004f10491e1c4b60e298117508256f37439aec14becb3a78c76",
+        "632d350d67633a16bb35f543e88e8d5c1e71e63639e124826708d97af5484413"
+      ],
+      "src/kv_ssd_sim/simulation/storage/transfer.py": [
+        "d1c9ec5e35d43b19c438022a33939ff833c827be7e13d1124570e55d03ac5b8c",
+        "832fe22e0045a1fe43cbe3b61814a5b24157c71bfce50c9a0e60a3f053ad950f"
+      ]
+    }
+  },
+  "requests": 14216,
+  "windows_bytes": {
+    "warmup": {
+      "MLA": {
+        "off": {
+          "demand_read": 1120726941696,
+          "promotion_read": 0,
+          "total_read": 1120726941696,
+          "write": 601643483136,
+          "dram_get": 1113394249728
+        },
+        "on": {
+          "demand_read": 1092019027968,
+          "promotion_read": 0,
+          "total_read": 1092019027968,
+          "write": 601643483136,
+          "dram_get": 1238757801984
+        },
+        "net_read_saved": 28707913728
+      },
+      "KDA": {
+        "off": {
+          "demand_read": 15409720320,
+          "promotion_read": 0,
+          "total_read": 15409720320,
+          "write": 10173336330240,
+          "dram_get": 28179379200
+        },
+        "on": {
+          "demand_read": 15428444160,
+          "promotion_read": 0,
+          "total_read": 15428444160,
+          "write": 10171988213760,
+          "dram_get": 30856888320
+        },
+        "net_read_saved": -18723840
+      },
+      "ALL": {
+        "off": {
+          "demand_read": 1136136662016,
+          "promotion_read": 0,
+          "total_read": 1136136662016,
+          "write": 10774979813376,
+          "dram_get": 1141573628928
+        },
+        "on": {
+          "demand_read": 1107447472128,
+          "promotion_read": 0,
+          "total_read": 1107447472128,
+          "write": 10773631696896,
+          "dram_get": 1269614690304
+        },
+        "net_read_saved": 28689189888
+      }
+    },
+    "measurement": {
+      "MLA": {
+        "off": {
+          "demand_read": 53348887166976,
+          "promotion_read": 0,
+          "total_read": 53348887166976,
+          "write": 2767284338688,
+          "dram_get": 48959832195072
+        },
+        "on": {
+          "demand_read": 50813226713088,
+          "promotion_read": 0,
+          "total_read": 50813226713088,
+          "write": 2767463055360,
+          "dram_get": 51224551096320
+        },
+        "net_read_saved": 2535660453888
+      },
+      "KDA": {
+        "off": {
+          "demand_read": 197049692160,
+          "promotion_read": 0,
+          "total_read": 197049692160,
+          "write": 34010638310400,
+          "dram_get": 1811643863040
+        },
+        "on": {
+          "demand_read": 185478359040,
+          "promotion_read": 0,
+          "total_read": 185478359040,
+          "write": 34046644254720,
+          "dram_get": 1820518963200
+        },
+        "net_read_saved": 11571333120
+      },
+      "ALL": {
+        "off": {
+          "demand_read": 53545936859136,
+          "promotion_read": 0,
+          "total_read": 53545936859136,
+          "write": 36777922649088,
+          "dram_get": 50771476058112
+        },
+        "on": {
+          "demand_read": 50998705072128,
+          "promotion_read": 0,
+          "total_read": 50998705072128,
+          "write": 36814107310080,
+          "dram_get": 53045070059520
+        },
+        "net_read_saved": 2547231787008
+      }
+    },
+    "full": {
+      "MLA": {
+        "off": {
+          "demand_read": 54469614108672,
+          "promotion_read": 0,
+          "total_read": 54469614108672,
+          "write": 3368927821824,
+          "dram_get": 50073226444800
+        },
+        "on": {
+          "demand_read": 51905245741056,
+          "promotion_read": 66661318656,
+          "total_read": 51971907059712,
+          "write": 3369996582912,
+          "dram_get": 52463308898304
+        },
+        "net_read_saved": 2497707048960
+      },
+      "KDA": {
+        "off": {
+          "demand_read": 212459412480,
+          "promotion_read": 0,
+          "total_read": 212459412480,
+          "write": 44183974640640,
+          "dram_get": 1839823242240
+        },
+        "on": {
+          "demand_read": 200906803200,
+          "promotion_read": 6178867200,
+          "total_read": 207085670400,
+          "write": 44218651192320,
+          "dram_get": 1851375851520
+        },
+        "net_read_saved": 5373742080
+      },
+      "ALL": {
+        "off": {
+          "demand_read": 54682073521152,
+          "promotion_read": 0,
+          "total_read": 54682073521152,
+          "write": 47552902462464,
+          "dram_get": 51913049687040
+        },
+        "on": {
+          "demand_read": 52106152544256,
+          "promotion_read": 72840185856,
+          "total_read": 52178992730112,
+          "write": 47588647775232,
+          "dram_get": 54314684749824
+        },
+        "net_read_saved": 2503080791040
+      }
+    },
+    "after_anchor": {
+      "MLA": {
+        "off": {
+          "demand_read": 53348887166976,
+          "promotion_read": 0,
+          "total_read": 53348887166976,
+          "write": 2796894683136,
+          "dram_get": 48959832195072
+        },
+        "on": {
+          "demand_read": 50813226713088,
+          "promotion_read": 49286873088,
+          "total_read": 50862513586176,
+          "write": 2798290796544,
+          "dram_get": 51224551096320
+        },
+        "net_read_saved": 2486373580800
+      },
+      "KDA": {
+        "off": {
+          "demand_read": 197049692160,
+          "promotion_read": 0,
+          "total_read": 197049692160,
+          "write": 34462706703360,
+          "dram_get": 1811643863040
+        },
+        "on": {
+          "demand_read": 185478359040,
+          "promotion_read": 4793303040,
+          "total_read": 190271662080,
+          "write": 34504573209600,
+          "dram_get": 1820518963200
+        },
+        "net_read_saved": 6778030080
+      },
+      "ALL": {
+        "off": {
+          "demand_read": 53545936859136,
+          "promotion_read": 0,
+          "total_read": 53545936859136,
+          "write": 37259601386496,
+          "dram_get": 50771476058112
+        },
+        "on": {
+          "demand_read": 50998705072128,
+          "promotion_read": 54080176128,
+          "total_read": 51052785248256,
+          "write": 37302864006144,
+          "dram_get": 53045070059520
+        },
+        "net_read_saved": 2493151610880
+      }
+    },
+    "after_last_response": {
+      "MLA": {
+        "off": {
+          "demand_read": 0,
+          "promotion_read": 0,
+          "total_read": 0,
+          "write": 0,
+          "dram_get": 0
+        },
+        "on": {
+          "demand_read": 0,
+          "promotion_read": 0,
+          "total_read": 0,
+          "write": 0,
+          "dram_get": 0
+        },
+        "net_read_saved": 0
+      },
+      "KDA": {
+        "off": {
+          "demand_read": 0,
+          "promotion_read": 0,
+          "total_read": 0,
+          "write": 0,
+          "dram_get": 0
+        },
+        "on": {
+          "demand_read": 0,
+          "promotion_read": 0,
+          "total_read": 0,
+          "write": 0,
+          "dram_get": 0
+        },
+        "net_read_saved": 0
+      },
+      "ALL": {
+        "off": {
+          "demand_read": 0,
+          "promotion_read": 0,
+          "total_read": 0,
+          "write": 0,
+          "dram_get": 0
+        },
+        "on": {
+          "demand_read": 0,
+          "promotion_read": 0,
+          "total_read": 0,
+          "write": 0,
+          "dram_get": 0
+        },
+        "net_read_saved": 0
+      }
+    }
+  },
+  "native_promotion": {
+    "in_flight": 0,
+    "candidates": 0,
+    "admitted": 226492,
+    "completed": 38003,
+    "completed_bytes": 72840185856,
+    "failed": 0,
+    "expired": 188423,
+    "cancelled": 66,
+    "frequency_rejections": 1608090,
+    "watermark_rejections": 1847,
+    "cap_rejections": 0,
+    "retry_admitted": 26,
+    "candidate_expired_evaluated": 0,
+    "candidate_expired_unevaluated": 0
+  },
+  "counts": {
+    "promotion_task_delivered": 226492,
+    "promotion_allocated": 38003,
+    "promotion_staging_reserve": 38003,
+    "promotion_copy_start": 38003,
+    "promotion_copy_complete": 38003,
+    "promotion_published": 38003,
+    "promotion_staging_release": 38003,
+    "promotion_failed": 188489
+  },
+  "target_anchors_ns": [
+    87971195484902,
+    87971195484902
+  ],
+  "last_responses_ns": [
+    213675866014684,
+    214014159309372
+  ],
+  "end_ns": [
+    213675870000000,
+    364575860000000
+  ],
+  "background_all_day": {
+    "MLA": {
+      "put_complete": [
+        0,
+        0
+      ],
+      "get_memory": [
+        0,
+        0
+      ],
+      "get_disk": [
+        0,
+        0
+      ],
+      "disk_write_submit": [
+        503,
+        890044416
+      ],
+      "disk_read_submit": [
+        37673,
+        66661318656
+      ],
+      "disk_publish": [
+        503,
+        890044416
+      ],
+      "offload_task_delivered": [
+        503,
+        890044416
+      ],
+      "offload_rejected": [
+        0,
+        0
+      ],
+      "offload_unqueued": [
+        0,
+        0
+      ],
+      "put_rejected": [
+        0,
+        0
+      ],
+      "h2d_complete": [
+        0,
+        0
+      ]
+    },
+    "KDA": {
+      "put_complete": [
+        0,
+        0
+      ],
+      "get_memory": [
+        0,
+        0
+      ],
+      "get_disk": [
+        0,
+        0
+      ],
+      "disk_write_submit": [
+        1,
+        18723840
+      ],
+      "disk_read_submit": [
+        330,
+        6178867200
+      ],
+      "disk_publish": [
+        1,
+        18723840
+      ],
+      "offload_task_delivered": [
+        1,
+        18723840
+      ],
+      "offload_rejected": [
+        0,
+        0
+      ],
+      "offload_unqueued": [
+        0,
+        0
+      ],
+      "put_rejected": [
+        0,
+        0
+      ],
+      "h2d_complete": [
+        0,
+        0
+      ]
+    }
+  },
+  "raw_run": "/data/yzh/kv-ssd-sim-day4x-promotion-20261208/run",
+  "events_sha256": "624bd3e0f895fc0d02bb88758667c826deea7de019a991a0a9155e083fe36329"
+}

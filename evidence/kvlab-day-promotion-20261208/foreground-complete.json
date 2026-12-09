@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-08T20:43:26.220979+08:00",
+  "phase": "export_and_restore_audit",
+  "raw_bytes": 271337577434,
+  "pid": 1105190,
+  "warm_expected": 6285,
+  "measurement_expected": 7931,
+  "warm_finished": 6285,
+  "measurement_finished": 7931
+}
